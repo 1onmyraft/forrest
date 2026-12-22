@@ -14,14 +14,15 @@
 :root,
 [data-mode="closed"] {
   color-scheme: light;
-  --bg: #e9eae7;
-  --bg-raised: #f6f6f4;
-  --bg-sunk: #dfe0dc;
+  /* The backdrop of HMD's product shoot, so those photos sit on the page with no frame. */
+  --bg: #f1ecf2;
+  --bg-raised: #f9f7fa;
+  --bg-sunk: #e6e0e7;
   --plate: #ffffff;
-  --ink: #15171a;
-  --ink-muted: #4a5057;
-  --line: #c7cbce;
-  --line-strong: #8f959b;
+  --ink: #16151a;
+  --ink-muted: #4d4853;
+  --line: #d4ccd6;
+  --line-strong: #918a95;
   --accent: #15171a;
   --accent-ink: #f6f6f4;
   --focus: #2f4f9a;
@@ -33,7 +34,7 @@
   --display-wdth: 78%;
   --display-wght: 640;
   --switch-plate: #24272b;
-  --switch-led: #5d6166;
+  --switch-led: #9a9ea4;
 }
 
 [data-mode="open"] {
@@ -455,50 +456,48 @@ ol {
   text-align: left;
   cursor: pointer;
 }
-.vswitch-plate {
-  position: relative;
-  width: 4.25rem;
-  height: 6.5rem;
-  border-radius: 12px;
-  background: var(--switch-plate);
+/* Polished bezel around a black anodized cap, like the switch in the kit. */
+.vswitch-bezel {
+  display: grid;
+  width: 5.25rem;
+  aspect-ratio: 1;
+  padding: 0.45rem;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f4f4f2 0%, #a3a7ac 42%, #e6e7e5 58%, #7d8186 100%);
   box-shadow:
-    inset 0 2px 0 rgb(255 255 255 / 0.08),
-    inset 0 -3px 0 rgb(0 0 0 / 0.35),
-    0 8px 18px -8px rgb(0 0 0 / 0.55);
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 10px 20px -10px rgb(0 0 0 / 0.6);
   flex: none;
 }
-.vswitch-lever {
-  position: absolute;
-  left: 0.7rem;
-  right: 0.7rem;
-  top: 0.55rem;
-  height: 3.25rem;
-  border-radius: 7px;
-  background: linear-gradient(#3a3e43, #2a2d31);
+.vswitch-cap {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #33363b, #141517 72%);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.14),
-    0 6px 8px -4px rgb(0 0 0 / 0.6);
-  transform: translateY(2.2rem);
-  transition: transform 260ms var(--ease-out);
+    inset 0 2px 2px rgb(255 255 255 / 0.08),
+    inset 0 -4px 8px rgb(0 0 0 / 0.55),
+    0 0 0 2px #0b0c0d;
+  transition: transform 140ms var(--ease-out), box-shadow 260ms var(--ease-out);
 }
-.vswitch-led {
-  position: absolute;
-  left: 0.55rem;
-  right: 0.55rem;
-  top: 0.45rem;
-  height: 0.3rem;
-  border-radius: 99px;
-  background: var(--switch-led);
-  transition: background-color 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
+.vswitch-icon {
+  width: 58%;
+  height: auto;
+  color: var(--switch-led);
+  transition: color 260ms var(--ease-out), filter 260ms var(--ease-out);
 }
-.vswitch[aria-checked="true"] .vswitch-lever {
-  transform: translateY(0);
+.vswitch[aria-checked="true"] .vswitch-icon {
+  filter: drop-shadow(0 0 4px rgb(242 196 106 / 0.85));
 }
-.vswitch[aria-checked="true"] .vswitch-led {
-  box-shadow: 0 0 10px 2px rgb(242 196 106 / 0.55);
+.vswitch[aria-checked="true"] .vswitch-cap {
+  box-shadow:
+    inset 0 2px 2px rgb(255 255 255 / 0.08),
+    inset 0 -4px 8px rgb(0 0 0 / 0.55),
+    0 0 0 2px #0b0c0d,
+    0 0 14px rgb(242 196 106 / 0.35);
 }
-.vswitch:active .vswitch-plate {
-  transform: scale(0.98);
+.vswitch:active .vswitch-cap {
+  transform: scale(0.95);
 }
 .vswitch-text {
   display: grid;
@@ -570,7 +569,7 @@ ol {
   position: relative;
 }
 /* Fades the photo's floor shadow so it sits on either page color. */
-.vdemo-photo,
+.vdemo-photo.has-floor,
 .size-figure img {
   -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
@@ -775,16 +774,9 @@ ol {
   .vdemo-caption {
     margin-top: 0.4rem;
   }
-  .vswitch-plate {
-    width: 3.4rem;
-    height: 5.2rem;
-  }
-  .vswitch-lever {
-    left: 0.55rem;
-    right: 0.55rem;
-    top: 0.45rem;
-    height: 2.6rem;
-    transform: translateY(1.7rem);
+  .vswitch-bezel {
+    width: 4.4rem;
+    padding: 0.38rem;
   }
   .vswitch-state {
     font-size: 1.6rem;
@@ -944,6 +936,65 @@ ol {
   .size-row {
     grid-template-columns: 1fr;
   }
+}
+
+/* V-band preview, below the sizes */
+.vband {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  align-items: center;
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding-top: clamp(3rem, 7vw, 5rem);
+  border-top: 1px solid var(--line);
+}
+.vband figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.vband img {
+  width: 100%;
+}
+.vband-copy {
+  display: grid;
+  gap: 0.9rem;
+}
+.vband-copy h3 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+.vband-clamps {
+  max-width: 22rem;
+  margin-top: 0.5rem !important;
+}
+@media (max-width: 860px) {
+  .vband {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Small captioned photos beside text */
+.photo-note {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 20rem;
+  margin: 0;
+}
+.photo-note img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.photo-note figcaption {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+.box-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 
 /* Tables */
@@ -1752,7 +1803,8 @@ ol {
     stroke-dasharray: 1 22;
   }
   .valve-plate,
-  .vswitch-lever,
+  .vswitch-cap,
+  .vswitch-icon,
   .vswitch-sm-knob,
   .button,
   .offer-link,

@@ -9,6 +9,7 @@ import Icon from "../../components/Icon.astro";
 import { site } from "../../site.config";
 import { products, formatPrice, type Product } from "../../data/catalog";
 import { faqs } from "../../data/content";
+import { shoot } from "../../data/shoot";
 import { checkoutHref } from "../../lib/checkout";
 import { link, storePath } from "../../lib/paths";
 
@@ -106,11 +107,15 @@ const schema = [
 
   <section class="section section-raised" aria-labelledby="demo-title">
     <div class="container hero-grid">
-      <ValveDemo product={product} />
+      <ValveDemo figure={product.cutout} />
       <div class="hero-side">
         <h2 class="display section-title" id="demo-title">See the valve work</h2>
         <ValveSwitch />
         <p class="lead">The switch in your cab drives a 12V actuator. Closed, exhaust runs through the muffler loop. Open, it goes straight through.</p>
+        <figure class="photo-note">
+          <Image {...shoot.valveInside} widths={[320, 640]} sizes="(min-width: 1000px) 20rem, 60vw" loading="lazy" />
+          <figcaption>Inside the main pipe: the butterfly plate the actuator turns.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -150,6 +155,16 @@ const schema = [
           <ul class="check-list">
             {product.inBox.map((item) => <li><Icon name="check" />{item}</li>)}
           </ul>
+          <div class="box-photos">
+            <figure class="photo-note">
+              <Image {...shoot.kit} widths={[320, 640]} sizes="(min-width: 900px) 20vw, 45vw" loading="lazy" />
+              <figcaption>The kit: muffler, band clamps, harness and switch.</figcaption>
+            </figure>
+            <figure class="photo-note">
+              <Image {...shoot.box} widths={[320, 640]} sizes="(min-width: 900px) 20vw, 45vw" loading="lazy" />
+              <figcaption>It ships in a cut foam insert.</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
       <div>

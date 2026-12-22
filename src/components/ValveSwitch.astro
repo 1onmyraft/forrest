@@ -1,5 +1,6 @@
 ---
-// An illuminated toggle, like the one that ships in the box. All instances stay in sync (src/scripts/valve.ts).
+// The large switch is drawn after the illuminated push-button that ships in the kit (see shoot.switch);
+// the small one is the header control. All instances stay in sync (src/scripts/valve.ts).
 interface Props {
   size?: "lg" | "sm";
   id?: string;
@@ -10,9 +11,13 @@ const { size = "lg", id } = Astro.props;
 {
   size === "lg" ? (
     <button class="vswitch" type="button" role="switch" aria-checked="false" aria-label="Exhaust valve" data-valve-switch id={id}>
-      <span class="vswitch-plate" aria-hidden="true">
-        <span class="vswitch-lever">
-          <span class="vswitch-led" />
+      <span class="vswitch-bezel" aria-hidden="true">
+        <span class="vswitch-cap">
+          <svg class="vswitch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 13V9.5C3.5 8 4.5 7 6 7h12.5c1.5 0 2.5 1 2.5 2.5V13" />
+            <circle cx="8.2" cy="14.2" r="3.9" />
+            <circle cx="16.4" cy="14.2" r="3.9" />
+          </svg>
         </span>
       </span>
       <span class="vswitch-text" aria-hidden="true">
@@ -22,8 +27,8 @@ const { size = "lg", id } = Astro.props;
           <span class="when-open">Open</span>
         </span>
         <span class="vswitch-hint">
-          <span class="when-closed">Flip it</span>
-          <span class="when-open">Flip it back</span>
+          <span class="when-closed">Press it</span>
+          <span class="when-open">Press it again</span>
         </span>
       </span>
     </button>

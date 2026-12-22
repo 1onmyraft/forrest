@@ -43,6 +43,9 @@ Small crew in California. Orders ship 4–5 weeks after purchase in limited batc
 ## Evidence on Hand
 
 - Product photos, weld close-ups, two truck photos, a founders group portrait and three individual portraits (`src/assets/photos/`).
+- HMD's December 2026 product shoot: 52 photos (Canon EOS R, edited December 19, 2026) on a flat `#f1ecf2` backdrop, shared through Google Drive. Originals live outside the repo in `~/Developer/hmd-assets/drive/`; the 11 used on the site are in `src/assets/photos/shoot/`. They show the current muffler (slip-fit and V-band ends), the actuator and butterfly plate, the switch, the braided harness, band and V-band clamps, and the foam-packed box.
+- What the shoot changed: the switch in the kit is a round illuminated 12V push button, so the site says "illuminated switch" instead of the store's "toggle switch"; the harness is braided; it ships in a cut foam insert; V-band versions exist as finished parts.
+- Open questions for HMD: which shoot photos are the 4" and which the 5" (until then, shoot photos appear only where size doesn't matter, and the per-size galleries keep the store's photos); whether the switch latches or is momentary; what the stainless intake-style part in photos 0I1A2760–2805 is. That part isn't on the store, so it's left off the site.
 - Install guide PDF and install video (YouTube hm-bLks5KKE).
 - Four Instagram comments with handles, quoted on the current site.
 - The current site shows "4.9/5.0" with no source or count. Not used until a review app supplies it.

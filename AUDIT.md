@@ -16,6 +16,20 @@ Run December 21, 2026 against the production build (`npm run build`, served with
 | Full-page captures, 9 pages × 2 modes × 390 and 1280, reviewed by eye | No overflow, clipping or broken crops |
 | Fresh reviewer agent (no history) | 2 findings: 1 fixed, 1 disproved (below) |
 
+### Re-run after adding the December 2026 shoot (December 22, 2026)
+
+New: the home hero traced over a shoot photo, the switch redrawn as the kit's push button, the quiet page color matched to the shoot backdrop, shoot photos in "One switch", "304 stainless", a V-band preview, and the product pages' valve and in-the-box sections.
+
+| Check | Result |
+|---|---|
+| Type check, unit tests | 0 errors; 3/3 pass |
+| End-to-end (`npm run test:e2e`) | 11/11 pass |
+| axe, 9 pages × 2 modes | 0 violations |
+| Lighthouse (mobile), home and 4" product | 100 / 100 / 100 / 100 on both. LCP 1.5 s and 1.4 s, 0.25 MB and 0.29 MB |
+| Strict CSP, 9 pages × 2 modes | 0 violations |
+| Impeccable detector | 0 findings |
+| Captures, home and 4" product, 390 and 1280, both modes | Shoot photos sit on the quiet page with no visible edge (backdrop and page both render as 241, 236, 242); flow path re-traced to the new photo's loop legs |
+
 ## Found and fixed
 
 | Issue | Fix |

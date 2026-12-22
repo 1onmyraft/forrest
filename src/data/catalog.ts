@@ -21,6 +21,21 @@ export interface Photo {
   alt: string;
 }
 
+/** A side-profile cutout with the exhaust path traced over it (used by ValveDemo). */
+export interface Figure extends Photo {
+  /** Caption under the drawing. */
+  note: string;
+  /** Width of the coordinate system the geometry is written in; defaults to the image's pixel width. */
+  viewW?: number;
+  pipeY: number;
+  valveX: number;
+  valveR?: number;
+  /** Closed-valve route: along the pipe, up through the loop and canister, back down. */
+  loop: string;
+  /** The photo has a floor shadow that should fade out at the bottom. */
+  floorShadow: boolean;
+}
+
 export interface Product {
   /** Matches the Shopify handle, so URLs stay the same as the current store. */
   handle: string;
@@ -41,7 +56,7 @@ export interface Product {
   fitment: string;
   photos: Photo[];
   /** Side profile with the background removed; drawn at true relative scale. */
-  cutout: Photo;
+  cutout: Figure;
   /** HMD's own TikTok sound clip for this size. */
   clip: { id: string; title: string; length: number };
 }
@@ -52,7 +67,7 @@ const sharedSpecs = (size: number, length: number, height: number): [string, str
   ["Inlet / outlet", `${size}" OD`],
   ["Dimensions", `${length}" × ${height}"`],
   ["Valve", "12V electronically actuated"],
-  ["Control", "Illuminated toggle switch (included)"],
+  ["Control", "Illuminated 12V switch (included)"],
   ["Electrical", "5A fused harness (included)"],
   ["Mounting", `2 × ${size}" OD band clamps (included); tack weld recommended`],
   ["Finish", "Polished stainless"],
@@ -61,7 +76,7 @@ const sharedSpecs = (size: number, length: number, height: number): [string, str
 
 const features = (size: number) => [
   "TIG-welded 304 stainless steel, back purged for a clean internal weld",
-  "Electronically actuated valve, toggle-switch controlled",
+  "Electronically actuated valve, controlled by a switch in the cab",
   "Open for a deeper, louder note; closed for a quieter one",
   "Complete ready-to-use wiring harness, includes 5A fuse",
   "Heat and water-resistant harness routes from valve into the cab",
@@ -71,7 +86,7 @@ const features = (size: number) => [
 const inBox = (size: number) => [
   `1 × ${size}" Variable Muffler`,
   `2 × ${size}" OD band clamps`,
-  "1 × Wiring harness with illuminated toggle switch and 5A fuse",
+  "1 × Braided wiring harness with illuminated switch and 5A fuse",
   "1 × Installation guide",
 ];
 
@@ -90,7 +105,7 @@ export const products: Product[] = [
     length: 30,
     height: 14,
     summary:
-      "For 4\" diesel exhaust. An illuminated toggle switch in the cab opens the valve for a deeper, more aggressive tone and closes it for a quieter note.",
+      "For 4\" diesel exhaust. An illuminated switch in the cab opens the valve for a deeper, more aggressive tone and closes it for a quieter note.",
     features: features(4),
     specs: sharedSpecs(4, 30, 14),
     inBox: inBox(4),
@@ -104,7 +119,15 @@ export const products: Product[] = [
       { src: m4Tig, alt: "TIG-welded seam where the loop meets the main pipe" },
       { src: m4Kit, alt: '4" kit: muffler, two band clamps, wiring harness with switch' },
     ],
-    cutout: { src: cut4, alt: '4" Variable Muffler, side profile' },
+    cutout: {
+      src: cut4,
+      alt: '4" Variable Muffler, side profile',
+      note: 'Simplified drawing over the real 4" muffler.',
+      pipeY: 370,
+      valveX: 317,
+      loop: "M 0 370 H 160 C 192 370 192 350 192 320 V 210 C 192 150 225 122 290 122 H 610 C 680 122 712 150 712 210 V 320 C 712 350 718 370 745 370 H 890",
+      floorShadow: true,
+    },
     clip: { id: "7710292462094470430", title: '4" on a 6.7 Power Stroke', length: 34 },
   },
   {
@@ -133,7 +156,15 @@ export const products: Product[] = [
       { src: m5Weld3, alt: "Heat-tinted weld bead on the 5\" muffler" },
       { src: m5Kit, alt: '5" kit: muffler, two band clamps, wiring harness with switch' },
     ],
-    cutout: { src: cut5, alt: '5" Variable Muffler, side profile' },
+    cutout: {
+      src: cut5,
+      alt: '5" Variable Muffler, side profile',
+      note: 'Simplified drawing over the real 5" muffler.',
+      pipeY: 363,
+      valveX: 390,
+      loop: "M 0 363 H 205 C 238 363 238 340 238 305 V 200 C 238 142 270 115 330 115 H 650 C 712 115 742 142 742 200 V 305 C 742 340 748 363 780 363 H 958",
+      floorShadow: true,
+    },
     clip: { id: "7602662081518783775", title: '5" sound demo', length: 47 },
   },
 ];

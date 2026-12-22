@@ -98,7 +98,7 @@ export const installSteps: Step[] = [
     body: "Route the harness from the valve up to the cab, away from heat, moving parts and sharp edges. Zip-tie it every 12 inches.",
   },
   {
-    title: "Mount the toggle switch",
+    title: "Mount the switch",
     body: "Pick a spot you can reach without looking: center console, a dash blank or an aftermarket switch panel. Mount the switch and connect the harness.",
   },
   {
@@ -107,14 +107,14 @@ export const installSteps: Step[] = [
   },
   {
     title: "Test it",
-    body: "Start the engine and flip the toggle. You should hear and feel the valve click. Run the truck in both modes, then button everything up.",
+    body: "Start the engine and flip the switch. You should hear and feel the valve click. Run the truck in both modes, then button everything up.",
   },
 ];
 
 export const inTheBox = [
   "Variable muffler (4\" or 5\")",
   "2 stainless band clamps",
-  "Wiring harness with illuminated toggle switch and 5A fuse",
+  "Braided wiring harness with illuminated switch and 5A fuse",
   "Installation guide",
 ];
 
@@ -138,7 +138,7 @@ export const quotes = [
 /** HMD's own comparison against a typical vacuum-actuated universal valved muffler kit. */
 export const versusVacuum: [string, string, string][] = [
   ["How the valve moves", "12V electric actuator", "Vacuum actuator driven by a separate vacuum pump and control box"],
-  ["Control", "Hardwired illuminated toggle switch in the cab", "Wireless key fob remote"],
+  ["Control", "Hardwired illuminated switch in the cab", "Wireless key fob remote"],
   ["Extra parts to mount and route", "Wiring harness with 5A fuse", "Vacuum control box, vacuum tubing to each muffler, power adapter"],
   ["Sizes", '4" and 5"', "Varies by brand"],
   ["Mounting", "Band clamps included (tack weld recommended)", "Varies; some kits are weld-in"],
