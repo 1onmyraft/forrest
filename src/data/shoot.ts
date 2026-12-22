@@ -1,18 +1,18 @@
-// Photos from HMD's December 2026 product shoot (Canon EOS R, shot on a #f1ecf2 backdrop).
+// Photos from HMD's December 2026 product shoot (Canon EOS R), with the backdrop cut out.
 // Size isn't recorded per photo, so these are used only where the size doesn't matter.
-// The quiet page color matches the backdrop, so these sit on the page without a frame.
+// They're transparent, so the parts sit straight on the page in either mode.
 import type { Figure, Photo } from "./catalog";
 import heroCut from "../assets/photos/shoot/hero-cut.png";
-import switchPhoto from "../assets/photos/shoot/switch.jpg";
-import valveInside from "../assets/photos/shoot/valve-inside.jpg";
-import loop from "../assets/photos/shoot/loop.jpg";
-import weldTint from "../assets/photos/shoot/weld-tint.jpg";
-import actuatorMount from "../assets/photos/shoot/actuator-mount.jpg";
-import loopJunction from "../assets/photos/shoot/loop-junction.jpg";
-import vband from "../assets/photos/shoot/vband.jpg";
-import vbandClamps from "../assets/photos/shoot/vband-clamps.jpg";
-import kit from "../assets/photos/shoot/kit.jpg";
-import box from "../assets/photos/shoot/box.jpg";
+import switchPhoto from "../assets/photos/shoot/switch.webp";
+import valveInside from "../assets/photos/shoot/valve-inside.webp";
+import loop from "../assets/photos/shoot/loop.webp";
+import weldTint from "../assets/photos/shoot/weld-tint.webp";
+import actuatorMount from "../assets/photos/shoot/actuator-mount.webp";
+import loopJunction from "../assets/photos/shoot/loop-junction.webp";
+import vband from "../assets/photos/shoot/vband.webp";
+import vbandClamps from "../assets/photos/shoot/vband-clamps.webp";
+import kit from "../assets/photos/shoot/kit.webp";
+import box from "../assets/photos/shoot/box.webp";
 
 export const shoot = {
   switch: { src: switchPhoto, alt: "The illuminated 12V switch from the kit, with its wiring pigtail" },
@@ -31,11 +31,10 @@ export const shoot = {
 export const heroFigure: Figure = {
   src: heroCut,
   alt: "Variable Muffler, side profile, with the actuator on the main pipe",
-  note: "Simplified drawing over a real HMD muffler.",
+  note: "Simplified drawing over a real HMD muffler. Sound: our 4\" on a 6.7 Power Stroke, idling.",
   viewW: 958,
   pipeY: 298,
   valveX: 639,
   valveR: 34,
   loop: "M 0 298 H 172 C 204 298 214 277 214 250 V 213 C 214 161 262 118 319 118 H 639 C 708 118 770 161 770 213 V 250 C 770 277 780 298 812 298 H 958",
-  floorShadow: false,
 };

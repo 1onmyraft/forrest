@@ -1,0 +1,44 @@
+---
+// One truck: a poster, and a button per valve position that plays that part of HMD's own video.
+// Nothing downloads until a button is pressed (src/scripts/trucks.ts).
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import type { Truck } from "../data/trucks";
+import { link } from "../lib/paths";
+
+interface Props {
+  truck: Truck;
+  heading?: "h2" | "h3";
+  sizes?: string;
+  /** Load the poster right away (first screen). */
+  eager?: boolean;
+}
+const { truck, heading: Heading = "h3", sizes = "(min-width: 1000px) 30vw, (min-width: 640px) 45vw, 92vw", eager = false } = Astro.props;
+---
+
+<article class="truck" data-truck data-engine={truck.engine} data-src={link(`/media/trucks/${truck.id}.mp4`)}>
+  <div class="truck-media">
+    <Image src={truck.poster} alt={truck.alt} widths={[320, 576]} sizes={sizes} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} />
+    <span class="truck-state" aria-hidden="true"></span>
+  </div>
+  <div class="truck-controls" role="group" aria-label={`Play the ${truck.name}`}>
+    {
+      truck.cuts.map((c) => (
+        <button type="button" aria-pressed="false" data-start={c.start} data-end={c.end} data-valve={c.valve}>
+          <Icon name="play" size={18} />
+          {c.label}
+        </button>
+      ))
+    }
+  </div>
+  <div class="truck-copy">
+    <Heading>{truck.name}</Heading>
+    <p class="truck-spec">{truck.spec}{truck.size ? `, ${truck.size}" muffler` : ""}</p>
+    <p class="muted">{truck.note}</p>
+    <p><a class="truck-link" href={`https://www.tiktok.com/@hmd.fabs/video/${truck.tiktok}`}>Full video on TikTok<span class="visually-hidden">: {truck.name}</span></a></p>
+  </div>
+</article>
+
+<script>
+  import "../scripts/trucks";
+</script>

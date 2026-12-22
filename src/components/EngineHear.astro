@@ -1,0 +1,38 @@
+---
+// "Wanna hear it on your engine?": pick an engine, get a real truck running one. The pick is remembered.
+import TruckCard from "./TruckCard.astro";
+import Icon from "./Icon.astro";
+import { engines, truckFor, trucks } from "../data/trucks";
+import { link } from "../lib/paths";
+
+interface Props {
+  /** Prefer trucks running this muffler size. */
+  size?: 4 | 5;
+}
+const { size } = Astro.props;
+const picks = engines.map((e) => ({ ...e, truck: truckFor(e.id, size) }));
+// Before anyone picks, show a truck running this size with both an open and a closed clip.
+const first = (picks.find((p) => p.truck.cuts.length > 1 && (!size || p.truck.size === size)) ?? picks[0]).id;
+---
+
+<section class="band" id="hear" aria-labelledby="hear-title" data-engine-hear>
+  <div class="container band-grid">
+    <div class="band-copy">
+      <h2 class="display section-title" id="hear-title">Wanna hear it on your engine?</h2>
+      <p>Pick what you run. Real trucks, straight from our videos. Turn it up.</p>
+      <div class="engine-pick" role="group" aria-label="Your engine">
+        {picks.map((p) => <button type="button" data-pick={p.id} aria-pressed={p.id === first ? "true" : "false"}>{p.label}</button>)}
+      </div>
+      <p><a class="text-link" href={link("/pages/hear-it")}>Hear all {trucks.length} trucks <Icon name="arrow-right" size={18} /></a></p>
+    </div>
+    <div class="band-trucks">
+      {
+        picks.map((p) => (
+          <div data-for={p.id} hidden={p.id !== first}>
+            <TruckCard truck={p.truck} sizes="(min-width: 860px) 28rem, 92vw" />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

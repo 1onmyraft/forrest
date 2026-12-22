@@ -7,7 +7,8 @@ import founders from "../../assets/photos/founders.jpg";
 import austin from "../../assets/photos/austin.jpg";
 import forrest from "../../assets/photos/forrest.jpg";
 import giuseppe from "../../assets/photos/giuseppe.jpg";
-import ford from "../../assets/photos/truck-ford.jpg";
+import prototype from "../../assets/photos/prototype.jpg";
+import tailgate from "../../assets/photos/tailgate.jpg";
 
 const team = [
   {
@@ -30,15 +31,15 @@ const team = [
   },
 ];
 const process = [
-  ["Design", "Every product starts on our own trucks. We sketch, prototype and test on our personal builds, then refine until it works on every diesel platform we've tried."],
-  ["Build", "Hand-fabricated from 304 stainless and TIG-welded to our spec. Every unit is checked for fit and finish."],
+  ["Prototype", "It starts on our own trucks. The first muffler was too big and didn't quiet things down enough, so we kept refining it for two years, until we were proud to run it."],
+  ["Build", "Hand-fabricated from 304 stainless and TIG-welded to our spec. It's our own design, not a catalog part. Every unit is checked for fit and finish."],
   ["Test", "Before it ships, every muffler is function-tested: we cycle the valve, check the switch and harness, and inspect the welds."],
 ];
 ---
 
 <Base title="About" description="HMD Performance (formerly HMD Fabs) was started by Austin, Forrest and Giuseppe working on their own trucks.">
   <header class="container page-head">
-    <h1 class="display">Started on our own trucks</h1>
+    <h1 class="display">Three guys and their diesels</h1>
     <p class="lead">
       HMD Performance, formerly HMD Fabs, began with Austin, Forrest and Giuseppe working on their own diesels. The goal
       hasn't changed: parts that hold up to abuse and to time, and look good doing it.
@@ -71,11 +72,12 @@ const process = [
 
   <section class="section section-raised" aria-labelledby="how-title">
     <div class="container crew">
-      <div class="crew-photo">
-        <Image src={ford} alt="A lifted Ford Super Duty on a dirt road" widths={[700, 1400]} sizes="(min-width: 860px) 55vw, 92vw" loading="lazy" />
+      <div class="about-photos">
+        <figure><Image src={prototype} alt="The first HMD prototype muffler standing on a shop floor" widths={[320, 576]} sizes="(min-width: 860px) 27vw, 46vw" loading="lazy" /><figcaption>The first prototype</figcaption></figure>
+        <figure><Image src={tailgate} alt="Two of the HMD crew on a tailgate in the shop with a muffler between them" widths={[320, 576]} sizes="(min-width: 860px) 27vw, 46vw" loading="lazy" /><figcaption>In the shop</figcaption></figure>
       </div>
       <div class="crew-copy">
-        <h2 class="display section-title" id="how-title">How we build</h2>
+        <h2 class="display section-title" id="how-title">How a muffler gets made</h2>
         <dl class="process">
           {
             process.map(([k, v]) => (

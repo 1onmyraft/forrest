@@ -2,6 +2,8 @@
 import "../styles/global.css";
 import Icon from "../components/Icon.astro";
 import ValveSwitch from "../components/ValveSwitch.astro";
+import EmailForm from "../components/EmailForm.astro";
+import Nudge from "../components/Nudge.astro";
 import { site } from "../site.config";
 import { bySize } from "../data/catalog";
 import { isPreview, link, storePath } from "../lib/paths";
@@ -22,6 +24,7 @@ const year = new Date().getFullYear();
 const current = path.replace(/\/$/, "") || "/";
 const nav = [
   { path: "/collections/all", label: "Shop" },
+  { path: "/pages/hear-it", label: "Hear it" },
   { path: "/pages/installation", label: "Install" },
   { path: "/pages/about-us", label: "About" },
   { path: "/pages/faq", label: "FAQ" },
@@ -48,7 +51,8 @@ const orgSchema = {
     {isPreview && <meta name="robots" content="noindex" />}
     <link rel="icon" href={link("/favicon.svg")} type="image/svg+xml" />
     <link rel="preload" href={link("/fonts/archivo.woff2")} as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#f1ecf2" />
+    <link rel="preload" href={link("/fonts/archivo-italic.woff2")} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#3a3d41" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
@@ -69,20 +73,20 @@ const orgSchema = {
     <a class="skip-link" href="#main">Skip to content</a>
 
     {
-      site.prototype && (
-        <aside class="prototype-bar" aria-label="About this page">
-          <p>
-            Redesign concept. Products, prices and copy come from hmdperformance.com (December 21, 2026). Pre-order buttons
-            open HMD's real Shopify checkout.
-          </p>
+      site.announcement && (
+        <aside aria-label="Announcement">
+          <a class="banner" href={link("/collections/all")}>
+            <span class="banner-main">{site.announcement}</span>
+            <span class="banner-side">{site.formerName} is now {site.name}</span>
+          </a>
         </aside>
       )
     }
 
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href={link("/")} aria-label={`${site.name} home`}>
-          <span class="brand-mark">HMD</span>
+        <a class="brand" href={link("/")}>
+          <span class="brand-mark">HMD</span>{" "}
           <span class="brand-word">Performance</span>
         </a>
         <nav class="header-nav" aria-label="Main">
@@ -95,6 +99,9 @@ const orgSchema = {
           }
         </nav>
         <div class="header-tools">
+          <button class="sound-toggle sound-toggle-icon" type="button" data-sound-toggle aria-pressed="true" aria-label="Switch sound">
+            <Icon name="sound" /><Icon name="muted" />
+          </button>
           <ValveSwitch size="sm" />
           <a class="button button-solid header-cta" href={link("/collections/all")}>Pre-order</a>
           <details class="menu">
@@ -104,6 +111,11 @@ const orgSchema = {
                 {nav.map((item) => <a href={link(item.path)}>{item.label}</a>)}
                 <a href={link("/pages/contact")}>Contact</a>
               </nav>
+              <button class="sound-toggle" type="button" data-sound-toggle>
+                <Icon name="sound" /><Icon name="muted" />
+                <span class="sound-on">Switch sound on</span>
+                <span class="sound-off">Switch sound off</span>
+              </button>
             </div>
           </details>
         </div>
@@ -121,23 +133,18 @@ const orgSchema = {
             <span class="brand-mark">HMD</span>
             <span class="brand-word">Performance</span>
           </a>
-          <p>Formerly {site.formerName}. Same crew, same mufflers. Designed in California, shipped to {site.shipsTo}.</p>
+          <p>Three guys, a shop full of diesels. Designed in California, shipped to {site.shipsTo}.</p>
           <p>
             <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>, answered by the founders {site.contact.replyTime}.
           </p>
         </div>
         {
           site.newsletterAction && (
-            <form class="signup" method="post" action={site.newsletterAction} accept-charset="UTF-8">
-              <input type="hidden" name="form_type" value="customer" />
-              <input type="hidden" name="utf8" value="✓" />
-              <input type="hidden" name="contact[tags]" value="newsletter" />
-              <label for="signup-email">Hear about the next batch and the V-band versions first</label>
-              <div class="signup-row">
-                <input id="signup-email" type="email" name="contact[email]" autocomplete="email" required placeholder="you@example.com" />
-                <button class="button button-solid" type="submit">Sign up</button>
-              </div>
-            </form>
+            <div class="signup" id="signup">
+              <h2>We'll email you when there's stock</h2>
+              <p>New batches, V-band versions and what we're testing next. That's it.</p>
+              <EmailForm id="signup" button="Sign me up" />
+            </div>
           )
         }
       </div>
@@ -152,6 +159,7 @@ const orgSchema = {
         <nav aria-label="Help">
           <h2>Help</h2>
           <ul>
+            <li><a href={link("/pages/hear-it")}>Hear it</a></li>
             <li><a href={link("/pages/installation")}>Install guide</a></li>
             <li><a href={link("/pages/faq")}>FAQ</a></li>
             <li><a href={link("/pages/contact")}>Contact</a></li>
@@ -177,13 +185,20 @@ const orgSchema = {
         </nav>
       </div>
       <div class="container footer-legal">
-        <p>{site.legalUse} Not legal for use on public roads in California.</p>
+        <p>{site.name}, formerly {site.formerName}. {site.legalUse}</p>
+        {site.prototype && <p>Redesign concept. Products and prices come from hmdperformance.com (December 21, 2026). Checkout is HMD's real Shopify store.</p>}
         <p>© {year} {site.name}</p>
       </div>
     </footer>
 
+    <Nudge />
+    {/* The real valve moving on a 6.7 Power Stroke with HMD's 4" muffler, idling. Cut from HMD's own video. */}
+    <audio data-valve-sound="open" src={link("/media/valve-open.m4a")} preload="none"></audio>
+    <audio data-valve-sound="closed" src={link("/media/valve-close.m4a")} preload="none"></audio>
+
     <script>
       import "../scripts/valve";
+      import "../scripts/nudge";
       // Close the mobile menu on outside click or Escape.
       const menu = document.querySelector<HTMLDetailsElement>(".menu")!;
       document.addEventListener("click", (e) => {

@@ -6,6 +6,30 @@ Sites: **HMD now** = hmdperformance.com today, **VT** = Valvetronic Designs (the
 
 0 = missing, 1 = partly there, 2 = done well. ★ = can only rise with a real-world input from HMD (see the last section).
 
+## Against the current site, December 22, 2026
+
+What Forrest asked for, and what changed:
+
+| On the site now | In the redesign |
+|---|---|
+| White "Get drop alerts" popup over the page on arrival, on every page including the cart; asks for full name | No popup on arrival. "Email me when the next batch is ready" sits beside each product and asks for first name and email. A small corner bar appears only after 15 seconds and real scrolling, once per 60 days |
+| Rebrand card in the corner, stacked with the popup, plus a rebrand line in the top bar | One quiet line in the orange bar and one in the footer |
+| Orange buttons and bands on black | The same orange (`#ff5b1f`), used bigger: top bar, "Wanna hear it on your engine?", trucks page. Amber when the valve is closed |
+| Condensed upright headings | Heavy wide italics, related to the logo without copying it |
+| No sound anywhere | The switch plays a real valve opening and closing; nine trucks play open and closed |
+| "Sold out" ends the visit | Sold out swaps the buy button for the stock email form |
+| Terms checkbox in the cart | The same checkbox, word for word, in the checkout step; nothing reaches Shopify until it's ticked |
+| Founders on the About page only | First names, the first prototype, the shop and Giuseppe's own words on the home page |
+
+| Mobile, December 22, 2026 | Perf | A11y | Best practices | SEO | LCP | Blocking time | Weight |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| **Redesign home** | 99 | 100 | 100 | 100 | 1.6 s | 72 ms | 0.45 MB |
+| Current home | 63 | 90 | 77 | 100 | 3.5 s | 858 ms | 4.06 MB |
+| **Redesign 4" product** | 100 | 100 | 100 | 100 | 1.3 s | 0 ms | 0.49 MB |
+| Current 4" product | 85 | 89 | 77 | 100 | 1.8 s | 438 ms | 4.04 MB |
+
+One Lighthouse run each, so allow about ±10 points on the current site's scores.
+
 ## Informative
 
 | | HMD now | VT | QTP | GD | SPE | XF | **Redesign** |
@@ -15,11 +39,11 @@ Sites: **HMD now** = hmdperformance.com today, **VT** = Valvetronic Designs (the
 | What's in the box | 2 | 2 | 2 | 0 | 2 | 1 | **2** |
 | Install steps, time, tools | 2 | 1 | 1 | 0 | 2 | 0 | **2** |
 | How the control works | 2 | 2 | 1 | 1 | 2 | 1 | **2** |
-| Sound evidence | 0 | 1 | 1 | 2 | 1 | 0 | **1★** |
+| Sound evidence | 0 | 1 | 1 | 2 | 1 | 0 | **2★** |
 | Legal and compliance clarity | 2 | 0 | 1 | 0 | 1 | 0 | **2** |
 | Lead time, shipping, returns, warranty near the button | 1 | 2 | 0 | 1 | 2 | 1 | **1★** |
 | Price clarity | 2 | 1 | 1 | 2 | 2 | 2 | **2** |
-| *Subtotal (/18)* | *13* | *12* | *9* | *9* | *16* | *7* | ***16*** |
+| *Subtotal (/18)* | *13* | *12* | *9* | *9* | *16* | *7* | ***17*** |
 
 ## Persuasive
 
@@ -32,11 +56,11 @@ Sites: **HMD now** = hmdperformance.com today, **VT** = Valvetronic Designs (the
 | Distinctive look | 0 | 1 | 0 | 1 | 0 | 0 | **2** |
 | Offer clarity (ship date, cancellation, bundles, financing) | 1 | 2 | 1 | 2 | 2 | 1 | **2** |
 | *Subtotal (/12)* | *5* | *9* | *4* | *9* | *4* | *1* | ***11*** |
-| **Total (/30)** | **18** | **21** | **13** | **18** | **20** | **8** | **27** |
+| **Total (/30)** | **18** | **21** | **13** | **18** | **20** | **8** | **28** |
 
 The redesign never scores below the current site on any row.
 
-## Speed and accessibility (Lighthouse, mobile)
+## Speed and accessibility against competitors (Lighthouse, mobile, December 21)
 
 | Page | Perf | A11y | Best practices | SEO | LCP | Blocking time | Weight |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -55,20 +79,20 @@ About 1.3 MB of the current site's 4 MB is hCaptcha, loaded on every page by the
 ## Where the redesign wins
 
 1. **It shows the valve working.** Flip the switch and the valve turns on HMD's own product photo, the exhaust reroutes from the muffler loop to straight through, and the whole page goes from quiet to loud. No competitor demonstrates the mechanism on the actual part.
-2. **Price, size and ship window in the first screen.** Both prices, "Pre-order now. Ships 4–5 weeks", and the legal line show without scrolling. The current hero has no price.
+2. **Price, size and ship window in the first screen.** Both prices and "Pre-order now. Ships 4–5 weeks" show without scrolling. The current hero has no price.
 3. **Sizes at true scale.** The 4" (30") and 5" (25") are drawn from their real side profiles at their listed lengths. This also answers a question the current site leaves open: the 5" is the shorter one.
 4. **Fit check before buying.** Pipe OD with the tape-measure trick (12.6" around = 4", 15.7" = 5"), the length and height to clear, actuator orientation, and a switched 12V source.
 5. **The buy box carries the policies.** Cancel any time before it ships, 30-day returns if uninstalled, US delivery time, and the founders' email. These are taken from HMD's own policy pages, which the current product page only links to.
-6. **Sound on the site.** HMD's own TikTok clips (5" demo, 4" on a 6.7 Power Stroke) play in place, click-to-load, with an honest "preview, not a measurement" caveat.
+6. **Hear it on your engine.** Nine real trucks play open and closed on demand, sorted by Cummins, Power Stroke and Duramax, and the valve switch itself plays the real recording. No competitor lets you compare the two on a truck like yours.
 7. **Removed what hurts trust.** It drops the unsourced "4.9/5.0" rating, the unmeasured "near-silent", the 4× marquee and the rebrand popup.
-8. **Speed.** Pages are about 14–15× lighter than the current site (0.26–0.28 MB against 4.0 MB), with 1.4–1.6 s LCP against 2.8–3.2 s and no hCaptcha on page load.
+8. **Speed.** Pages are about 7–11× lighter than the current site (0.36–0.56 MB against 4.0 MB), with 1.3–2.7 s LCP and no hCaptcha on page load.
 9. **No URL changes.** Every path matches the current store (`/products/new-5-variable-muffler`, `/pages/installation`, …), so search rankings and shared links survive the switch.
 
 ## Where it can't win yet ★
 
 These need something from HMD; nothing is missing in the code.
 
-1. **Sound evidence (GD scores 2).** GD embeds third-party reviewers. HMD has no third-party reviews yet. The strongest move no competitor has made is to record one controlled clip per size (same truck, same mic spot, idle and a rev, closed then open) with a phone dB reading for each.
+1. **Independent sound evidence.** The trucks page is HMD's own footage; GD embeds third-party reviewers. The strongest move no competitor has made is to record one controlled clip per size (same truck, same mic spot, idle and a rev, closed then open) with a phone dB reading for each.
 2. **Warranty near the button (VT, SPE score 2).** HMD doesn't state a warranty anywhere. If they offer one, add a row to the buy box facts in `src/pages/products/[handle].astro`.
 3. **Counted reviews (VT, GD score 2).** Install a review app in Shopify (Judge.me or Yotpo), then show its average and count. Never type a rating by hand.
 4. **Per-truck fitment list.** Cummins, Duramax and Power Stroke notes need HMD's install experience.
@@ -76,6 +100,6 @@ These need something from HMD; nothing is missing in the code.
 
 ## What it deliberately doesn't copy
 
-- Emissions-delete footage or products. Two of HMD's own TikToks show a deleted truck or say "socal approved??!"; neither is used.
+- Emissions-delete footage or products. Three of HMD's own TikToks mention a deleted truck or say "socal approved??!"; none is used or linked.
 - Street-use hype ("Quiet for the street, riot for the strip") and #1 superlatives.
 - Countdown timers, promo-code stacks and catalog menus. HMD sells two SKUs, so one focused path wins.

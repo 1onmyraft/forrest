@@ -1,0 +1,24 @@
+---
+// A small bar in the corner that offers batch emails. It never covers the page, never opens on arrival and never takes
+// focus: it waits for real interest (see src/scripts/nudge.ts), shows once, and stays gone after it's closed.
+import EmailForm from "./EmailForm.astro";
+import Icon from "./Icon.astro";
+import { site } from "../site.config";
+---
+
+{
+  site.newsletterAction && (
+    <aside class="nudge" data-nudge data-seconds={site.nudge.minSeconds} data-days={site.nudge.quietDays} aria-label="Batch emails" hidden>
+      <button class="nudge-close" type="button" data-nudge-close aria-label="Close">
+        <Icon name="close" />
+      </button>
+      <details>
+        <summary>
+          <span class="nudge-title">Want a heads-up on the next batch?</span>
+          <span class="nudge-cta">Email me</span>
+        </summary>
+        <EmailForm id="nudge" tags={["batch-alerts"]} button="Let me know" />
+      </details>
+    </aside>
+  )
+}

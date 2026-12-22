@@ -1,0 +1,36 @@
+---
+// A product at true scale beside the other size, with the three things people want next: buy, hear it, stock email.
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import { formatPrice, type Product } from "../data/catalog";
+import { link } from "../lib/paths";
+
+interface Props {
+  product: Product;
+  heading?: "h2" | "h3";
+  eager?: boolean;
+}
+const { product: p, heading: Heading = "h3", eager = false } = Astro.props;
+const href = link(`/products/${p.handle}`);
+---
+
+<div class="size-row">
+  <figure class:list={["size-figure", `len-${p.length}`]}>
+    <a href={href} tabindex="-1" aria-hidden="true">
+      <Image src={p.cutout.src} alt="" widths={[480, 960]} sizes="(min-width: 760px) 55vw, 92vw" loading={eager ? "eager" : "lazy"} />
+    </a>
+    <figcaption class="ruler">
+      <span>{p.length}" long</span>
+    </figcaption>
+  </figure>
+  <div class="size-info">
+    <Heading class="display"><a href={href}>{p.name}</a></Heading>
+    <p class="size-price">{formatPrice(p.price)}</p>
+    <p class="muted">{p.summary}</p>
+    <div class="size-actions">
+      <a class="button button-solid" href={href}>{p.available ? `Pre-order the ${p.short}` : `See the ${p.short}`}</a>
+      <a class="hear-link" href={link("/pages/hear-it")}><Icon name="sound" />Wanna hear it on your engine?</a>
+      <a class="quiet-link" href={`${href}#notify`}>{p.available ? "Email me about the next batch" : "Sold out. Email me when it's back"}</a>
+    </div>
+  </div>
+</div>

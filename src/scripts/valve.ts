@@ -1,10 +1,15 @@
 // The valve switch. Every [data-valve-switch] on the page controls one shared state:
-// <html data-mode="closed|open">. "closed" = quiet, light page; "open" = loud, dark page.
+// <html data-mode="closed|open">. "closed" = quiet, grey page; "open" = loud, black page.
 // The inline script in Base.astro applies the saved state before first paint.
+// Pressing a switch also plays the real thing: a 6.7 Power Stroke idling while its HMD valve moves.
+import { get, set } from "./prefs";
 
 export type Mode = "closed" | "open";
 const KEY = "hmd-valve";
+const SOUND = "hmd-sound";
 const root = document.documentElement;
+const clip = (mode: Mode) => document.querySelector<HTMLAudioElement>(`[data-valve-sound="${mode}"]`)!;
+const current = (): Mode => (root.dataset.mode === "open" ? "open" : "closed");
 
 function sync(mode: Mode): void {
   for (const el of document.querySelectorAll<HTMLElement>("[data-valve-switch]")) {
@@ -19,19 +24,57 @@ export function setMode(mode: Mode): void {
   root.dataset.mode = mode;
   sync(mode);
   window.setTimeout(() => root.classList.remove("mode-shifting"), 500);
-  try {
-    localStorage.setItem(KEY, mode);
-  } catch {
-    // Storage blocked: the switch still works for this page.
-  }
+  set(KEY, mode);
 }
 
-sync(root.dataset.mode === "open" ? "open" : "closed");
+let sound = get(SOUND) !== "off";
+function showSound(): void {
+  for (const el of document.querySelectorAll<HTMLElement>("[data-sound-toggle]")) {
+    if (el.ariaPressed !== null) el.ariaPressed = String(sound); // The icon-only one; the others say it in words.
+    el.dataset.on = String(sound);
+  }
+}
+function silence(): void {
+  for (const m of ["open", "closed"] as const) clip(m).pause();
+}
+
+sync(current());
+showSound();
+
 document.addEventListener("click", (event) => {
-  const el = (event.target as Element).closest("[data-valve-switch]");
-  if (el) setMode(root.dataset.mode === "open" ? "closed" : "open");
+  const target = event.target as Element;
+  if (target.closest("[data-valve-switch]")) {
+    const next = current() === "open" ? "closed" : "open";
+    setMode(next);
+    if (sound) {
+      silence();
+      clip(next).currentTime = 0;
+      clip(next).play().catch(() => {}); // The browser refused or the file failed: the switch still works.
+    }
+  } else if (target.closest("[data-sound-toggle]")) {
+    sound = !sound;
+    set(SOUND, sound ? "on" : "off");
+    if (!sound) silence();
+    showSound();
+  }
 });
-// Another tab flipped it.
+
+// Fetch the next clip as soon as someone reaches for a switch, so it plays on the press.
+const warm = (event: Event) => {
+  if (sound && (event.target as Element).closest?.("[data-valve-switch]")) clip(current() === "open" ? "closed" : "open").preload = "auto";
+};
+for (const type of ["pointerover", "touchstart", "focusin"]) document.addEventListener(type, warm, { passive: true });
+
+// One sound at a time, across the switch and every video.
+document.addEventListener(
+  "play",
+  (event) => {
+    for (const m of document.querySelectorAll<HTMLMediaElement>("audio, video")) if (m !== event.target) m.pause();
+  },
+  true,
+);
+
+// Another tab flipped it (silently).
 window.addEventListener("storage", (event) => {
   if (event.key === KEY && (event.newValue === "open" || event.newValue === "closed")) setMode(event.newValue);
 });

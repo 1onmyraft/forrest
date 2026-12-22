@@ -1,6 +1,8 @@
 ---
 // The large switch is drawn after the illuminated push-button that ships in the kit (see shoot.switch);
 // the small one is the header control. All instances stay in sync (src/scripts/valve.ts).
+import Icon from "./Icon.astro";
+
 interface Props {
   size?: "lg" | "sm";
   id?: string;
@@ -10,6 +12,7 @@ const { size = "lg", id } = Astro.props;
 
 {
   size === "lg" ? (
+    <div class="vswitch-wrap">
     <button class="vswitch" type="button" role="switch" aria-checked="false" aria-label="Exhaust valve" data-valve-switch id={id}>
       <span class="vswitch-bezel" aria-hidden="true">
         <span class="vswitch-cap">
@@ -32,6 +35,12 @@ const { size = "lg", id } = Astro.props;
         </span>
       </span>
     </button>
+    <button class="sound-toggle" type="button" data-sound-toggle>
+      <Icon name="sound" /><Icon name="muted" />
+      <span class="sound-on">Sound on</span>
+      <span class="sound-off">Sound off</span>
+    </button>
+    </div>
   ) : (
     <button class="vswitch-sm" type="button" role="switch" aria-checked="false" aria-label="Exhaust valve" data-valve-switch>
       <span class="vswitch-sm-track" aria-hidden="true">

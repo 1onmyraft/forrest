@@ -4,7 +4,9 @@ import Base from "../../layouts/Base.astro";
 import ValveSwitch from "../../components/ValveSwitch.astro";
 import ValveDemo from "../../components/ValveDemo.astro";
 import FaqList from "../../components/FaqList.astro";
-import TikTok from "../../components/TikTok.astro";
+import EngineHear from "../../components/EngineHear.astro";
+import Notify from "../../components/Notify.astro";
+import Checkout from "../../components/Checkout.astro";
 import Icon from "../../components/Icon.astro";
 import { site } from "../../site.config";
 import { products, formatPrice, type Product } from "../../data/catalog";
@@ -48,7 +50,7 @@ const schema = [
 
 <Base title={product.name} description={`${product.summary} ${formatPrice(product.price)}, pre-order.`} schema={schema}>
   <div class="container product">
-    <ul class="gallery" aria-label="Photos">
+    <ul class="gallery" aria-label="Photos" tabindex="0">
       {
         product.photos.map((photo, i) => (
           <li>
@@ -69,10 +71,10 @@ const schema = [
       <h1 class="display">{product.name}</h1>
       <p class="buy-price">{formatPrice(product.price)}</p>
       <p>{product.summary}</p>
-      <p class="muted">{product.shipping}</p>
+      {product.available && <p class="muted">{product.shipping}</p>}
       {
         product.available ? (
-          <div class="buy-row" data-buy data-variant={product.shopifyVariantId} data-domain={site.checkout.provider === "shopify" ? site.checkout.storeDomain : ""}>
+          <div class="buy-row" data-buy data-variant={product.shopifyVariantId} data-price={product.price} data-domain={site.checkout.provider === "shopify" ? site.checkout.storeDomain : ""}>
             <div class="qty" role="group" aria-label="Quantity">
               <button type="button" data-step="-1" aria-label="One fewer" disabled>
                 <Icon name="minus" />
@@ -83,18 +85,22 @@ const schema = [
               </button>
             </div>
             {href ? (
-              <a class="button button-solid" href={href} data-checkout>
-                Pre-order now
-              </a>
+              <>
+                <button class="button button-solid" type="button" data-checkout>
+                  Pre-order now
+                </button>
+                <noscript><a href={`${site.url}/products/${product.handle}`}>Order on the store</a></noscript>
+              </>
             ) : (
               <span class="button button-solid" aria-disabled="true">Checkout isn't connected</span>
             )}
           </div>
         ) : (
-          <p class="button" aria-disabled="true">Sold out</p>
+          <p class="sold-out">Sold out right now</p>
         )
       }
-      <p class="legal-note">{site.legalUse} Not legal on public roads in California.</p>
+      <p><a class="hear-link" href="#hear"><Icon name="sound" />Wanna hear it on your engine?</a></p>
+      <Notify product={product} />
       <ul class="facts">
         <li><span>Cancel</span><span>Any time before it ships</span></li>
         <li><span>Shipping</span><span>To {site.shipsTo}. Rates at checkout; US delivery usually 3–7 business days after it ships. <a href={`${site.policyBase}/shipping-policy`}>Shipping policy</a></span></li>
@@ -120,15 +126,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="section" aria-labelledby="hear-title">
-    <div class="container hear">
-      <div class="section-head">
-        <h2 class="display section-title" id="hear-title">Hear it</h2>
-        <p class="lead">From HMD's TikTok. Sound changes with the truck, the rest of the exhaust and the phone's mic, so treat it as a preview, not a measurement.</p>
-      </div>
-      <TikTok {...product.clip} />
-    </div>
-  </section>
+  <EngineHear size={product.size} />
 
   <section class="section" aria-label="Details">
     <div class="container detail-grid">
@@ -202,12 +200,14 @@ const schema = [
     </div>
   </section>
 
+  {product.available && href && <Checkout product={product} />}
+
   <script>
     import { checkoutHref, MAX_QTY } from "../../lib/checkout";
 
     const box = document.querySelector<HTMLElement>("[data-buy]");
-    const link = box?.querySelector<HTMLAnchorElement>("[data-checkout]");
-    if (box && link && box.dataset.domain) {
+    const buy = box?.querySelector<HTMLButtonElement>("[data-checkout]");
+    if (box && buy && box.dataset.domain) {
       const out = box.querySelector<HTMLOutputElement>("[data-qty]")!;
       const [minus, plus] = box.querySelectorAll<HTMLButtonElement>("[data-step]");
       const item = { shopifyVariantId: box.dataset.variant! };
@@ -217,8 +217,7 @@ const schema = [
         out.textContent = String(qty);
         minus.disabled = qty <= 1;
         plus.disabled = qty >= MAX_QTY;
-        link.href = checkoutHref(item, qty, shop)!;
-        link.textContent = qty > 1 ? `Pre-order ${qty} now` : "Pre-order now";
+        buy.textContent = qty > 1 ? `Pre-order ${qty} now` : "Pre-order now";
       };
       for (const b of [minus, plus]) {
         b.addEventListener("click", () => {
@@ -226,6 +225,21 @@ const schema = [
           render();
         });
       }
+
+      // Pre-order opens the checkout step; Shopify opens only once the terms are ticked.
+      const dialog = document.querySelector<HTMLDialogElement>("[data-checkout-dialog]")!;
+      const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+      buy.addEventListener("click", () => {
+        dialog.querySelector("[data-line-qty]")!.textContent = String(qty);
+        dialog.querySelector("[data-line-total]")!.textContent = money.format((Number(box.dataset.price) * qty) / 100);
+        dialog.showModal();
+      });
+      dialog.querySelector("[data-checkout-close]")!.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (e) => e.target === dialog && dialog.close());
+      dialog.querySelector("form")!.addEventListener("submit", (e) => {
+        e.preventDefault(); // Only fires when the required checkbox is ticked.
+        location.href = checkoutHref(item, qty, shop)!;
+      });
     }
   </script>
 </Base>

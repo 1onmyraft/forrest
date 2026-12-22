@@ -30,6 +30,31 @@ New: the home hero traced over a shoot photo, the switch redrawn as the kit's pu
 | Impeccable detector | 0 findings |
 | Captures, home and 4" product, 390 and 1280, both modes | Shoot photos sit on the quiet page with no visible edge (backdrop and page both render as 241, 236, 242); flow path re-traced to the new photo's loop legs |
 
+### Re-run after Forrest's feedback (December 22, 2026)
+
+New: graphite and black modes with amber and orange, italic display type, cut-out photos, real switch sound, the trucks page, stock emails, the corner prompt, and the checkout step.
+
+| Check | Result |
+|---|---|
+| Type check, unit tests | 0 errors; 3/3 pass |
+| End-to-end (`npm run test:e2e`), autoplay blocked as in a real browser | 15/15 pass. New: the switch plays the right recording and mute sticks; all 19 truck clips start inside their cut and stop at the end; the terms match the current store word for word and block checkout until ticked; the email form asks only for first name and email and carries the right tags; the corner prompt stays shut on time alone and stays closed once dismissed |
+| axe, 10 pages × 2 modes × 390 and 1280, plus the checkout, email form and prompt open | 0 violations |
+| Lighthouse (mobile), home, both products, trucks, about | Performance 96–100; accessibility, best practices and SEO 100 |
+| Strict CSP, 10 pages × 2 modes, plus switch sound, truck clips and YouTube | 0 violations |
+| Impeccable detector, home, trucks and 5" product | 0 findings after wrapping two captions |
+| Sold-out build (4" set to `available: false`) | No buy button or checkout; email form opens by itself |
+
+| Found this round | Fix |
+|---|---|
+| The pre-order link skipped Shopify's cart, and with it the store's required terms checkbox | Checkout step with the same checkbox; pre-order is a button, so no link can bypass it |
+| Pressing Open while Closed was playing on the same truck cancelled the new clip (late pause event) | Pauses only count while a clip is running |
+| Backdrop left inside the hero muffler's gaps, a pale floor halo on both store cutouts, and a slit in the 5" pipe, all hidden by the old light page | Repaired in the image files; supersedes the CSS mask noted below |
+| Sound button made the phone header 30 px too wide | Moved into the phone menu |
+| Closing photo covered its own dark overlay | Layer order fixed; text sits clear of the truck |
+| A customer's licence plate was readable in one clip | Re-cropped |
+| One truck's full video mentions an emissions delete | Truck removed |
+| Logo and sound buttons had names that didn't match their text; the top bar was outside any landmark; the swipe gallery wasn't reachable by keyboard | Fixed |
+
 ## Found and fixed
 
 | Issue | Fix |
@@ -61,7 +86,7 @@ New: the home hero traced over a shoot photo, the switch redrawn as the kit's pu
 
 1. **Real phones and other browsers.** Captures and tests used headless Chrome. Safari and Firefox weren't run; both support variable `font-stretch` and CSS masks, but that's not verified here.
 2. **Live checkout.** The pre-order links are built and unit-tested against HMD's real variant IDs, but no cart link was opened, so nothing was added to HMD's store.
-3. **Newsletter.** The form posts to Shopify's customer endpoint; it wasn't submitted, to avoid creating a real subscriber.
-4. **Embeds playing.** Tests confirm the YouTube and TikTok frames load the right IDs on click (external requests were blocked); playback itself and the clips' audio weren't reviewed.
+3. **Emails.** The forms post to Shopify's customer endpoint; none was submitted, to avoid creating a real subscriber. Shopify may show its own captcha page after submitting.
+4. **How it sounds.** Clips were cut by HMD's captions and by measuring the audio; nobody has listened to them on phone speakers. YouTube playback itself wasn't tested (external requests were blocked).
 5. **Dimension labels.** "30" × 14"" is read as length × height from the photos; HMD should confirm.
 6. **Legal.** The off-highway wording is HMD's own, unchanged. No one checked it for any state.

@@ -32,8 +32,6 @@ export interface Figure extends Photo {
   valveR?: number;
   /** Closed-valve route: along the pipe, up through the loop and canister, back down. */
   loop: string;
-  /** The photo has a floor shadow that should fade out at the bottom. */
-  floorShadow: boolean;
 }
 
 export interface Product {
@@ -44,6 +42,7 @@ export interface Product {
   short: string;
   price: number;
   shopifyVariantId: string;
+  /** Set to false when it sells out: Pre-order is replaced by "Email me when it's back". */
   available: boolean;
   shipping: string;
   /** Listed dimensions, inches. */
@@ -57,8 +56,6 @@ export interface Product {
   photos: Photo[];
   /** Side profile with the background removed; drawn at true relative scale. */
   cutout: Figure;
-  /** HMD's own TikTok sound clip for this size. */
-  clip: { id: string; title: string; length: number };
 }
 
 const sharedSpecs = (size: number, length: number, height: number): [string, string][] => [
@@ -126,9 +123,7 @@ export const products: Product[] = [
       pipeY: 370,
       valveX: 317,
       loop: "M 0 370 H 160 C 192 370 192 350 192 320 V 210 C 192 150 225 122 290 122 H 610 C 680 122 712 150 712 210 V 320 C 712 350 718 370 745 370 H 890",
-      floorShadow: true,
     },
-    clip: { id: "7710292462094470430", title: '4" on a 6.7 Power Stroke', length: 34 },
   },
   {
     handle: "new-5-variable-muffler",
@@ -163,9 +158,7 @@ export const products: Product[] = [
       pipeY: 363,
       valveX: 390,
       loop: "M 0 363 H 205 C 238 363 238 340 238 305 V 200 C 238 142 270 115 330 115 H 650 C 712 115 742 142 742 200 V 305 C 742 340 748 363 780 363 H 958",
-      floorShadow: true,
     },
-    clip: { id: "7602662081518783775", title: '5" sound demo', length: 47 },
   },
 ];
 

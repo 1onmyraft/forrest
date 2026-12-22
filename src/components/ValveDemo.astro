@@ -30,7 +30,7 @@ const gid = `heat-${Math.round(W)}-${figure.valveX}`;
       sizes="(min-width: 1000px) 58vw, 92vw"
       loading={priority ? "eager" : "lazy"}
       fetchpriority={priority ? "high" : undefined}
-      class:list={["vdemo-photo", { "has-floor": figure.floorShadow }]}
+      class="vdemo-photo"
     />
     <svg class="vdemo-flow" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" preserveAspectRatio="none">
       <defs>

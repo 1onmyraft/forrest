@@ -1,0 +1,66 @@
+---
+import Base from "../../layouts/Base.astro";
+import TruckCard from "../../components/TruckCard.astro";
+import Icon from "../../components/Icon.astro";
+import { site } from "../../site.config";
+import { bySize, formatPrice } from "../../data/catalog";
+import { engines, trucks } from "../../data/trucks";
+import { link } from "../../lib/paths";
+---
+
+<Base title="Hear it" description={`Hear the HMD Variable Muffler open and closed on ${trucks.length} real diesel trucks: Cummins, Power Stroke and Duramax.`}>
+  <header class="hear-head">
+    <div class="container">
+      <h1 class="display">Hear it on real trucks</h1>
+      <p>{trucks.length} diesels running our muffler, ours and our customers'. Press closed, then open.</p>
+      <div class="engine-pick" role="group" aria-label="Show trucks by engine" data-truck-filter>
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        {engines.map((e) => <button type="button" data-filter={e.id} aria-pressed="false">{e.label}</button>)}
+      </div>
+      <p class="visually-hidden" role="status" data-filter-status></p>
+    </div>
+  </header>
+
+  <section class="container truck-wall" aria-label="Trucks">
+    {trucks.map((t, i) => <TruckCard truck={t} heading="h2" eager={i === 0} />)}
+  </section>
+
+  <section class="section" aria-labelledby="note-title">
+    <div class="container hear-notes">
+      <div class="prose">
+        <h2 class="display" id="note-title">What you're hearing</h2>
+        <p>
+          Clips cut straight from our videos, with nothing added. Phones turn loud sounds down automatically, so expect a
+          bigger gap between open and closed in person. Listen for the rasp: closed takes it away.
+        </p>
+        <p>Your truck will sound like your truck. Engine, turbo, tune and the rest of the exhaust all change the note.</p>
+      </div>
+      <div class="hear-next">
+        <p class="hear-cta-title">Running one? Tag <a href={site.social.instagram}>@hmd.performance</a> and we'll add your truck.</p>
+        <div class="close-actions start">
+          {bySize.map((p, i) => <a class:list={["button", { "button-solid": i === 0 }]} href={link(`/products/${p.handle}`)}>{p.name}, {formatPrice(p.price)}</a>)}
+        </div>
+        <p><a class="text-link" href={site.social.tiktok}>More on TikTok <Icon name="arrow-up-right" size={18} /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { setEngine } from "../../scripts/prefs";
+    const bar = document.querySelector<HTMLElement>("[data-truck-filter]")!;
+    const status = document.querySelector<HTMLElement>("[data-filter-status]")!;
+    const cards = [...document.querySelectorAll<HTMLElement>(".truck-wall [data-truck]")];
+    bar.addEventListener("click", (e) => {
+      const b = (e.target as Element).closest<HTMLElement>("[data-filter]");
+      if (!b) return;
+      const id = b.dataset.filter!;
+      for (const x of bar.querySelectorAll("[data-filter]")) x.setAttribute("aria-pressed", String(x === b));
+      for (const c of cards) {
+        c.hidden = id !== "all" && c.dataset.engine !== id;
+        if (c.hidden) c.querySelector("video")?.pause();
+      }
+      status.textContent = `${cards.filter((c) => !c.hidden).length} trucks shown`;
+      if (id !== "all") setEngine(id);
+    });
+  </script>
+</Base>

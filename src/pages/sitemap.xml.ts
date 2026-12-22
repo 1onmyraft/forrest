@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { site } from "../site.config";
 import { products } from "../data/catalog";
 
-const paths = ["/", "/collections/all", ...products.map((p) => `/products/${p.handle}`), "/pages/installation", "/pages/about-us", "/pages/faq", "/pages/contact"];
+const paths = ["/", "/collections/all", "/pages/hear-it", ...products.map((p) => `/products/${p.handle}`), "/pages/installation", "/pages/about-us", "/pages/faq", "/pages/contact"];
 
 export const GET: APIRoute = () =>
   new Response(

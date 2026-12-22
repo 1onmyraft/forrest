@@ -1,0 +1,28 @@
+---
+// The email button that sits beside a product. Opens in place; when the product is sold out it starts open.
+import EmailForm from "./EmailForm.astro";
+import Icon from "./Icon.astro";
+import { site } from "../site.config";
+import type { Product } from "../data/catalog";
+
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+const label = product.available ? "Email me when the next batch is ready" : `Email me when the ${product.short} is back`;
+---
+
+{
+  site.newsletterAction && (
+    <details class="notify" id="notify" open={!product.available}>
+      <summary>
+        <Icon name="mail" />
+        {label}
+      </summary>
+      <div class="notify-body">
+        <p class="muted">Mufflers go out in batches, and batches sell out. Leave your name and we'll email you when there's stock.</p>
+        <EmailForm id={`notify-${product.size}`} tags={[`restock-${product.size}in`]} button="Let me know" />
+      </div>
+    </details>
+  )
+}

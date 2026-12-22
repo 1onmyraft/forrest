@@ -1,0 +1,28 @@
+---
+// First name and email, posted to Shopify's customer form so signups land in Shopify's customer list.
+// Tags say what the person asked about, so HMD can email just those people when a batch is ready.
+import { site } from "../site.config";
+
+interface Props {
+  id: string;
+  /** Shopify customer tags, e.g. ["restock-4in"]. "newsletter" is always added. */
+  tags?: string[];
+  button?: string;
+}
+const { id, tags = [], button = "Email me" } = Astro.props;
+---
+
+<form class="email-form" method="post" action={site.newsletterAction} accept-charset="UTF-8" data-email-form>
+  <input type="hidden" name="form_type" value="customer" />
+  <input type="hidden" name="utf8" value="✓" />
+  <input type="hidden" name="contact[tags]" value={["newsletter", ...tags].join(", ")} data-tags />
+  <div class="email-field">
+    <label for={`${id}-name`}>First name</label>
+    <input id={`${id}-name`} type="text" name="contact[first_name]" autocomplete="given-name" required />
+  </div>
+  <div class="email-field">
+    <label for={`${id}-email`}>Email</label>
+    <input id={`${id}-email`} type="email" name="contact[email]" autocomplete="email" required />
+  </div>
+  <button class="button button-solid" type="submit">{button}</button>
+</form>
