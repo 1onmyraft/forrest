@@ -130,16 +130,17 @@ assert.equal(await mode(page), "open");
 step("reduced motion: no flow animation, switch still changes state");
 
 // 7. Every internal link resolves; unknown URLs 404.
-const paths = new Set(["/"]);
+// Absolute URLs, so links that already carry a base path (/forrest/...) aren't prefixed twice.
+const paths = new Set([BASE + "/"]);
 const seen = new Set();
 const broken = [];
 while (paths.size) {
   const [p] = paths;
   paths.delete(p);
   seen.add(p);
-  const res = await page.goto(BASE + p, { waitUntil: "domcontentloaded" });
-  if (!res || res.status() >= 400) broken.push(`${p} ${res?.status()}`);
-  const links = await page.$$eval("a[href^='/']", (as) => as.map((a) => a.getAttribute("href").split("#")[0]));
+  const res = await page.goto(p, { waitUntil: "domcontentloaded" });
+  if (!res || res.status() >= 400) broken.push(`${new URL(p).pathname} ${res?.status()}`);
+  const links = await page.$$eval("a[href^='/']", (as) => as.map((a) => a.href.split("#")[0]));
   for (const l of links) if (l && !seen.has(l)) paths.add(l);
 }
 assert.deepEqual(broken, []);
