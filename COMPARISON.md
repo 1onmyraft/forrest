@@ -1,0 +1,81 @@
+# How the redesign compares
+
+Checked December 21, 2026. Competitor scores and their Lighthouse runs come from the research pass (pages read with notes, one Lighthouse run per URL, so expect ±10 points of variance on their side). The redesign is scored on the same rubric, measured against its production build (`npm run build`, served locally).
+
+Sites: **HMD now** = hmdperformance.com today, **VT** = Valvetronic Designs (the vacuum kit with a key fob), **QTP** = Quick Time Performance electric cutout, **GD** = Glory Days Thunder Muzzle, **SPE** = SPELAB cutout, **XF** = XForce Varex.
+
+0 = missing, 1 = partly there, 2 = done well. ★ = can only rise with a real-world input from HMD (see the last section).
+
+## Informative
+
+| | HMD now | VT | QTP | GD | SPE | XF | **Redesign** |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Specs (dimensions, material, valve, diameters) | 1 | 1 | 1 | 2 | 2 | 1 | **2** |
+| Fitment guidance | 1 | 2 | 1 | 1 | 2 | 1 | **2** |
+| What's in the box | 2 | 2 | 2 | 0 | 2 | 1 | **2** |
+| Install steps, time, tools | 2 | 1 | 1 | 0 | 2 | 0 | **2** |
+| How the control works | 2 | 2 | 1 | 1 | 2 | 1 | **2** |
+| Sound evidence | 0 | 1 | 1 | 2 | 1 | 0 | **1★** |
+| Legal and compliance clarity | 2 | 0 | 1 | 0 | 1 | 0 | **2** |
+| Lead time, shipping, returns, warranty near the button | 1 | 2 | 0 | 1 | 2 | 1 | **1★** |
+| Price clarity | 2 | 1 | 1 | 2 | 2 | 2 | **2** |
+| *Subtotal (/18)* | *13* | *12* | *9* | *9* | *16* | *7* | ***16*** |
+
+## Persuasive
+
+| | HMD now | VT | QTP | GD | SPE | XF | **Redesign** |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| First screen: what, price, where to click | 1 | 1 | 1 | 2 | 0 | 0 | **2** |
+| Demonstrates the mechanism | 1 | 2 | 1 | 1 | 1 | 0 | **2** |
+| Real social proof | 0 | 2 | 0 | 2 | 1 | 0 | **1★** |
+| Founder / maker story | 2 | 1 | 1 | 1 | 0 | 0 | **2** |
+| Distinctive look | 0 | 1 | 0 | 1 | 0 | 0 | **2** |
+| Offer clarity (ship date, cancellation, bundles, financing) | 1 | 2 | 1 | 2 | 2 | 1 | **2** |
+| *Subtotal (/12)* | *5* | *9* | *4* | *9* | *4* | *1* | ***11*** |
+| **Total (/30)** | **18** | **21** | **13** | **18** | **20** | **8** | **27** |
+
+The redesign never scores below the current site on any row.
+
+## Speed and accessibility (Lighthouse, mobile)
+
+| Page | Perf | A11y | Best practices | SEO | LCP | Blocking time | Weight |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| **Redesign home** | 99–100 | 100 | 100 | 100 | 1.6 s | 0–89 ms | 0.26 MB |
+| **Redesign 5" product** | 100 | 100 | 100 | 100 | 1.4 s | 0 ms | 0.28 MB |
+| HMD now, home | 58 (30 on a first run) | 90 | 77 | 100 | 3.2 s | 1,810 ms | 4.0 MB |
+| HMD now, 5" product | 61 | 89 | 77 | 100 | 2.8 s | 2,370 ms | 4.0 MB |
+| Valvetronic truck kit | 49 | 86 | 73 | 92 | 3.8 s | 9,590 ms | 6.1 MB |
+| Glory Days 5" | 58 | 95 | 73 | 100 | 2.9 s | 2,220 ms | 6.8 MB |
+| QTP 5" kit | 34 | 71 | 54 | 85 | 10.0 s | 1,340 ms | 1.4 MB |
+| SPELAB 4" | 33 | 87 | 73 | 85 | 6.0 s | 10,240 ms | 9.6 MB |
+| XForce Varex 4" | 37 | 92 | 73 | 85 | 7.6 s | 4,730 ms | 4.6 MB |
+
+About 1.3 MB of the current site's 4 MB is hCaptcha, loaded on every page by the newsletter block. The redesign's newsletter form posts to the same Shopify endpoint without loading anything until it's submitted.
+
+## Where the redesign wins
+
+1. **It shows the valve working.** Flip the switch and the valve turns on HMD's own product photo, the exhaust reroutes from the muffler loop to straight through, and the whole page goes from quiet to loud. No competitor demonstrates the mechanism on the actual part.
+2. **Price, size and ship window in the first screen.** Both prices, "Pre-order now. Ships 4–5 weeks", and the legal line show without scrolling. The current hero has no price.
+3. **Sizes at true scale.** The 4" (30") and 5" (25") are drawn from their real side profiles at their listed lengths. This also answers a question the current site leaves open: the 5" is the shorter one.
+4. **Fit check before buying.** Pipe OD with the tape-measure trick (12.6" around = 4", 15.7" = 5"), the length and height to clear, actuator orientation, and a switched 12V source.
+5. **The buy box carries the policies.** Cancel any time before it ships, 30-day returns if uninstalled, US delivery time, and the founders' email. These are taken from HMD's own policy pages, which the current product page only links to.
+6. **Sound on the site.** HMD's own TikTok clips (5" demo, 4" on a 6.7 Power Stroke) play in place, click-to-load, with an honest "preview, not a measurement" caveat.
+7. **Removed what hurts trust.** It drops the unsourced "4.9/5.0" rating, the unmeasured "near-silent", the 4× marquee and the rebrand popup.
+8. **Speed.** Pages are about 14–15× lighter than the current site (0.26–0.28 MB against 4.0 MB), with 1.4–1.6 s LCP against 2.8–3.2 s and no hCaptcha on page load.
+9. **No URL changes.** Every path matches the current store (`/products/new-5-variable-muffler`, `/pages/installation`, …), so search rankings and shared links survive the switch.
+
+## Where it can't win yet ★
+
+These need something from HMD; nothing is missing in the code.
+
+1. **Sound evidence (GD scores 2).** GD embeds third-party reviewers. HMD has no third-party reviews yet. The strongest move no competitor has made is to record one controlled clip per size (same truck, same mic spot, idle and a rev, closed then open) with a phone dB reading for each.
+2. **Warranty near the button (VT, SPE score 2).** HMD doesn't state a warranty anywhere. If they offer one, add a row to the buy box facts in `src/pages/products/[handle].astro`.
+3. **Counted reviews (VT, GD score 2).** Install a review app in Shopify (Judge.me or Yotpo), then show its average and count. Never type a rating by hand.
+4. **Per-truck fitment list.** Cummins, Duramax and Power Stroke notes need HMD's install experience.
+5. **Financing.** VT and GD offer Affirm. Shop Pay Installments can be turned on in Shopify if HMD wants it.
+
+## What it deliberately doesn't copy
+
+- Emissions-delete footage or products. Two of HMD's own TikToks show a deleted truck or say "socal approved??!"; neither is used.
+- Street-use hype ("Quiet for the street, riot for the strip") and #1 superlatives.
+- Countdown timers, promo-code stacks and catalog menus. HMD sells two SKUs, so one focused path wins.

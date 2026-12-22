@@ -1,0 +1,73 @@
+---
+// The real side-profile photo with the exhaust path drawn through it.
+// Closed: the valve blocks the straight pipe, so exhaust runs up through the muffler loop.
+// Open: the valve turns in line with the pipe and exhaust goes straight through.
+// Paths are traced from the photo, in its own pixel coordinates.
+import { Image } from "astro:assets";
+import type { Product } from "../data/catalog";
+
+interface Props {
+  product: Product;
+  /** Load eagerly in the first viewport. */
+  priority?: boolean;
+}
+const { product, priority = false } = Astro.props;
+
+const geometry = {
+  4: {
+    pipeY: 370,
+    valveX: 317,
+    loop: "M 0 370 H 160 C 192 370 192 350 192 320 V 210 C 192 150 225 122 290 122 H 610 C 680 122 712 150 712 210 V 320 C 712 350 718 370 745 370 H 890",
+  },
+  5: {
+    pipeY: 363,
+    valveX: 390,
+    loop: "M 0 363 H 205 C 238 363 238 340 238 305 V 200 C 238 142 270 115 330 115 H 650 C 712 115 742 142 742 200 V 305 C 742 340 748 363 780 363 H 958",
+  },
+}[product.size];
+
+const { width: W, height: H } = product.cutout.src;
+const straight = `M 0 ${geometry.pipeY} H ${W}`;
+const gid = `heat-${product.size}`;
+---
+
+<figure class="vdemo">
+  <div class="vdemo-stage">
+    <Image
+      src={product.cutout.src}
+      alt={`${product.cutout.alt}. The drawing over it shows where the exhaust flows.`}
+      widths={[480, 960]}
+      sizes="(min-width: 1000px) 58vw, 92vw"
+      loading={priority ? "eager" : "lazy"}
+      fetchpriority={priority ? "high" : undefined}
+      class="vdemo-photo"
+    />
+    <svg class="vdemo-flow" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={W} y2="0">
+          <stop class="heat-1" offset="0" />
+          <stop class="heat-2" offset="0.35" />
+          <stop class="heat-3" offset="0.7" />
+          <stop class="heat-4" offset="1" />
+        </linearGradient>
+      </defs>
+      <g class="route route-loop">
+        <path class="route-bed" d={geometry.loop} />
+        <path class="route-flow" d={geometry.loop} stroke={`url(#${gid})`} />
+      </g>
+      <g class="route route-straight">
+        <path class="route-bed" d={straight} />
+        <path class="route-flow" d={straight} stroke={`url(#${gid})`} />
+      </g>
+      <g class="valve-mark" transform={`translate(${geometry.valveX} ${geometry.pipeY})`}>
+        <circle r="46" />
+        <g class="valve-plate"><line x1="-36" y1="0" x2="36" y2="0" /></g>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="vdemo-caption">
+    <span class="when-closed">Valve closed: exhaust runs through the muffler loop.</span>
+    <span class="when-open">Valve open: exhaust goes straight through.</span>
+    <span class="vdemo-note">Simplified drawing over the real {product.short} muffler.</span>
+  </figcaption>
+</figure>

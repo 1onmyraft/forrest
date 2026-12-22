@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import { site } from "../../site.config";
+---
+
+<Base title="Contact" description={`Email ${site.contact.email}. The founders answer ${site.contact.replyTime}.`}>
+  <header class="container page-head">
+    <h1 class="display">Talk to the people who build it</h1>
+    <p class="lead">Fitment questions, install help, order problems, product ideas. The founders answer every email themselves, {site.contact.replyTime}.</p>
+  </header>
+
+  <section class="container" aria-label="Email">
+    <div class="contact-card">
+      <a class="contact-email" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+      <p class="muted">For the fastest answer about fitment, include:</p>
+      <ul class="check-list">
+        <li><Icon name="check" />Year, make, model and engine</li>
+        <li><Icon name="check" />Your exhaust pipe's outside diameter (4" or 5")</li>
+        <li><Icon name="check" />A photo of where the muffler would go</li>
+        <li><Icon name="check" />Your order number, if you've ordered</li>
+      </ul>
+      <p>
+        <a class="button button-solid" href={`mailto:${site.contact.email}?subject=${encodeURIComponent("Fitment question")}`}><Icon name="mail" />Email us</a>
+      </p>
+    </div>
+    <p class="after muted">
+      Or message us on <a href={site.social.instagram}>Instagram</a>, <a href={site.social.tiktok}>TikTok</a> or
+      <a href={site.social.youtube}>YouTube</a>.
+    </p>
+  </section>
+</Base>

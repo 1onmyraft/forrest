@@ -1,0 +1,105 @@
+---
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import { site } from "../../site.config";
+import founders from "../../assets/photos/founders.jpg";
+import austin from "../../assets/photos/austin.jpg";
+import forrest from "../../assets/photos/forrest.jpg";
+import giuseppe from "../../assets/photos/giuseppe.jpg";
+import ford from "../../assets/photos/truck-ford.jpg";
+
+const team = [
+  {
+    name: "Austin Haase",
+    role: "Founder & CEO",
+    photo: austin,
+    bio: "Handles the vision and operations and keeps everything running tight. He's the one thinking three steps ahead about product design, manufacturing and where the brand goes next.",
+  },
+  {
+    name: "Forrest Moses",
+    role: "Co-Founder & COO",
+    photo: forrest,
+    bio: "The design and engineering backbone of every product. He's in the shop constantly, solving problems and refining builds, and he's the one customers usually end up talking to.",
+  },
+  {
+    name: "Giuseppe Dalto",
+    role: "General Manager",
+    photo: giuseppe,
+    bio: "There from day one with the welding skills. He's stepped back from day-to-day shop work, but his fingerprints are still on everything.",
+  },
+];
+const process = [
+  ["Design", "Every product starts on our own trucks. We sketch, prototype and test on our personal builds, then refine until it works on every diesel platform we've tried."],
+  ["Build", "Hand-fabricated from 304 stainless and TIG-welded to our spec. Every unit is checked for fit and finish."],
+  ["Test", "Before it ships, every muffler is function-tested: we cycle the valve, check the switch and harness, and inspect the welds."],
+];
+---
+
+<Base title="About" description="HMD Performance (formerly HMD Fabs) was started by Austin, Forrest and Giuseppe working on their own trucks.">
+  <header class="container page-head">
+    <h1 class="display">Started on our own trucks</h1>
+    <p class="lead">
+      HMD Performance, formerly HMD Fabs, began with Austin, Forrest and Giuseppe working on their own diesels. The goal
+      hasn't changed: parts that hold up to abuse and to time, and look good doing it.
+    </p>
+  </header>
+
+  <div class="container">
+    <Image src={founders} alt="Giuseppe Dalto, Austin Haase and Forrest Moses" widths={[800, 1600]} sizes="92vw" loading="eager" class="crew-photo" />
+  </div>
+
+  <section class="section" aria-labelledby="team-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="display section-title" id="team-title">The team</h2>
+      </div>
+      <ul class="team">
+        {
+          team.map((t) => (
+            <li>
+              <Image src={t.photo} alt={t.name} widths={[320, 640]} sizes="(min-width: 860px) 30vw, 8rem" loading="lazy" />
+              <h3>{t.name}</h3>
+              <p class="role">{t.role}</p>
+              <p>{t.bio}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-raised" aria-labelledby="how-title">
+    <div class="container crew">
+      <div class="crew-photo">
+        <Image src={ford} alt="A lifted Ford Super Duty on a dirt road" widths={[700, 1400]} sizes="(min-width: 860px) 55vw, 92vw" loading="lazy" />
+      </div>
+      <div class="crew-copy">
+        <h2 class="display section-title" id="how-title">How we build</h2>
+        <dl class="process">
+          {
+            process.map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section close" aria-labelledby="ask-title">
+    <div class="container">
+      <h2 class="display section-title" id="ask-title">Questions, ideas, problems</h2>
+      <p class="lead">
+        We answer every email ourselves: no tickets, no bots, no outsourced reps. Write to
+        <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> and expect a reply {site.contact.replyTime}.
+      </p>
+      <div class="close-actions">
+        <a class="button button-solid" href={`mailto:${site.contact.email}`}><Icon name="mail" />Email us</a>
+      </div>
+    </div>
+  </section>
+</Base>

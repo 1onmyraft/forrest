@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import { bySize } from "../data/catalog";
+import { link } from "../lib/paths";
+---
+
+<Base title="Page not found">
+  <header class="container page-head">
+    <h1 class="display">Nothing at this address</h1>
+    <p class="lead">The page may have moved when HMD Fabs became HMD Performance.</p>
+    <div class="close-actions after start">
+      {bySize.map((p) => <a class="button" href={link(`/products/${p.handle}`)}>{p.name}</a>)}
+      <a class="button button-solid" href={link("/")}>Home</a>
+    </div>
+  </header>
+</Base>

@@ -1,0 +1,200 @@
+---
+import "../styles/global.css";
+import Icon from "../components/Icon.astro";
+import ValveSwitch from "../components/ValveSwitch.astro";
+import { site } from "../site.config";
+import { bySize } from "../data/catalog";
+import { isPreview, link, storePath } from "../lib/paths";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** JSON-LD objects for this page. */
+  schema?: object[];
+}
+
+const { title, description = site.description, schema = [] } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · Variable exhaust mufflers for diesel trucks`;
+const path = storePath(Astro.url.pathname);
+const canonical = new URL(path, site.url).href;
+const ogImage = new URL("/og.jpg", site.url).href;
+const year = new Date().getFullYear();
+const current = path.replace(/\/$/, "") || "/";
+const nav = [
+  { path: "/collections/all", label: "Shop" },
+  { path: "/pages/installation", label: "Install" },
+  { path: "/pages/about-us", label: "About" },
+  { path: "/pages/faq", label: "FAQ" },
+];
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  alternateName: site.formerName,
+  url: site.url,
+  email: site.contact.email,
+  sameAs: Object.values(site.social),
+};
+---
+
+<!doctype html>
+<html lang="en" data-mode={site.defaultMode}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {isPreview && <meta name="robots" content="noindex" />}
+    <link rel="icon" href={link("/favicon.svg")} type="image/svg+xml" />
+    <link rel="preload" href={link("/fonts/archivo.woff2")} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#e9eae7" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Apply the saved valve state before paint so the page doesn't flash. -->
+    <script is:inline>
+      try {
+        var m = localStorage.getItem("hmd-valve");
+        if (m === "open" || m === "closed") document.documentElement.dataset.mode = m;
+      } catch (e) {}
+    </script>
+    {[orgSchema, ...schema].map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    {
+      site.prototype && (
+        <aside class="prototype-bar" aria-label="About this page">
+          <p>
+            Redesign concept. Products, prices and copy come from hmdperformance.com (December 21, 2026). Pre-order buttons
+            open HMD's real Shopify checkout.
+          </p>
+        </aside>
+      )
+    }
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href={link("/")} aria-label={`${site.name} home`}>
+          <span class="brand-mark">HMD</span>
+          <span class="brand-word">Performance</span>
+        </a>
+        <nav class="header-nav" aria-label="Main">
+          {
+            nav.map((item) => (
+              <a href={link(item.path)} aria-current={current === item.path ? "page" : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+        <div class="header-tools">
+          <ValveSwitch size="sm" />
+          <a class="button button-solid header-cta" href={link("/collections/all")}>Pre-order</a>
+          <details class="menu">
+            <summary aria-label="Menu"><Icon name="menu" size={24} /></summary>
+            <div class="menu-panel">
+              <nav aria-label="Mobile">
+                {nav.map((item) => <a href={link(item.path)}>{item.label}</a>)}
+                <a href={link("/pages/contact")}>Contact</a>
+              </nav>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <div class="footer-brand">
+          <a class="brand" href={link("/")}>
+            <span class="brand-mark">HMD</span>
+            <span class="brand-word">Performance</span>
+          </a>
+          <p>Formerly {site.formerName}. Same crew, same mufflers. Designed in California, shipped to {site.shipsTo}.</p>
+          <p>
+            <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>, answered by the founders {site.contact.replyTime}.
+          </p>
+        </div>
+        {
+          site.newsletterAction && (
+            <form class="signup" method="post" action={site.newsletterAction} accept-charset="UTF-8">
+              <input type="hidden" name="form_type" value="customer" />
+              <input type="hidden" name="utf8" value="✓" />
+              <input type="hidden" name="contact[tags]" value="newsletter" />
+              <label for="signup-email">Hear about the next batch and the V-band versions first</label>
+              <div class="signup-row">
+                <input id="signup-email" type="email" name="contact[email]" autocomplete="email" required placeholder="you@example.com" />
+                <button class="button button-solid" type="submit">Sign up</button>
+              </div>
+            </form>
+          )
+        }
+      </div>
+      <div class="container footer-grid">
+        <nav aria-label="Shop">
+          <h2>Shop</h2>
+          <ul>
+            {bySize.map((p) => <li><a href={link(`/products/${p.handle}`)}>{p.name}</a></li>)}
+            <li><a href={link("/collections/all#compare")}>Compare sizes</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Help">
+          <h2>Help</h2>
+          <ul>
+            <li><a href={link("/pages/installation")}>Install guide</a></li>
+            <li><a href={link("/pages/faq")}>FAQ</a></li>
+            <li><a href={link("/pages/contact")}>Contact</a></li>
+            <li><a href={`${site.policyBase}/shipping-policy`}>Shipping</a></li>
+            <li><a href={`${site.policyBase}/refund-policy`}>Returns</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company">
+          <h2>Company</h2>
+          <ul>
+            <li><a href={link("/pages/about-us")}>About</a></li>
+            <li><a href={site.social.instagram}>Instagram</a></li>
+            <li><a href={site.social.tiktok}>TikTok</a></li>
+            <li><a href={site.social.youtube}>YouTube</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href={`${site.policyBase}/privacy-policy`}>Privacy</a></li>
+            <li><a href={`${site.policyBase}/terms-of-service`}>Terms</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="container footer-legal">
+        <p>{site.legalUse} Not legal for use on public roads in California.</p>
+        <p>© {year} {site.name}</p>
+      </div>
+    </footer>
+
+    <script>
+      import "../scripts/valve";
+      // Close the mobile menu on outside click or Escape.
+      const menu = document.querySelector<HTMLDetailsElement>(".menu")!;
+      document.addEventListener("click", (e) => {
+        if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && menu.open) {
+          menu.open = false;
+          menu.querySelector("summary")!.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

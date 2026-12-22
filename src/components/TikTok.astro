@@ -1,0 +1,36 @@
+---
+// HMD's own TikTok clips, click-to-play: nothing loads from TikTok until asked.
+import Icon from "./Icon.astro";
+
+interface Props {
+  id: string;
+  title: string;
+  /** Seconds. */
+  length: number;
+}
+const { id, title, length } = Astro.props;
+---
+
+<figure class="clip">
+  <div class="clip-frame" data-tiktok={id} data-title={title}>
+    <button type="button">
+      <span class="clip-play"><Icon name="play" size={28} /></span>
+      <span class="clip-title">{title}</span>
+      <span class="clip-meta">{length} s · TikTok · turn sound on</span>
+    </button>
+  </div>
+</figure>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>("[data-tiktok]")) {
+    box.querySelector("button")!.addEventListener("click", () => {
+      const frame = document.createElement("iframe");
+      frame.src = `https://www.tiktok.com/player/v1/${box.dataset.tiktok}?music_info=0&description=0&autoplay=1&rel=0`;
+      frame.title = box.dataset.title ?? "Video";
+      frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+      frame.allowFullscreen = true;
+      box.replaceChildren(frame);
+      frame.focus();
+    });
+  }
+</script>

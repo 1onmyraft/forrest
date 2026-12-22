@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+import FaqList from "../../components/FaqList.astro";
+import { site } from "../../site.config";
+import { faqs } from "../../data/content";
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a.join(" ") } })),
+  },
+];
+---
+
+<Base title="FAQ" description="Sound, legality, warranty and install questions about HMD Variable Mufflers." schema={schema}>
+  <header class="container page-head">
+    <h1 class="display">Questions</h1>
+    <p class="lead">Not answered here? Email <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+  </header>
+  <section class="container" aria-label="Questions and answers">
+    <FaqList items={faqs} />
+  </section>
+</Base>
