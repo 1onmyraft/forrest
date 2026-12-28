@@ -34,7 +34,8 @@ const checked = (page, sel) => page.$eval(sel, (b) => b.getAttribute("aria-check
 const settle = () => sleep(650);
 for (const [w, path, sel] of [[320, "/", "#hero-switch"], [360, "/", "#hero-switch"], [390, "/", "#hero-switch"], [430, "/", "#hero-switch"], [768, "/", "#hero-switch"], [1280, "/", "#hero-switch"], [1280, "/products/new-4-variable-muffler", ".hero-side .vswitch"], [390, "/products/new-5-variable-muffler", ".hero-side .vswitch"]]) {
   const p = await newPage({ width: w });
-  await p.goto(BASE + path, { waitUntil: "networkidle0" });
+  const res = await p.goto(BASE + path, { waitUntil: "networkidle0" });
+  await p.waitForSelector(sel, { timeout: 5000 }).catch(() => assert.fail(`${path} at ${w}: no ${sel}; got ${res?.status()} ${p.url()}`));
   await p.$eval(sel, (e) => e.scrollIntoView({ block: "center" }));
   await settle(); // Let lazy photos above it load first.
   const top = () => p.$eval(sel, (e) => Math.round(e.getBoundingClientRect().top));
@@ -56,21 +57,23 @@ assert.equal(await checked(page, "#hero-switch"), "false");
 await page.click("#hero-switch");
 assert.equal(await mode(page), "open");
 assert.equal(await checked(page, "#hero-switch"), "true");
-assert.equal(await checked(page, ".vswitch-sm"), "true");
+assert.equal(await page.$(".site-header [data-valve-switch]"), null, "no switch in the header");
 await sleep(600);
 const stretch = (sel) => page.$eval(sel, (e) => parseFloat(getComputedStyle(e).fontStretch));
 assert.ok((await stretch(".hero-title .line-loud")) > (await stretch(".hero-title .line-quiet")));
 assert.equal(await page.$eval(".vdemo .route-straight", (e) => getComputedStyle(e).opacity), "1");
 assert.equal(await page.$eval(".vdemo .route-loop", (e) => getComputedStyle(e).opacity), "0");
-step("hero switch opens the valve, reroutes flow, widens type, syncs the header switch");
+step("hero switch opens the valve, reroutes flow and widens type");
 
 await page.reload({ waitUntil: "networkidle0" });
 assert.equal(await mode(page), "open");
 await page.goto(BASE + "/products/new-4-variable-muffler", { waitUntil: "networkidle0" });
 assert.equal(await mode(page), "open");
-await page.click(".vswitch-sm");
+assert.equal(await checked(page, ".vswitch"), "true");
+await page.click("[data-valve-tap]");
 assert.equal(await mode(page), "closed");
-step("state persists across reloads and pages; header switch closes it");
+assert.equal(await checked(page, ".vswitch"), "false");
+step("state persists across reloads and pages; pressing the valve in the photo closes it and the switch follows");
 
 await page.goto(BASE + "/", { waitUntil: "networkidle0" });
 await page.focus("#hero-switch");
@@ -83,7 +86,7 @@ step("keyboard: Space and Enter flip the switch");
 // 2. The switch plays the matching recording, one at a time, and the sound button mutes it for good.
 const playing = (page) => page.$$eval("audio", (a) => a.filter((x) => !x.paused).map((x) => x.dataset.valveSound));
 const waitPlaying = (page, name) => page.waitForFunction((n) => [...document.querySelectorAll("audio")].some((a) => a.dataset.valveSound === n && !a.paused && a.currentTime > 0), { timeout: 5000 }, name);
-await page.click("#hero-switch");
+await page.click("[data-valve-tap]");
 await waitPlaying(page, "open");
 await page.click("#hero-switch");
 await waitPlaying(page, "closed");
@@ -223,7 +226,7 @@ await ctx.close();
 step("corner prompt waits for 15 seconds and real scrolling, never takes focus, and stays closed");
 
 // 7. Phones: no horizontal overflow at 320 or 390 in either mode; menu opens and Escape closes it.
-for (const width of [320, 390]) {
+for (const width of [320, 360, 390]) {
   page = await newPage({ width });
   for (const m of ["closed", "open"]) {
     await page.goto(BASE + "/", { waitUntil: "networkidle0" });
@@ -243,7 +246,7 @@ await page.click(".menu summary");
 assert.equal(await page.$eval(".menu", (d) => d.open), true);
 await page.keyboard.press("Escape");
 assert.equal(await page.$eval(".menu", (d) => d.open), false);
-step("320 and 390px: no overflow on any page in either mode; menu opens and closes with Escape");
+step("320, 360 and 390px: no overflow on any page in either mode; menu opens and closes with Escape");
 await page.close();
 
 // Phones: the buy bar shows only while the real button is above the screen, and opens the same checkout step.
@@ -254,7 +257,7 @@ assert.equal(await bar(), false);
 await page.evaluate(() => scrollTo(0, 2600));
 await sleep(200);
 assert.equal(await bar(), true);
-assert.match(await page.$eval("[data-buybar] p", (p) => p.textContent), /\$499\.99, ships/);
+assert.match(await page.$eval("[data-buybar] p", (p) => p.textContent), /\$499\.99/);
 await page.click("[data-buybar-go]");
 assert.equal(await page.$eval(".checkout", (d) => d.open), true);
 await page.keyboard.press("Escape");
@@ -263,14 +266,29 @@ await sleep(200);
 assert.equal(await bar(), false);
 step("phone buy bar appears after the button scrolls away, opens checkout, and clears the footer");
 
+// Product details fold on phones, and the size buttons switch products.
+assert.equal(await page.$$eval("[data-fold]", (d) => d.length === 5 && d.every((x) => !x.open)), true);
+await page.click(".size-pick a:not([aria-current])");
+await page.waitForFunction(() => location.pathname.includes("new-5-variable-muffler"));
+assert.equal(await page.$eval(".size-pick [aria-current]", (a) => a.textContent.trim().slice(0, 2)), '5"');
+// Phones: the valve itself is a comfortable target (44px or more) on every drawing.
+for (const path of ["/", "/products/new-4-variable-muffler", "/products/new-5-variable-muffler"]) {
+  await page.goto(BASE + path, { waitUntil: "networkidle0" });
+  const size = await page.$eval(".valve-hit", (e) => e.getBoundingClientRect().width);
+  assert.ok(size >= 44, `${path}: valve target is ${size}px`);
+}
+await page.goto(BASE + "/", { waitUntil: "networkidle0" });
+assert.equal(await page.$eval(".header-cta", (a) => a.checkVisibility()), true, "Pre-order is in the phone header");
+step("phone: folding details, size buttons, valve target 44px+, Pre-order in the header");
+
 // Color picker (preview only): a link or a pick changes the theme, and it sticks.
 if (await page.$("[data-picker]")) {
-  await page.goto(BASE + "/?theme=3", { waitUntil: "networkidle0" });
-  assert.equal(await page.$eval("html", (h) => h.dataset.theme), "3");
-  await page.click(".picker summary");
-  await page.click('[data-theme-pick="5"]');
+  await page.goto(BASE + "/?theme=high-vis", { waitUntil: "networkidle0" });
+  assert.equal(await page.$eval("html", (h) => h.dataset.theme), "high-vis");
+  assert.equal(await page.$eval("[data-picker]", (b) => b.textContent.trim()), "Colors: High-Vis");
+  await page.click("[data-picker]");
   await page.goto(BASE + "/pages/faq", { waitUntil: "networkidle0" });
-  assert.equal(await page.$eval("html", (h) => h.dataset.theme), "5");
+  assert.equal(await page.$eval("html", (h) => h.dataset.theme), "shop-floor");
   assert.equal(await page.$eval('meta[name="theme-color"]', (m) => m.content), await page.$eval("html", (h) => getComputedStyle(h).getPropertyValue("--bg").trim()));
   step("color picker: links and picks change the theme and stick");
 }

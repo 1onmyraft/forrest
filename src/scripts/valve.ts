@@ -1,4 +1,4 @@
-// The valve switch. Every [data-valve-switch] on the page controls one shared state:
+// The valve. Every [data-valve-switch], and the valve in the photo ([data-valve-tap]), controls one shared state:
 // <html data-mode="closed|open">. "closed" = quiet, grey page; "open" = loud, black page.
 // The inline script in Base.astro applies the saved state before first paint.
 // Pressing a switch also plays the real thing: a 6.7 Power Stroke idling while its HMD valve moves.
@@ -7,6 +7,7 @@ import { get, set } from "./prefs";
 export type Mode = "closed" | "open";
 const KEY = "hmd-valve";
 const SOUND = "hmd-sound";
+const FLIPS = "[data-valve-switch], [data-valve-tap]";
 const root = document.documentElement;
 const clip = (mode: Mode) => document.querySelector<HTMLAudioElement>(`[data-valve-sound="${mode}"]`)!;
 const current = (): Mode => (root.dataset.mode === "open" ? "open" : "closed");
@@ -30,7 +31,6 @@ export function setMode(mode: Mode): void {
 let sound = get(SOUND) !== "off";
 function showSound(): void {
   for (const el of document.querySelectorAll<HTMLElement>("[data-sound-toggle]")) {
-    if (el.ariaPressed !== null) el.ariaPressed = String(sound); // The icon-only one; the others say it in words.
     el.dataset.on = String(sound);
   }
 }
@@ -43,7 +43,7 @@ showSound();
 
 document.addEventListener("click", (event) => {
   const target = event.target as Element;
-  if (target.closest("[data-valve-switch]")) {
+  if (target.closest(FLIPS)) {
     const next = current() === "open" ? "closed" : "open";
     setMode(next);
     if (sound) {
@@ -61,7 +61,7 @@ document.addEventListener("click", (event) => {
 
 // Fetch the next clip as soon as someone reaches for a switch, so it plays on the press.
 const warm = (event: Event) => {
-  if (sound && (event.target as Element).closest?.("[data-valve-switch]")) clip(current() === "open" ? "closed" : "open").preload = "auto";
+  if (sound && (event.target as Element).closest?.(FLIPS)) clip(current() === "open" ? "closed" : "open").preload = "auto";
 };
 for (const type of ["pointerover", "touchstart", "focusin"]) document.addEventListener(type, warm, { passive: true });
 

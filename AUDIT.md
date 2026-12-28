@@ -82,6 +82,23 @@ Three independent reviewers (a buyer with a 5" Cummins, an automotive art direct
 | Every question came from the old FAQ, which HMD doesn't want reused | Replaced with answers from the policies |
 | "Current pre-orders ship mid to late January" no longer fits an order placed today | Removed; 4–5 weeks stands |
 
+### Phone round (December 28, 2026)
+
+New: the header switch is gone; the valve in the photo works as a button; only Shop Floor and High-Vis remain; phone changes taken from the comparison with FOX Factory, Rivian and Peak Design (see COMPARISON.md).
+
+| Check | Result |
+|---|---|
+| Safari on an iPhone 17e simulator (iOS 27), home, both products and trucks | No sideways scrolling, fonts load, valve target 58–72 px. Looked at only: Apple's tap automation needs a password, so taps and sound were checked in Chrome at iPhone size |
+| Chrome at 390 × 664, both themes | Pressing the valve opens it and plays the open recording |
+| End-to-end, unit tests, type check | 20/20 and 4/4 pass; 0 errors. The 320 px check caught the new header button making the page 17 px too wide; the logo now shortens to HMD there |
+| axe, 17 pages in Shop Floor and 5 in High-Vis, both modes, 390 and 1280, plus checkout, email form and menu (108 scans) | 0 violations |
+
+| Found in Safari | Fix |
+|---|---|
+| Header Pre-order wrapped onto two lines | Fits on one |
+| The first buy button sat behind Safari's address bar | Hero tightened; the button clears it |
+| "Duramax" dropped onto its own row on the trucks page | All four filters on one row |
+
 ## Found and fixed
 
 | Issue | Fix |

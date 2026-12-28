@@ -1,5 +1,7 @@
 // Every setting the owner might change. Product facts live in src/data/catalog.ts.
 
+import type { Theme } from "./data/themes";
+
 export type Checkout =
   | { provider: "shopify"; storeDomain: string }
   | { provider: "none" };
@@ -11,9 +13,9 @@ export const site = {
   description: "Variable exhaust mufflers for diesel trucks. One switch in the cab opens or closes the valve.",
   /** While true, the footer says this is a redesign concept. */
   prototype: true,
-  /** The color theme, 1 to 5 (see src/data/themes.ts). */
-  theme: 1 as 1 | 2 | 3 | 4 | 5,
-  /** Shows the "Colors" picker in the corner so HMD can compare themes. Turn off once one is chosen. */
+  /** The color theme (see src/data/themes.ts). */
+  theme: "shop-floor" as Theme,
+  /** Shows the "Colors" button in the corner so HMD can compare the two themes. Turn off once one is chosen. */
   themePicker: true,
   /** The valve state a first-time visitor sees. "closed" = quiet page, "open" = loud page. */
   defaultMode: "closed" as "closed" | "open",

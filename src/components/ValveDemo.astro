@@ -3,6 +3,8 @@
 // Closed: the valve blocks the straight pipe, so exhaust runs up through the muffler loop.
 // Open: the valve turns in line with the pipe and exhaust goes straight through.
 // Paths are traced from the photo (see Figure in src/data/catalog.ts).
+// Pressing the valve itself flips it. That's a shortcut for mouse and touch; the switch beside it is the real control
+// for keyboards and screen readers, so the drawing stays hidden from them.
 import { Image } from "astro:assets";
 import type { Figure } from "../data/catalog";
 
@@ -51,16 +53,24 @@ const gid = `heat-${Math.round(W)}-${figure.valveX}`;
         <path class="route-flow route-halo" d={straight} />
         <path class="route-flow" d={straight} stroke={`url(#${gid})`} />
       </g>
-      <g class="valve-mark" transform={`translate(${figure.valveX} ${figure.pipeY})`}>
-        <circle r={r} />
-        <g class="valve-plate"><line x1={-r * 0.78} y1="0" x2={r * 0.78} y2="0" /></g>
+      <g class="valve-mark" transform={`translate(${figure.valveX} ${figure.pipeY})`} data-valve-tap>
+        <circle class="valve-hit" r={Math.max(r * 2, 80)} />
+        <g class="valve-dial">
+          <circle class="valve-pulse" r={r} />
+          <circle class="valve-face" r={r} />
+          <g class="valve-plate"><line x1={-r * 0.78} y1="0" x2={r * 0.78} y2="0" /></g>
+        </g>
       </g>
     </svg>
   </div>
   <figcaption class="vdemo-caption">
     <span class="stack">
-      <span class="when-closed">Valve closed: exhaust runs through the muffler loop.</span>
-      <span class="when-open">Valve open: exhaust goes straight through.</span>
+      <span class="when-closed">Closed: exhaust runs through the loop.</span>
+      <span class="when-open">Open: exhaust goes straight through.</span>
+    </span>
+    <span class="vdemo-tap stack" aria-hidden="true">
+      <span class="when-closed">Press the valve to open it.</span>
+      <span class="when-open">Press the valve to close it.</span>
     </span>
     <span class="vdemo-note">{figure.note}</span>
   </figcaption>

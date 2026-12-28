@@ -1,6 +1,6 @@
 # HMD Performance redesign
 
-A complete redesign of hmdperformance.com: home, shop and size comparison, both product pages, a page to hear nine real trucks, install guide, about, contact, FAQ, seven policy pages, 404, sitemap and structured data. The signature feature is the valve switch. Flip it in the header or the hero and the valve opens on HMD's own product photo, the exhaust reroutes, and the whole site goes from quiet to loud, with the real sound of the valve moving.
+A complete redesign of hmdperformance.com: home, shop and size comparison, both product pages, a page to hear nine real trucks, install guide, about, contact, FAQ, seven policy pages, 404, sitemap and structured data. The signature feature is the valve switch. Press the valve in the photo, or the switch beside it, and the valve opens on HMD's own product photo, the exhaust reroutes, and the whole site goes from quiet to loud, with the real sound of the valve moving.
 
 It's a static site with nothing to keep running. "Pre-order now" shows the order and one required checkbox, then opens HMD's existing Shopify checkout with the item, the quantity and the buyer's agreement filled in, so Shopify keeps handling payment, tax, order emails and fulfillment.
 
@@ -24,7 +24,7 @@ Every push to `main` publishes the site to https://1onmyraft.github.io/forrest/ 
    - that "30" × 14"" means length × height (the size drawings assume it);
    - the trucks in `src/data/trucks.ts`: names, engines, sizes, and that customers are fine with their trucks being shown;
    - that it's OK to quote the four Instagram comments in `src/data/content.ts`.
-2. **Pick the colors.** Put the chosen number in `theme` in `src/site.config.ts` and set `themePicker: false`. Then set `prototype: false` to remove the concept note in the footer.
+2. **Pick the colors.** Put the chosen theme (`shop-floor` or `high-vis`) in `theme` in `src/site.config.ts` and set `themePicker: false`. Then set `prototype: false` to remove the concept note in the footer.
 3. **Pick a launch route.**
    - **Preview first (easiest).** Host this at a subdomain such as `new.hmdperformance.com` and leave Shopify where it is. Checkout already points at `www.hmdperformance.com`.
    - **Replace the storefront.** Point `www.hmdperformance.com` at this site. In Shopify, set a subdomain such as `shop.hmdperformance.com` as the store's primary domain, then in `src/site.config.ts` set `checkout.storeDomain` and `newsletterAction` to it, and update `form-action` in `public/_headers`. Product and page URLs are already identical to the current store, so nothing else needs redirecting; add a `/cart` redirect to the shop subdomain in `public/_redirects`.
@@ -53,7 +53,7 @@ Every push to `main` publishes the site to https://1onmyraft.github.io/forrest/ 
 | `src/data/trucks.ts` | Every truck people can hear, and where each clip is open or closed |
 | `src/components/Checkout.astro` | The step before Shopify, with the one required checkbox |
 | `src/data/policies/*.md` | The policy text, exactly as HMD wrote it |
-| `src/styles/themes.css`, `src/data/themes.ts` | The five color themes |
+| `src/styles/themes.css`, `src/data/themes.ts` | The two color themes |
 | `src/components/Notify.astro`, `Nudge.astro` | Stock emails beside the product, and the corner prompt |
 | `src/data/content.ts` | Questions (answers come from the policies; swap in HMD's own FAQ when it arrives), install steps, tools, Instagram quotes, the electric-vs-vacuum table |
 | `src/components/ValveDemo.astro` | The product photo with the exhaust path traced over it |

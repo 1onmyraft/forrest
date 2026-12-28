@@ -1,27 +1,21 @@
-// The browser's own bar follows the page color, and the preview's color picker works.
+// The browser's own bar follows the page color, and the preview's color button works.
 import { set } from "./prefs";
 
 const root = document.documentElement;
 const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
-const picker = document.querySelector<HTMLDetailsElement>("[data-picker]");
+const picker = document.querySelector<HTMLElement>("[data-picker]");
+const names: Record<string, string> = JSON.parse(picker?.dataset.names ?? "{}");
 
 function sync(): void {
   meta.content = getComputedStyle(root).getPropertyValue("--bg").trim();
-  for (const b of document.querySelectorAll<HTMLElement>("[data-theme-pick]")) {
-    const on = b.dataset.themePick === root.dataset.theme;
-    b.setAttribute("aria-pressed", String(on));
-    if (on) picker!.querySelector("[data-picker-name]")!.textContent = b.querySelector("strong")!.textContent!.replace(/^\d\. /, "");
-  }
+  if (picker) picker.querySelector("[data-picker-name]")!.textContent = names[root.dataset.theme!];
 }
 sync();
 new MutationObserver(sync).observe(root, { attributeFilter: ["data-mode", "data-theme"] });
 
-picker?.addEventListener("click", (e) => {
-  const b = (e.target as Element).closest<HTMLElement>("[data-theme-pick]");
-  if (!b) return;
-  root.dataset.theme = b.dataset.themePick!;
-  set("hmd-theme", b.dataset.themePick!);
-});
-document.addEventListener("click", (e) => {
-  if (picker?.open && !picker.contains(e.target as Node)) picker.open = false;
+picker?.addEventListener("click", () => {
+  const ids = Object.keys(names);
+  const next = ids[(ids.indexOf(root.dataset.theme!) + 1) % ids.length];
+  root.dataset.theme = next;
+  set("hmd-theme", next);
 });

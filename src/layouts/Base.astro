@@ -1,13 +1,13 @@
 ---
 import "../styles/global.css";
 import Icon from "../components/Icon.astro";
-import ValveSwitch from "../components/ValveSwitch.astro";
 import EmailForm from "../components/EmailForm.astro";
 import Nudge from "../components/Nudge.astro";
 import ThemePicker from "../components/ThemePicker.astro";
 import { site } from "../site.config";
 import { bySize } from "../data/catalog";
 import { policies, policyPath } from "../data/policies";
+import { themes } from "../data/themes";
 import { isPreview, link, storePath } from "../lib/paths";
 
 interface Props {
@@ -43,7 +43,7 @@ const orgSchema = {
 ---
 
 <!doctype html>
-<html lang="en" data-mode={site.defaultMode} data-theme={site.theme} data-themes={site.themePicker ? "" : undefined}>
+<html lang="en" data-mode={site.defaultMode} data-theme={site.theme} data-themes={site.themePicker ? Object.keys(themes).join(" ") : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -69,10 +69,11 @@ const orgSchema = {
         var r = document.documentElement;
         if (m === "open" || m === "closed") r.dataset.mode = m;
         if (r.hasAttribute("data-themes")) {
-          var q = /[?&]theme=([1-5])\b/.exec(location.search);
-          if (q) localStorage.setItem("hmd-theme", q[1]);
+          var ids = r.dataset.themes.split(" ");
+          var q = new URLSearchParams(location.search).get("theme");
+          if (ids.includes(q)) localStorage.setItem("hmd-theme", q);
           var t = localStorage.getItem("hmd-theme");
-          if (/^[1-5]$/.test(t)) r.dataset.theme = t;
+          if (ids.includes(t)) r.dataset.theme = t;
         }
       } catch (e) {}
     </script>
@@ -108,10 +109,6 @@ const orgSchema = {
           }
         </nav>
         <div class="header-tools">
-          <button class="sound-toggle sound-toggle-icon" type="button" data-sound-toggle aria-pressed="true" aria-label="Switch sound">
-            <Icon name="sound" /><Icon name="muted" />
-          </button>
-          <ValveSwitch size="sm" />
           <a class="button button-solid header-cta" href={link("/collections/all")}>Pre-order</a>
           <details class="menu">
             <summary aria-label="Menu"><Icon name="menu" size={24} /><Icon name="close" size={24} /></summary>
@@ -120,11 +117,6 @@ const orgSchema = {
                 {nav.map((item) => <a href={link(item.path)}>{item.label}</a>)}
                 <a href={link("/pages/contact")}>Contact</a>
               </nav>
-              <button class="sound-toggle" type="button" data-sound-toggle>
-                <Icon name="sound" /><Icon name="muted" />
-                <span class="sound-on">Switch sound: on</span>
-                <span class="sound-off">Switch sound: off</span>
-              </button>
             </div>
           </details>
         </div>

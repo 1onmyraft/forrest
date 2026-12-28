@@ -392,19 +392,18 @@ ol {
   gap: 1rem;
   margin-left: auto;
 }
-@media (max-width: 480px) {
-  .header-tools > .sound-toggle {
-    display: none;
-  }
-}
-.menu-panel .sound-toggle {
-  min-height: 3.5rem;
-  padding: 0;
-  font-size: 1rem;
-}
 .header-cta {
   min-height: 2.6rem;
   padding: 0.5rem 1.1rem;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .header-cta {
+    min-height: 2.75rem;
+    padding-inline: 0.7rem;
+    font-size: 0.9375rem;
+    font-stretch: 100%;
+  }
 }
 .menu {
   display: none;
@@ -464,9 +463,6 @@ ol {
   }
 }
 @media (max-width: 360px) {
-  .vswitch-sm-label {
-    display: none;
-  }
   .brand {
     gap: 0.3rem;
   }
@@ -478,9 +474,22 @@ ol {
     letter-spacing: 0.06em;
   }
 }
+/* The smallest phones: just the mark, so Pre-order and the menu fit. */
+@media (max-width: 350px) {
+  .site-header .brand-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
 @media (max-width: 860px) {
-  .header-nav,
-  .header-cta {
+  .header-nav {
+    display: none;
+  }
+  /* A product page has its own Pre-order button and the bar at the bottom. */
+  body:has(.buybar) .header-cta {
     display: none;
   }
   .menu {
@@ -592,10 +601,6 @@ ol {
   font-weight: 600;
   cursor: pointer;
 }
-.sound-toggle-icon {
-  justify-content: center;
-  min-width: 2.75rem;
-}
 .sound-toggle .icon:nth-of-type(2),
 .sound-off,
 .sound-toggle[data-on="false"] .icon:nth-of-type(1),
@@ -605,44 +610,6 @@ ol {
 .sound-toggle[data-on="false"] .icon:nth-of-type(2),
 .sound-toggle[data-on="false"] .sound-off {
   display: block;
-}
-.vswitch-sm {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 0.25rem;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.vswitch-sm-track {
-  position: relative;
-  width: 2.6rem;
-  height: 1.5rem;
-  border-radius: 99px;
-  background: #1b1d20;
-  box-shadow: 0 0 0 1.5px var(--line-strong);
-}
-.vswitch-sm-knob {
-  position: absolute;
-  top: 0.2rem;
-  left: 0.2rem;
-  width: 1.1rem;
-  height: 1.1rem;
-  border-radius: 50%;
-  background: var(--switch-led);
-  transition: transform 220ms var(--ease-out), background-color 220ms var(--ease-out);
-}
-.vswitch-sm[aria-checked="true"] .vswitch-sm-knob {
-  transform: translateX(1.1rem);
-}
-.vswitch-sm-label {
-  min-width: 2.6rem;
 }
 
 /* ---------------------------------------------------------------------------
@@ -717,13 +684,66 @@ ol {
 [data-mode="open"] .route-loop {
   opacity: 0;
 }
-.valve-mark circle {
-  fill: color-mix(in srgb, var(--bg) 70%, transparent);
-  stroke: var(--ink);
-  stroke-width: 3;
+/* The valve is a button too: a wide invisible target, and a slow ring that says so. */
+.valve-mark {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.valve-hit {
+  fill: transparent;
+  pointer-events: all;
+}
+.valve-dial,
+.valve-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.valve-dial {
+  transition: transform 180ms var(--ease-out);
+}
+.valve-face {
+  fill: #141517;
+  stroke: #f2f0eb;
+  stroke-width: 4;
+}
+.valve-pulse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  animation: pulse 2.4s var(--ease-out) infinite;
+}
+@keyframes pulse {
+  from {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+@media (max-width: 600px) {
+  .valve-dial {
+    transform: scale(1.35);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .valve-mark:hover .valve-dial {
+    transform: scale(1.15);
+  }
+}
+.valve-mark:active .valve-dial {
+  transform: scale(0.94);
+}
+@media (max-width: 600px) {
+  .valve-mark:active .valve-dial {
+    transform: scale(1.22);
+  }
 }
 .valve-mark line {
-  stroke: var(--ink);
+  stroke: #f2f0eb;
   stroke-width: 7;
   stroke-linecap: round;
 }
@@ -741,6 +761,11 @@ ol {
   gap: 0.25rem;
   margin-top: 0.9rem;
   font-weight: 600;
+}
+.vdemo-tap {
+  color: var(--accent-text);
+  font-style: italic;
+  font-weight: 760;
 }
 .vdemo-note {
   font-size: 0.8125rem;
@@ -854,7 +879,13 @@ ol {
 }
 @media (max-width: 600px) {
   .hero {
-    padding-top: 1.25rem;
+    padding-top: 1rem;
+  }
+  .hero-title {
+    font-size: 2.1rem;
+  }
+  .vdemo-note {
+    font-size: 0.75rem;
   }
   .hero-sub {
     margin-top: 0.75rem;
@@ -1121,9 +1152,14 @@ ol {
     max-width: none;
     font-size: calc(1.85rem * var(--display-scale, 1));
   }
+  .hear-head .engine-pick {
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+  }
   .hear-head .engine-pick button {
-    padding-inline: 0.6rem;
-    font-size: 0.875rem;
+    flex: 1 0 auto;
+    padding-inline: 0.45rem;
+    font-size: clamp(0.75rem, 3.6vw, 0.875rem);
   }
 }
 .engine-pick button:active {
@@ -1578,6 +1614,7 @@ ol {
     background: var(--bg-raised);
   }
   .buybar p {
+    white-space: nowrap;
     font-weight: 650;
     line-height: 1.25;
   }
@@ -1692,117 +1729,50 @@ ol {
 }
 
 /* ---------------------------------------------------------------------------
-   Color picker, for choosing a theme on the preview
+   Color button, for comparing the two themes on the preview
    --------------------------------------------------------------------------- */
 .picker {
   position: fixed;
-  z-index: 60;
-  left: 1rem;
+  z-index: 40;
+  right: 1rem;
   bottom: 1rem;
-  max-width: calc(100vw - 2rem);
-  border: 1px solid #5a5a5e;
-  border-radius: 10px;
-  background: var(--card);
-  color: var(--card-ink);
-  font-size: 0.9375rem;
-  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.7);
-}
-.picker summary {
   display: flex;
   align-items: center;
   gap: 0.6rem;
   min-height: 2.75rem;
   padding: 0.4rem 0.9rem;
-  font-weight: 650;
-  list-style: none;
-  cursor: pointer;
-}
-.picker summary::-webkit-details-marker {
-  display: none;
-}
-.picker-list {
-  display: grid;
-  gap: 0.25rem;
-  width: 19rem;
-  max-width: 100%;
-  padding: 0 0.5rem 0.6rem;
-}
-.picker-list button {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0 0.8rem;
-  align-items: center;
-  padding: 0.5rem 0.6rem;
-  border: 1.5px solid transparent;
-  border-radius: var(--radius);
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.picker-list button[aria-pressed="true"] {
-  border-color: var(--card-ink);
-}
-.picker-list strong,
-.picker-list small {
-  grid-column: 2;
-  line-height: 1.3;
-}
-.picker-list small {
-  color: var(--card-muted);
-  font-size: 0.8125rem;
-}
-.picker :focus-visible {
-  outline-color: #fff;
-}
-.swatch {
-  display: grid;
-  grid-template-columns: repeat(3, 0.8rem);
-  grid-row: span 2;
-  overflow: hidden;
-  height: 2.4rem;
   border: 1px solid #77777a;
-  border-radius: 4px;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--card-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  cursor: pointer;
 }
-.swatch i:nth-child(1) {
-  background: var(--bg);
-}
-.swatch i:nth-child(2) {
-  background: var(--accent);
-}
-.swatch i:nth-child(3) {
-  background: var(--hot);
+.picker:focus-visible {
+  outline-color: #fff;
 }
 /* A phone gets just the icon, so it doesn't sit on the page's own buttons. */
 @media (max-width: 600px) {
   .picker {
-    left: auto;
     right: 0.5rem;
+    padding-inline: 0.75rem;
   }
-  .picker:not([open]) .picker-label {
+  .picker-label {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip: rect(0 0 0 0);
   }
-  .picker:not([open]) summary {
-    padding-inline: 0.75rem;
-  }
+}
+body:has(.picker) .nudge {
+  bottom: 4.5rem;
 }
 body:has(.buybar:not([hidden])) .picker {
   bottom: 5.25rem;
 }
-@media (max-width: 860px) {
-  body:has(.picker) .nudge {
-    bottom: 4.5rem;
-  }
-  body:has(.picker):has(.buybar:not([hidden])) .nudge {
-    bottom: 8.75rem;
-  }
-}
-
 /* ---------------------------------------------------------------------------
    Checkout step
    --------------------------------------------------------------------------- */
@@ -2270,7 +2240,24 @@ address {
 }
 @media (max-width: 760px) {
   .quotes {
-    grid-template-columns: 1fr;
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .quotes::-webkit-scrollbar {
+    display: none;
+  }
+  .quotes li {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    padding: 1.25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
   }
 }
 
@@ -2518,10 +2505,105 @@ main:has(> .close:last-child .close-photo) + .site-footer {
 }
 .detail-grid h2 {
   font-size: 1.6rem;
-  margin-bottom: 1rem;
 }
-.detail-block + .detail-block {
-  margin-top: 2.5rem;
+.detail-block summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  list-style: none;
+  cursor: pointer;
+}
+.detail-block summary::-webkit-details-marker {
+  display: none;
+}
+.detail-body {
+  padding-top: 1rem;
+}
+@media (min-width: 901px) {
+  .detail-block + .detail-block {
+    margin-top: 2.5rem;
+  }
+  .detail-block summary {
+    cursor: auto;
+    pointer-events: none;
+  }
+  .detail-block summary .icon {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .detail-grid {
+    row-gap: 0;
+  }
+  .detail-block {
+    border-bottom: 1px solid var(--line);
+  }
+  .detail-block summary {
+    min-height: 3.75rem;
+  }
+  .detail-grid h2 {
+    font-size: 1.25rem;
+  }
+  .detail-block summary .icon {
+    transition: transform 200ms var(--ease-out);
+  }
+  .detail-block[open] summary .icon {
+    transform: rotate(45deg);
+  }
+  .detail-body {
+    padding: 0 0 1.5rem;
+  }
+}
+/* Size, right where you buy */
+.size-pick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.size-pick a {
+  display: grid;
+  place-items: center;
+  min-height: 3rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-size: 1.125rem;
+  font-style: italic;
+  font-weight: 800;
+  text-decoration: none;
+}
+.size-pick a[aria-current="page"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+/* Four numbers to read at a glance */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.25rem;
+  margin: 0.4rem 0;
+}
+.keys div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.keys dt {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+.keys dd {
+  margin: 0;
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: 820;
+  line-height: 1.2;
+}
+.size-pick .size-price-tag {
+  display: none;
+}
+.gallery-bar {
+  display: none;
 }
 .check-list {
   display: grid;
@@ -2545,8 +2627,34 @@ main:has(> .close:last-child .close-photo) + .site-footer {
     gap: 0.9rem;
   }
   .product {
-    gap: 1.25rem;
+    gap: 1rem;
     padding-top: 1rem;
+  }
+  /* The size buttons carry the prices here, which keeps Pre-order high on the screen. */
+  .buy-price {
+    display: none;
+  }
+  .size-pick a {
+    grid-auto-flow: column;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+  .size-pick .size-price-tag {
+    display: inline;
+    font-variant-numeric: tabular-nums;
+  }
+  .gallery-bar {
+    display: flex;
+    gap: 4px;
+    margin-top: -0.25rem;
+  }
+  .gallery-bar i {
+    flex: 1;
+    height: 3px;
+    background: var(--line);
+  }
+  .gallery-bar i[data-on] {
+    background: var(--ink);
   }
   /* Phones: a swipeable strip so the name and price stay in the first screen. The next photo peeks in. */
   .gallery {
@@ -2787,6 +2895,10 @@ main:has(> .close:last-child .close-photo) + .site-footer {
    Reduced motion: state still changes, nothing travels.
    --------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
+  .valve-pulse {
+    animation: none;
+    opacity: 0;
+  }
   .route-flow {
     animation: none;
     stroke-dasharray: 1 22;
@@ -2794,7 +2906,7 @@ main:has(> .close:last-child .close-photo) + .site-footer {
   .valve-plate,
   .vswitch-cap,
   .vswitch-icon,
-  .vswitch-sm-knob,
+  .valve-pulse,
   .button,
   .offer-link,
   .faq summary .icon {

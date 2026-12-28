@@ -30,6 +30,23 @@ What Forrest asked for, and what changed:
 
 One Lighthouse run each, so allow about ±10 points on the current site's scores.
 
+## Against three strong phone sites, December 28, 2026
+
+Not competitors: brands with good phone sites. Measured in Chrome at 390 px. FOX Factory home, Rivian R1T page, Peak Design backpack page; ours are home and the 5" product page.
+
+| | FOX Factory | Rivian | Peak Design | HMD redesign |
+|---|---|---|---|---|
+| Popup or cookie box on arrival | No | Yes | Yes | No |
+| Buy button always in reach | No | Yes, header | No | Yes, header or bottom bar |
+| Sizes chosen in the buy box | n/a | Yes | Yes | Yes, with prices (new) |
+| Key numbers at a glance | No | Yes | No | Yes (new) |
+| Details fold | n/a | No | Yes | Yes (new) |
+| Page length | 6,500 px | 29,700 px | 25,700 px | 12,000 px home, 5,900 px product |
+| Loaded on arrival | 15.4 MB | 4.2 MB (home) | 6.6 MB | about 0.5 MB |
+| Moving footage up front | Yes | Yes | No | No: photo with a working valve |
+
+Where they're still ahead: FOX and Rivian open with full-screen driving footage, and Peak Design has 1,797 reviews. HMD needs a filmed clip and real reviews for those.
+
 ## Informative
 
 | | HMD now | VT | QTP | GD | SPE | XF | **Redesign** |

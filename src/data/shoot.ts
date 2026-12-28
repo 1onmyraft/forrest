@@ -31,7 +31,7 @@ export const shoot = {
 export const heroFigure: Figure = {
   src: heroCut,
   alt: "Variable Muffler, side profile, with the actuator on the main pipe",
-  note: "Simplified drawing over a real HMD muffler. Sound: our 4\" on a 6.7 Power Stroke, idling.",
+  note: "Simplified drawing. Sound: our 4\" on a 6.7 Power Stroke.",
   viewW: 958,
   pipeY: 298,
   valveX: 639,
