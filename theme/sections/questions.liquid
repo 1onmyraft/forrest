@@ -1,0 +1,29 @@
+<div class="container">
+  <div class="section-head"><h2 class="display section-title">{{ section.settings.title }}</h2></div>
+  {% render 'faq' %}
+</div>
+
+{% schema %}
+{
+  "name": "Questions",
+  "tag": "section",
+  "class": "section section-raised",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Before you order"
+    },
+    {
+      "type": "paragraph",
+      "content": "The questions come from the page named \"FAQ\" (Online Store → Pages). Each heading there becomes a question."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Questions"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,18 @@
+{%- comment -%}
+  The questions, everywhere they appear. Edit them on the FAQ page (Online Store → Pages → FAQ): each Heading 3 is a
+  question and what follows is its answer.
+{%- endcomment -%}
+{%- assign html = pages.faq.content -%}
+{%- unless html contains '<h3' -%}
+  {%- capture html -%}{% render 'faq-default' %}{%- endcapture -%}
+{%- endunless -%}
+{%- assign parts = html | split: '<h3' -%}
+<div class="faq">
+  {%- for part in parts offset: 1 -%}
+    {%- assign halves = part | split: '</h3>' -%}
+    <details>
+      <summary>{{ halves[0] | prepend: '<h3' | strip_html | strip }}{% render 'icon', name: 'plus' %}</summary>
+      <div class="faq-answer">{{ halves[1] }}</div>
+    </details>
+  {%- endfor -%}
+</div>

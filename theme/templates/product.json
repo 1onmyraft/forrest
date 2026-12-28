@@ -1,0 +1,33 @@
+{
+  "sections": {
+    "main-product": {
+      "type": "main-product",
+      "settings": {}
+    },
+    "product-demo": {
+      "type": "product-demo",
+      "settings": {}
+    },
+    "engine-hear": {
+      "type": "engine-hear",
+      "settings": {}
+    },
+    "product-details": {
+      "type": "product-details",
+      "settings": {}
+    },
+    "questions": {
+      "type": "questions",
+      "settings": {
+        "title": "Questions"
+      }
+    }
+  },
+  "order": [
+    "main-product",
+    "product-demo",
+    "engine-hear",
+    "product-details",
+    "questions"
+  ]
+}

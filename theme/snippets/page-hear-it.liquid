@@ -1,0 +1,39 @@
+{%- assign ids = 'super-duty,denali,dig-rig,ram-4th-gen,longhorn,ram-5th-gen,river-ram,ram-6-7,blue-super-duty' | split: ',' -%}
+<header class="hear-head">
+  <div class="container">
+    <h1 class="display">Hear it on real trucks</h1>
+    <p>{{ ids.size }} diesels running our muffler, ours and our customers'. Press closed, then open.</p>
+    <div class="engine-pick" role="group" aria-label="Show trucks by engine" data-truck-filter>
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="powerstroke" aria-pressed="false">Power Stroke</button>
+      <button type="button" data-filter="cummins" aria-pressed="false">Cummins</button>
+      <button type="button" data-filter="duramax" aria-pressed="false">Duramax</button>
+    </div>
+    <p class="visually-hidden" role="status" data-filter-status></p>
+  </div>
+</header>
+<div class="container truck-wall">
+  {%- for id in ids -%}
+    {%- assign first = forloop.first -%}
+    {% render 'truck', id: id, heading: 'h2', priority: first %}
+  {%- endfor -%}
+</div>
+<section class="section">
+  <div class="container hear-notes">
+    <div class="prose">
+      <h2 class="display">What you're hearing</h2>
+      <p>Clips cut straight from our videos, with nothing added. Phones turn loud sounds down automatically, so expect a bigger gap between open and closed in person. Listen for the rasp: closed takes it away.</p>
+      <p>Your truck will sound like your truck. Engine, turbo, tune and the rest of the exhaust all change the note.</p>
+    </div>
+    <div class="hear-next">
+      <p class="hear-cta-title">Running one? Tag <a href="{{ settings.instagram }}">@hmd.performance</a> and we'll add your truck.</p>
+      <div class="close-actions start">
+        {%- assign list = collections.all.products | sort: 'price' -%}
+        {%- for p in list limit: 3 -%}
+          <a class="button{% if forloop.first %} button-solid{% endif %}" href="{{ p.url }}">{{ p.title | escape }}, {{ p.price | money }}</a>
+        {%- endfor -%}
+      </div>
+      <p><a class="text-link" href="{{ settings.tiktok }}">More on TikTok {% render 'icon', name: 'arrow-up-right', px: 18 %}</a></p>
+    </div>
+  </div>
+</section>

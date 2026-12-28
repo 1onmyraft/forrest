@@ -1,0 +1,16 @@
+<header class="container page-head">
+  <h1 class="display">Nothing at this address</h1>
+  <p class="lead">The page may have moved when HMD Fabs became HMD Performance.</p>
+  <div class="close-actions after start">
+    {%- assign list = collections.all.products | sort: 'price' -%}
+    {%- for p in list limit: 3 %}<a class="button" href="{{ p.url }}">{{ p.title | escape }}</a>{% endfor -%}
+    <a class="button button-solid" href="{{ routes.root_url }}">Home</a>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Page not found",
+  "settings": []
+}
+{% endschema %}

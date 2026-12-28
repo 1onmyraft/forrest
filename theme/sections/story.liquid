@@ -1,0 +1,94 @@
+<div class="container story">
+  <div class="story-copy">
+    <h2 class="display section-title">{{ section.settings.title }}</h2>
+    <p class="lead">{{ section.settings.text }}</p>
+    <figure class="pull">
+      <blockquote>{{ section.settings.quote }}</blockquote>
+      <figcaption>{{ section.settings.quote_by }}</figcaption>
+    </figure>
+    <p class="muted">Email us and one of us writes back, {{ settings.reply_time }}.</p>
+    {%- if pages['about-us'].url != blank -%}
+      <p><a class="text-link" href="{{ pages['about-us'].url }}">Meet the three of us {% render 'icon', name: 'arrow-right', px: 18 %}</a></p>
+    {%- endif -%}
+  </div>
+  <div class="story-photos">
+    <figure class="s1">{%- if section.settings.photo_1 -%}{{ section.settings.photo_1 | image_url: width: 1100 | image_tag: widths: '320, 576, 1100', sizes: '(min-width: 860px) 26vw, 46vw', loading: 'lazy' }}{%- else -%}{% render 'photo', name: 'prototype', alt: 'The first HMD prototype muffler standing on a shop floor, with taped ends and an oversized canister', sizes: '(min-width: 860px) 26vw, 46vw' %}{%- endif -%}<figcaption>{{ section.settings.caption_1 }}</figcaption></figure>
+    <figure class="s2">{%- if section.settings.photo_2 -%}{{ section.settings.photo_2 | image_url: width: 1100 | image_tag: widths: '320, 576, 1100', sizes: '(min-width: 860px) 24vw, 46vw', loading: 'lazy' }}{%- else -%}{% render 'photo', name: 'boxes', alt: 'One of the HMD crew in the shop between two stacks of boxed mufflers', sizes: '(min-width: 860px) 24vw, 46vw' %}{%- endif -%}<figcaption>{{ section.settings.caption_2 }}</figcaption></figure>
+    <figure class="s3">{%- if section.settings.photo_3 -%}{{ section.settings.photo_3 | image_url: width: 1100 | image_tag: widths: '320, 576, 1100', sizes: '(min-width: 860px) 50vw, 92vw', loading: 'lazy' }}{%- else -%}{% render 'photo', name: 'founders', alt: 'Giuseppe, Austin and Forrest', sizes: '(min-width: 860px) 50vw, 92vw' %}{%- endif -%}<figcaption>{{ section.settings.caption_3 }}</figcaption></figure>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Our story",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Two years of prototypes, on our own trucks"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "HMD is Austin, Forrest and Giuseppe, working on our own diesels. We wanted one muffler that's loud when you want it and quiet when you need it, so we made one, ran it on our trucks, and kept changing it."
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Quote",
+      "default": "\"It's big and not effective enough. We kept refining until we had a product we were proud to run.\""
+    },
+    {
+      "type": "text",
+      "id": "quote_by",
+      "label": "Quote by",
+      "default": "Giuseppe, on prototype number one"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo_1",
+      "label": "Photo 1",
+      "info": "Leave empty to keep the built-in photo."
+    },
+    {
+      "type": "text",
+      "id": "caption_1",
+      "label": "Caption 1",
+      "default": "The first prototype"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo_2",
+      "label": "Photo 2",
+      "info": "Leave empty to keep the built-in photo."
+    },
+    {
+      "type": "text",
+      "id": "caption_2",
+      "label": "Caption 2",
+      "default": "Orders heading out, November 2026"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo_3",
+      "label": "Photo 3 (wide)",
+      "info": "Leave empty to keep the built-in photo."
+    },
+    {
+      "type": "text",
+      "id": "caption_3",
+      "label": "Caption 3",
+      "default": "Giuseppe, Austin and Forrest"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Our story"
+    }
+  ]
+}
+{% endschema %}

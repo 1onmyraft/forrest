@@ -1,0 +1,46 @@
+<div class="container" id="sizes">
+  <div class="section-head">
+    <h2 class="display section-title">{{ section.settings.title }}</h2>
+    <p class="lead">{{ section.settings.text }}</p>
+  </div>
+  <div class="sizes">
+    {%- assign list = collections.all.products | sort: 'price' -%}
+    {%- for p in list limit: 6 -%}
+      {% render 'size-row', product: p %}
+    {%- endfor -%}
+  </div>
+  <p class="fine after">Photos scaled to each muffler's listed length. Not sure which fits? <a href="{{ pages.contact.url | default: '/pages/contact' }}">Ask us</a> before ordering.{% if section.settings.vband %} V-band ends are <a href="{{ routes.all_products_collection_url }}#vband">coming next</a>.{% endif %}</p>
+</div>
+
+{% schema %}
+{
+  "name": "Sizes, drawn to scale",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Two sizes, drawn to scale"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Match the muffler to your pipe's outside diameter. Both are 14\" tall; the 5\" is shorter end to end."
+    },
+    {
+      "type": "checkbox",
+      "id": "vband",
+      "label": "Mention V-band ends",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sizes, drawn to scale"
+    }
+  ]
+}
+{% endschema %}

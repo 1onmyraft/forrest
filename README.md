@@ -12,32 +12,42 @@ npm run check      # type check
 npm test           # checkout link tests
 npm run preview -- --port 4330 --host 127.0.0.1   # serve the build, then in another terminal:
 npm run test:e2e   # browser walk-through (blocks every external request)
+npm run theme      # builds the Shopify theme into dist-theme/ and dist-theme.zip
 ```
 
 ## Preview
 
 Every push to `main` publishes the site to https://1onmyraft.github.io/forrest/ (`.github/workflows/preview.yml`). The preview builds with `SITE_BASE=/forrest` so links work under that folder, and `PUBLIC_PREVIEW=1` so search engines skip it. GitHub Pages ignores `public/_headers`, so the security headers only apply once it's hosted on Cloudflare Pages or Netlify.
 
-## Going live
+## Going live on Shopify
 
-Two ways. The Shopify theme is the better long-term home; the separate site works today.
+The site is also a Shopify theme, so Forrest runs everything from Shopify: price, stock, photos and new products update by themselves, and the domain doesn't change.
 
-| | Shopify theme (recommended) | Separate site on Cloudflare Pages |
-|---|---|---|
-| State | Needs this site converted to Shopify's Liquid files | Ready now |
-| Stock and prices | Straight from Shopify | Typed into `src/data/catalog.ts`; Shopify doesn't let outside sites read live stock |
-| Domain changes | None | `www` moves here, Shopify moves to `shop.` |
-| Undo | Publish the old theme again | Change the `www` record back |
-| Who can edit | Forrest, in Shopify | Someone who can edit this repo |
+```sh
+npm run launch-kit   # writes dist-launch/: hmd-theme.zip and START HERE.html
+```
 
-### Either way, in Shopify first
+`START HERE.html` has the steps in order, with a copy button for every policy and page that has to be pasted. Uploading doesn't touch the live site; publishing does, and publishing the old theme again undoes it.
 
-1. Settings → Policies: paste the five policies from HMD's December 25, 2026 document. Shopify's checkout shows its own copy, still the old one.
-2. Online Store → Pages: create "Limited Lifetime Weld Warranty" with the handle `warranty`, and publish "Your Privacy Choices" (`data-sharing-opt-out`), no later than the Privacy Policy.
-3. Remove the pre-order wording, the "4.9/5.0" rating (it has no source) and the two popups from the current theme.
-4. Confirm with HMD: the trucks in `src/data/trucks.ts` and that their owners are fine with being shown; the four Instagram quotes; that 30" × 14" means length × height; which end of the muffler is the inlet (the drawings put it at the valve end).
+Confirm with HMD first: the trucks in `src/data/trucks.ts` and that their owners are fine with being shown; the four Instagram quotes; that 30" × 14" means length × height; which end of the muffler is the inlet (the drawings put it at the valve end).
 
-### Separate site: exact steps
+**Once the theme is published, Shopify is the source of truth.** Uploading a new zip creates a second theme and doesn't carry over anything changed in Customize.
+
+How the theme is put together:
+
+| Where | What |
+|---|---|
+| `theme/` | The hand-written Shopify files. Class names match the preview site, so both use `src/styles/` |
+| `theme/extra.css` | Styles only the theme needs: cart, Shopify's policy pages, photo grids of any length |
+| `scripts/build-theme.mjs` | Adds the styles, scripts, fonts, photos and clips. Clips are packed as `.json`, because Shopify may refuse raw video files in a theme (`src/scripts/media.ts` unpacks them) |
+| `theme/sections/main-page.liquid` | Picks the design for Hear it, Installation, About us, Contact and FAQ by the page's handle |
+| `theme/snippets/truck.liquid` | The trucks. A new one also needs its id in `theme/snippets/page-hear-it.liquid` |
+
+The 4" and 5" are recognized by their handle or title and get the valve drawing, specs and fitment notes. Any other product shows its photos, versions and description from Shopify.
+
+### Alternative: a separate site
+
+Only if HMD ever wants the site off Shopify. Stock and prices then have to be typed into `src/data/catalog.ts`.
 
 1. **Cloudflare.** Workers & Pages → create a Pages project → connect the GitHub repo `1onmyraft/forrest`. Build command `npm run build`, output folder `dist`, environment variable `NODE_VERSION` = `24`. Check the `.pages.dev` address it gives you.
 2. **Shopify's new address.** In Squarespace Domains (where hmdperformance.com lives), add a CNAME record: host `shop`, value `shops.myshopify.com`. In Shopify, Settings → Domains → Connect existing domain → `shop.hmdperformance.com`, follow any TXT step it asks for, then make it the primary domain.
@@ -53,7 +63,7 @@ Two ways. The Shopify theme is the better long-term home; the separate site work
 - **Sound.** One controlled recording per size (same truck, same mic spot, closed then open, with a phone dB reading) would be the strongest proof in the category.
 - **Emails.** Signups are tagged `new-parts`, `new-parts-4in`, `restock-4in` and so on, plus `engine-cummins` when known, so HMD can email only the right people.
 
-## Day to day
+## Day to day (preview site)
 
 - **Sold out?** Set `available: false` for that size in `src/data/catalog.ts` and push. Buy now disappears and the email form opens in its place. The site can't see Shopify's stock, so do this as soon as a size runs out. Change `announcement` in `src/site.config.ts` too.
 - **Price change?** Change it in Shopify and in `src/data/catalog.ts`. Shopify always charges its own price.

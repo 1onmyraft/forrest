@@ -5,3 +5,6 @@ dist/
 .impeccable/review/
 .captures/
 .lighthouse/
+dist-theme/
+dist-theme.zip
+dist-launch/

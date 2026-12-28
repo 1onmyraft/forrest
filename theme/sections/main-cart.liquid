@@ -1,0 +1,46 @@
+<header class="container page-head"><h1 class="display">Cart</h1></header>
+<div class="container">
+{%- if cart.item_count == 0 -%}
+  <p class="lead">Your cart is empty.</p>
+  <p class="after"><a class="button button-solid" href="{{ routes.all_products_collection_url }}">See the mufflers</a></p>
+{%- else -%}
+  {%- comment -%} The checkbox is required for Check out only. No express checkout buttons: they would skip it. {%- endcomment -%}
+  <form class="cart" action="{{ routes.cart_url }}" method="post">
+    <ul class="cart-lines">
+      {%- for item in cart.items -%}
+        <li>
+          {%- if item.image %}<a class="cart-photo" href="{{ item.url }}" tabindex="-1" aria-hidden="true">{{ item.image | image_url: width: 320 | image_tag: widths: '160, 320', sizes: '6rem', alt: '' }}</a>{% endif -%}
+          <div class="cart-what">
+            <a href="{{ item.url }}">{{ item.product.title | escape }}</a>
+            {%- unless item.product.has_only_default_variant %}<p class="muted">{{ item.variant.title | escape }}</p>{% endunless -%}
+            <p class="muted num">{{ item.final_price | money }}</p>
+          </div>
+          <label class="cart-qty"><span class="visually-hidden">Quantity, {{ item.product.title | escape }}</span>
+            <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" max="4" inputmode="numeric"></label>
+          <p class="num cart-line-total">{{ item.final_line_price | money }}</p>
+          <a class="quiet-link" href="{{ item.url_to_remove }}">Remove<span class="visually-hidden"> {{ item.product.title | escape }}</span></a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    <div class="cart-end">
+      <button class="button" type="submit" name="update" formnovalidate>Update quantities</button>
+      <dl class="checkout-lines"><div><dt>Subtotal</dt><dd class="num">{{ cart.total_price | money }}</dd></div></dl>
+      <p class="muted">Taxes, discounts and shipping calculated at checkout.</p>
+      <p class="checkout-legal">{{ settings.legal_use }}</p>
+      <input type="hidden" name="attributes[Policies agreed]" value="">
+      <label class="checkout-terms">
+        <input type="checkbox" required name="attributes[Policies agreed]" value="{{ 'now' | date: '%Y-%m-%d' }}: Terms of Service and Return &amp; Refund Policy (last updated {{ settings.policies_updated | escape }})">
+        <span>I have read and agree to the <a href="/policies/terms-of-service" target="_blank" rel="noopener">Terms of Service</a> and <a href="/policies/refund-policy" target="_blank" rel="noopener">Return &amp; Refund Policy</a>.</span>
+      </label>
+      <button class="button button-solid" type="submit" name="checkout">Check out</button>
+    </div>
+  </form>
+{%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

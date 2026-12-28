@@ -1,0 +1,9 @@
+{%- doc -%}
+  A photo that turns into the YouTube video when pressed. Nothing loads from YouTube before that.
+  @param {string} title
+{%- enddoc -%}
+<div class="video" data-youtube="{{ settings.install_video }}" data-title="{{ title }}">
+  {% render 'photo', name: 'two-mufflers', alt: 'Two HMD mufflers on a table in front of two diesel trucks', sizes: '(min-width: 900px) 50vw, 92vw' %}
+  <button type="button"><span class="video-play">{% render 'icon', name: 'play' %}Play: {{ title }}</span></button>
+</div>
+<p class="video-note">Plays from YouTube.</p>

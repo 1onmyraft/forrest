@@ -1,0 +1,172 @@
+
+/* ---------------------------------------------------------------------------
+   Only in the Shopify theme: the cart, Shopify's own policy pages, plain lists
+   --------------------------------------------------------------------------- */
+/* A section with nothing to show (for example the valve demo on a product without a valve) takes no space. */
+.shopify-section:not(:has(*)) {
+  display: none;
+}
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+/* A phone header has room for one: with something in the cart, the cart matters more. */
+@media (max-width: 480px) {
+  .header-tools:has(.cart-link) .header-cta {
+    display: none;
+  }
+}
+/* The store decides how many photos there are, so the last one stretches to finish its row. */
+.product-photos {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+@media (min-width: 901px) {
+  .product-photos {
+    position: sticky;
+    top: 5.5rem;
+  }
+  .gallery {
+    position: static;
+  }
+  .gallery li:first-child:last-child,
+  .gallery li:nth-child(3n + 7):last-child {
+    grid-column: span 3;
+  }
+  .gallery li:nth-child(3n + 7):last-child {
+    aspect-ratio: 2;
+  }
+  .gallery li:nth-child(3n + 8):last-child {
+    position: relative;
+    grid-column: span 2;
+    aspect-ratio: auto;
+  }
+  .gallery li:nth-child(3n + 8):last-child img {
+    position: absolute;
+    inset: 0;
+  }
+}
+.buy-price-always {
+  display: block !important;
+}
+.versions {
+  display: grid;
+  gap: 0.35rem;
+}
+.versions select,
+.search input,
+.cart-qty input {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.size-photo {
+  width: 100%;
+  height: auto;
+}
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.post-list {
+  list-style: none;
+  padding: 0;
+}
+.post-list li {
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+.article {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: clamp(2.5rem, 6vw, 5rem) var(--section);
+}
+.cart {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+.cart-lines {
+  list-style: none;
+  padding: 0;
+}
+.cart-lines li {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) auto auto;
+  gap: 0.25rem 1.25rem;
+  align-items: center;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.cart-photo {
+  grid-row: span 2;
+  background: var(--plate);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.cart-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+.cart-what a {
+  font-weight: 700;
+}
+.cart-qty input {
+  width: 4.5rem;
+}
+.cart-lines .quiet-link {
+  grid-column: 2;
+}
+.cart-end {
+  display: grid;
+  gap: 1.1rem;
+}
+@media (max-width: 860px) {
+  .cart {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .cart-lines li {
+    grid-template-columns: 5rem minmax(0, 1fr) auto;
+  }
+  .cart-line-total {
+    grid-column: 3;
+  }
+}
+.policy-body .shopify-policy__container {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+.policy-body .shopify-policy__title {
+  text-align: left;
+}
+.policy-body .shopify-policy__title h1 {
+  font-style: italic;
+  font-stretch: var(--display-wdth);
+  font-weight: var(--display-wght);
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+.policy-body .rte > :is(p, ul, ol) {
+  margin-block: 0 0.9rem;
+}
+.policy-body h3 {
+  margin: 1.6rem 0 0.5rem;
+}

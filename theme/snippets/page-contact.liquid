@@ -1,0 +1,19 @@
+<header class="container page-head">
+  <h1 class="display">Talk to the people behind it</h1>
+  <p class="lead">Fitment questions, install help, order problems, product ideas. The founders answer every email themselves, {{ settings.reply_time }}.</p>
+</header>
+<div class="container">
+  <div class="contact-card">
+    <a class="contact-email" href="mailto:{{ settings.email }}">{{ settings.email }}</a>
+    <p class="muted">For the fastest answer about fitment, include:</p>
+    <ul class="check-list">
+      <li>{% render 'icon', name: 'check' %}Year, make, model and engine</li>
+      <li>{% render 'icon', name: 'check' %}Your exhaust pipe's outside diameter (4" or 5")</li>
+      <li>{% render 'icon', name: 'check' %}A photo of where the muffler would go</li>
+      <li>{% render 'icon', name: 'check' %}Your order number, if you've ordered</li>
+    </ul>
+    <p><a class="button button-solid" href="mailto:{{ settings.email }}?subject=Fitment%20question">{% render 'icon', name: 'mail' %}Email us</a></p>
+  </div>
+  <address class="after muted">{{ settings.legal_entity }} ({{ shop.name }})<br>{{ settings.address }}</address>
+  <p class="after muted">Or message us on <a href="{{ settings.instagram }}">Instagram</a>, <a href="{{ settings.tiktok }}">TikTok</a> or <a href="{{ settings.youtube }}">YouTube</a>.</p>
+</div>

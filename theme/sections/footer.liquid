@@ -1,0 +1,96 @@
+<div class="container footer-top">
+  <div class="footer-brand">
+    <a class="brand" href="{{ routes.root_url }}"><span class="brand-mark">HMD</span> <span class="brand-word">Performance</span></a>
+    <p>{{ section.settings.about }} Designed in California, shipped to {{ settings.ships_to }}.</p>
+    <p><a href="mailto:{{ settings.email }}">{{ settings.email }}</a>, answered by the founders {{ settings.reply_time }}.</p>
+  </div>
+  <div class="signup" id="signup">
+    <h2>{{ section.settings.signup_title }}</h2>
+    <p>{{ section.settings.signup_text }}</p>
+    {% render 'email-form', id: 'signup-form', tags: '', button: 'Sign me up' %}
+  </div>
+</div>
+<div class="container footer-grid">
+  <nav aria-label="Shop">
+    <h2>Shop</h2>
+    <ul>
+      {%- assign list = collections.all.products | sort: 'price' -%}
+      {%- for p in list limit: 6 %}
+        <li><a href="{{ p.url }}">{{ p.title | escape }}</a></li>
+      {%- endfor %}
+      <li><a href="{{ routes.all_products_collection_url }}#compare">Compare sizes</a></li>
+    </ul>
+  </nav>
+  <nav aria-label="Help">
+    <h2>Help</h2>
+    <ul>
+      {%- assign pairs = 'hear-it:Hear it,installation:Install guide,faq:FAQ,contact:Contact,warranty:Warranty' | split: ',' -%}
+      {%- for pair in pairs -%}
+        {%- assign bits = pair | split: ':' -%}
+        {%- assign handle = bits[0] -%}
+        {%- if pages[handle].url != blank %}
+          <li><a href="{{ pages[handle].url }}">{{ bits[1] }}</a></li>
+        {%- endif -%}
+      {%- endfor %}
+    </ul>
+  </nav>
+  <nav aria-label="Company">
+    <h2>Company</h2>
+    <ul>
+      {%- if pages['about-us'].url != blank %}
+        <li><a href="{{ pages['about-us'].url }}">About</a></li>
+      {%- endif %}
+      <li><a href="{{ settings.instagram }}">Instagram</a></li>
+      <li><a href="{{ settings.tiktok }}">TikTok</a></li>
+      <li><a href="{{ settings.youtube }}">YouTube</a></li>
+    </ul>
+  </nav>
+  <nav aria-label="Policies">
+    <h2>Policies</h2>
+    <ul>
+      {%- for policy in shop.policies %}
+        <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+      {%- endfor -%}
+      {%- if pages['data-sharing-opt-out'].url != blank %}
+        <li><a href="{{ pages['data-sharing-opt-out'].url }}">Your Privacy Choices</a></li>
+      {%- endif %}
+    </ul>
+  </nav>
+</div>
+<div class="container footer-legal">
+  <p>{{ settings.legal_use }}</p>
+  <p>© {{ 'now' | date: '%Y' }} {{ settings.legal_entity }}. {{ shop.name }}, formerly HMD Fabs, is a brand of {{ settings.legal_entity }}.</p>
+</div>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "footer",
+  "class": "site-footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "about",
+      "label": "About line",
+      "default": "Three guys, a shop full of diesels."
+    },
+    {
+      "type": "text",
+      "id": "signup_title",
+      "label": "Signup heading",
+      "default": "New parts, first"
+    },
+    {
+      "type": "text",
+      "id": "signup_text",
+      "label": "Signup text",
+      "default": "We'll email you about V-band versions, restocks and what we're testing next. That's it."
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  }
+}
+{% endschema %}

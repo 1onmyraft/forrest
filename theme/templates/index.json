@@ -1,0 +1,97 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "engine-hear": {
+      "type": "engine-hear",
+      "settings": {}
+    },
+    "sizes": {
+      "type": "sizes",
+      "settings": {}
+    },
+    "parts": {
+      "type": "parts",
+      "settings": {}
+    },
+    "story": {
+      "type": "story",
+      "settings": {}
+    },
+    "built": {
+      "type": "built",
+      "settings": {}
+    },
+    "versus": {
+      "type": "versus",
+      "settings": {}
+    },
+    "install-short": {
+      "type": "install-short",
+      "settings": {}
+    },
+    "quotes": {
+      "type": "quotes",
+      "settings": {},
+      "blocks": {
+        "q1": {
+          "type": "quote",
+          "settings": {
+            "text": "Freaking awesome dudes! Wow! A much needed solution that will carve its way as a new standard in the space!",
+            "who": "@durrrrtymax"
+          }
+        },
+        "q2": {
+          "type": "quote",
+          "settings": {
+            "text": "This is exactly what the market needed. The “other” brand is pretty pricey. When I get mine it's going to be hooked up to the Aux switch on my Ram. You guys are going to hit a home run with this🫡",
+            "who": "@gemcityfireman"
+          }
+        },
+        "q3": {
+          "type": "quote",
+          "settings": {
+            "text": "That is a crazy difference. Nice work!",
+            "who": "@grit.andgears"
+          }
+        },
+        "q4": {
+          "type": "quote",
+          "settings": {
+            "text": "I got faith this will go somewhere keep up the work 🔥",
+            "who": "@marquez.ervin"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ]
+    },
+    "questions": {
+      "type": "questions",
+      "settings": {}
+    },
+    "closing": {
+      "type": "closing",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "engine-hear",
+    "sizes",
+    "parts",
+    "story",
+    "built",
+    "versus",
+    "install-short",
+    "quotes",
+    "questions",
+    "closing"
+  ]
+}

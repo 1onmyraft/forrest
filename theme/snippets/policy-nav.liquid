@@ -1,0 +1,19 @@
+{%- comment -%} The list of policies beside each one. {%- endcomment -%}
+<nav class="policy-nav" aria-label="All policies">
+  <ul>
+    {%- assign has_contact = false -%}
+    {%- for policy in shop.policies -%}
+      {%- if policy.url contains 'contact-information' %}{% assign has_contact = true %}{% endif -%}
+      <li><a href="{{ policy.url }}"{% if request.path == policy.url %} aria-current="page"{% endif %}>{{ policy.title | escape }}</a></li>
+    {%- endfor -%}
+    {%- if pages.warranty.url != blank -%}
+      <li><a href="{{ pages.warranty.url }}"{% if page.handle == 'warranty' %} aria-current="page"{% endif %}>Limited Lifetime Weld Warranty</a></li>
+    {%- endif -%}
+    {%- if pages['data-sharing-opt-out'].url != blank -%}
+      <li><a href="{{ pages['data-sharing-opt-out'].url }}"{% if page.handle == 'data-sharing-opt-out' %} aria-current="page"{% endif %}>Your Privacy Choices</a></li>
+    {%- endif -%}
+    {%- unless has_contact -%}
+      <li><a href="/policies/contact-information"{% if request.path == '/policies/contact-information' %} aria-current="page"{% endif %}>Contact Information</a></li>
+    {%- endunless -%}
+  </ul>
+</nav>

@@ -1,0 +1,73 @@
+{%- liquid
+  assign known = product.handle | append: ' ' | append: product.title
+  assign size = ''
+  if known contains '4-variable-muffler' or known contains '4" Variable'
+    assign size = '4'
+  elsif known contains '5-variable-muffler' or known contains '5" Variable'
+    assign size = '5'
+  endif
+-%}
+
+{%- liquid
+  assign ps = 'super-duty'
+  assign cu = 'dig-rig'
+  assign first = 'powerstroke'
+  if size == '5'
+    assign ps = 'blue-super-duty'
+    assign cu = 'ram-5th-gen'
+    assign first = 'cummins'
+  endif
+  assign engines = 'powerstroke|Power Stroke|' | append: ps | append: ',cummins|Cummins|' | append: cu | append: ',duramax|Duramax|denali' | split: ','
+-%}
+{%- if product == blank or size != blank -%}
+<div class="container band-grid" id="hear" data-engine-hear>
+  <div class="band-copy">
+    <h2 class="display section-title">{{ section.settings.title }}</h2>
+    <p>{{ section.settings.text }}</p>
+    <div class="engine-pick" role="group" aria-label="Your engine">
+      {%- for e in engines -%}
+        {%- assign b = e | split: '|' -%}
+        <button type="button" data-pick="{{ b[0] }}" aria-pressed="{% if b[0] == first %}true{% else %}false{% endif %}">{{ b[1] }}</button>
+      {%- endfor -%}
+    </div>
+    {%- if pages['hear-it'].url != blank -%}
+      <p><a class="text-link" href="{{ pages['hear-it'].url }}">Hear all 9 trucks {% render 'icon', name: 'arrow-right', px: 18 %}</a></p>
+    {%- endif -%}
+  </div>
+  <div class="band-trucks">
+    {%- for e in engines -%}
+      {%- assign b = e | split: '|' -%}
+      <div data-for="{{ b[0] }}"{% if b[0] != first %} hidden{% endif %}>
+        {% render 'truck', id: b[2], sizes: '(min-width: 860px) 28rem, 92vw' %}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Hear it on your engine",
+  "tag": "section",
+  "class": "band",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Wanna hear it on your engine?"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Pick what you run. Real trucks, straight from our videos. Turn it up."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hear it on your engine"
+    }
+  ]
+}
+{% endschema %}

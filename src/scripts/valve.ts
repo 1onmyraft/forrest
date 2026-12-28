@@ -2,6 +2,7 @@
 // <html data-mode="closed|open">. "closed" = quiet, grey page; "open" = loud, black page.
 // The inline script in Base.astro applies the saved state before first paint.
 // Pressing a switch also plays the real thing: a 6.7 Power Stroke idling while its HMD valve moves.
+import { playable } from "./media";
 import { get, set } from "./prefs";
 
 export type Mode = "closed" | "open";
@@ -40,6 +41,22 @@ function silence(): void {
   for (const m of ["open", "closed"] as const) clip(m).pause();
 }
 
+// Packed clips (see media.ts) are unpacked on first use; a plain file is already on the element.
+async function play(mode: Mode): Promise<void> {
+  const a = clip(mode);
+  try {
+    if (a.dataset.src && !a.src) {
+      a.load(); // Inside the press, so Safari allows the sound once the clip has arrived.
+      a.src = await playable(a.dataset.src);
+      if (current() !== mode || !sound) return;
+    }
+    a.currentTime = 0;
+    await a.play();
+  } catch {
+    // The browser refused or the file failed: the switch still works.
+  }
+}
+
 sync(current());
 showSound();
 
@@ -50,8 +67,7 @@ document.addEventListener("click", (event) => {
     setMode(next);
     if (sound) {
       silence();
-      clip(next).currentTime = 0;
-      clip(next).play().catch(() => {}); // The browser refused or the file failed: the switch still works.
+      play(next);
     }
   } else if (target.closest("[data-sound-toggle]")) {
     sound = !sound;
@@ -61,11 +77,20 @@ document.addEventListener("click", (event) => {
   }
 });
 
-// Fetch the next clip as soon as someone reaches for a switch, so it plays on the press.
+// Fetch the clips as soon as someone reaches for a switch, so they play on the press.
 const warm = (event: Event) => {
-  if (sound && (event.target as Element).closest?.(FLIPS)) clip(current() === "open" ? "closed" : "open").preload = "auto";
+  if (!sound || !(event.target as Element).closest?.(FLIPS)) return;
+  for (const m of ["open", "closed"] as const) {
+    const a = clip(m);
+    if (a.dataset.src) playable(a.dataset.src).then((url) => (a.src ||= url), () => {});
+    else a.preload = "auto";
+  }
 };
 for (const type of ["pointerover", "touchstart", "focusin"]) document.addEventListener(type, warm, { passive: true });
+// Packed clips are small but slower to unpack, so on a page with a valve they're readied once the page is idle.
+if (sound && document.querySelector(FLIPS) && clip("open").dataset.src) {
+  addEventListener("load", () => setTimeout(() => warm({ target: document.querySelector(FLIPS) } as unknown as Event), 1500));
+}
 
 // One sound at a time, across the switch and every video.
 document.addEventListener(

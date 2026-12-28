@@ -1,0 +1,65 @@
+{%- liquid
+  for p in collections.all.products
+    assign k = p.handle | append: ' ' | append: p.title
+    if k contains '4-variable-muffler' or k contains '4" Variable'
+      assign four = p
+    elsif k contains '5-variable-muffler' or k contains '5" Variable'
+      assign five = p
+    endif
+  endfor
+-%}
+<div class="container" id="compare">
+  {%- if four and five -%}
+  <div class="section-head"><h2 class="display section-title">4" vs 5"</h2></div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th scope="col"><span class="visually-hidden">Spec</span></th><th scope="col">4" Variable Muffler</th><th scope="col">5" Variable Muffler</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Price</th><td class="num">{{ four.price | money }}</td><td class="num">{{ five.price | money }}</td></tr>
+        <tr><th scope="row">Pipe size (inlet / outlet)</th><td class="num">4" OD</td><td class="num">5" OD</td></tr>
+        <tr><th scope="row">Valve</th><td class="num">12V electric</td><td class="num">Full 5" high-flow, 12V electric</td></tr>
+        <tr><th scope="row">Length × height</th><td class="num">30" × 14"</td><td class="num">25" × 14"</td></tr>
+        <tr><th scope="row">Band clamps</th><td class="num">2 × 4" OD</td><td class="num">2 × 5" OD</td></tr>
+        <tr><th scope="row">Switch and fused harness</th><td class="num" colspan="2">Included</td></tr>
+        <tr><th scope="row">Material</th><td class="num" colspan="2">304 stainless, TIG-welded, back purged</td></tr>
+        <tr><th scope="row">Warranty</th><td class="num" colspan="2">Limited lifetime on welds, 2 years on actuator and harness</td></tr>
+        <tr><th scope="row">Ships</th><td class="num">{% if four.available %}In stock, {{ settings.ship_days }}{% else %}Sold out right now{% endif %}</td><td class="num">{% if five.available %}In stock, {{ settings.ship_days }}{% else %}Sold out right now{% endif %}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  {%- endif -%}
+  <p class="after"><a class="text-link" href="{{ pages.contact.url | default: '/pages/contact' }}">Not sure about fitment? Ask us {% render 'icon', name: 'arrow-right', px: 18 %}</a></p>
+  {%- if section.settings.vband -%}
+    <div class="vband" id="vband">
+      <figure class="vband-photo bay">{% render 'photo', name: 'vband', alt: 'Variable Muffler with flanged V-band ends', sizes: '(min-width: 860px) 55vw, 92vw' %}</figure>
+      <div class="vband-copy">
+        <h2 class="display">Coming next: V-band ends</h2>
+        <p class="muted">The same muffler with flanged ends and a pair of V-band clamps, in place of slip-fit ends and band clamps. It isn't on the store yet.</p>
+        <p><a class="text-link" href="#signup">Email me when it is {% render 'icon', name: 'arrow-right', px: 18 %}</a></p>
+        <figure class="vband-clamps bay">{% render 'photo', name: 'vband-clamps', alt: 'Two V-band clamps and the wiring harness in front of a V-band muffler', sizes: '(min-width: 860px) 30vw, 92vw' %}</figure>
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Compare sizes and V-band",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "vband",
+      "label": "Show \"Coming next: V-band ends\"",
+      "default": true,
+      "info": "Turn this off once the V-band muffler is for sale."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Compare sizes and V-band"
+    }
+  ]
+}
+{% endschema %}

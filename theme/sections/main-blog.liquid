@@ -1,0 +1,20 @@
+<header class="container page-head">
+  <h1 class="display">{{ blog.title | escape }}</h1>
+</header>
+<div class="container">
+  {%- paginate blog.articles by 12 -%}
+    <ul class="post-list">
+      {%- for article in blog.articles -%}
+        <li><a href="{{ article.url }}">{{ article.title | escape }}</a> <span class="muted">{{ article.published_at | date: '%B %-d, %Y' }}</span></li>
+      {%- endfor -%}
+    </ul>
+    {%- if paginate.pages > 1 %}{{ paginate | default_pagination }}{% endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Blog",
+  "settings": []
+}
+{% endschema %}

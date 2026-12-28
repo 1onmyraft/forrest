@@ -1,4 +1,5 @@
 // Truck cards and the engine picker.
+import { playable } from "./media";
 import { engine, setEngine, onEngine } from "./prefs";
 
 let stop: (() => void) | null = null;
@@ -34,30 +35,37 @@ for (const card of document.querySelectorAll<HTMLElement>("[data-truck]")) {
       video.preload = "auto";
       video.tabIndex = -1;
       video.setAttribute("aria-hidden", "true");
-      video.src = card.dataset.src!;
       media.append(video);
+      video.load(); // Inside the press, so Safari lets this video play with sound once the clip has arrived.
     }
     const v = video;
     // Something else started (the valve switch, another card) or the browser paused it. The pause event from
     // switching cuts on this same card arrives late, so it only counts while a clip is running.
     v.onpause = () => running && reset();
-    v.onerror = () => {
+    const fail = () => {
       reset();
-      state.textContent = "Couldn't load the video. Try the TikTok link.";
+      state.textContent = "Couldn't play this one. Try the TikTok link.";
       card.dataset.failed = "";
     };
+    delete card.dataset.failed;
+    v.onerror = () => v.src && fail();
     const start = Number(button.dataset.start);
     const end = Number(button.dataset.end);
     // Some cuts are barely over a second. Repeat those so there's about six seconds to listen to.
     let left = Math.ceil(6 / (end - start));
     try {
+      if (!v.src) {
+        const url = await playable(card.dataset.src!);
+        if (button.getAttribute("aria-pressed") !== "true") return;
+        v.src = url;
+      }
       if (v.readyState < 1) await new Promise((ok, no) => (v.addEventListener("loadedmetadata", ok, { once: true }), v.addEventListener("error", no, { once: true })));
       if (button.getAttribute("aria-pressed") !== "true") return;
       v.currentTime = start;
       await v.play();
       running = true;
     } catch {
-      if (button.getAttribute("aria-pressed") === "true") reset();
+      if (button.getAttribute("aria-pressed") === "true") fail();
       return;
     }
     const tick = () => {

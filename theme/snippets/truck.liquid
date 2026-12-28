@@ -1,0 +1,118 @@
+{%- doc -%}
+  One truck: a poster, and a button per valve position that plays that part of HMD's own video.
+  To add a truck: pack its clip (see README in the project), add its poster, add a "when" here, and add its name to the
+  list in snippets/page-hear-it.liquid. Don't add trucks whose video mentions an emissions delete.
+  cuts: label|valve|start|end, seconds into the clip, separated by ;
+  @param {string} id
+  @param {string} [heading] - h2 or h3
+  @param {string} [sizes]
+  @param {boolean} [priority]
+{%- enddoc -%}
+{%- liquid
+  case id
+    when 'super-duty'
+      assign truck_name = 'Ford Super Duty'
+      assign engine = 'powerstroke'
+      assign spec = '6.7 Power Stroke'
+      assign size = '4'
+      assign note = "A customer's truck, with the valve wired into the factory AUX switches."
+      assign alt = 'White Ford Super Duty on a dirt lot in front of an orchard'
+      assign tiktok = '7710292462094470430'
+      assign cuts = 'Closed, idle|closed|4.4|6.9;Open, idle|open|0.1|3.8;Closed, revving|closed|14.65|18.2;Open, revving|open|10.55|14.2'
+    when 'denali'
+      assign truck_name = '2026 GMC Denali'
+      assign engine = 'duramax'
+      assign spec = 'L5P Duramax'
+      assign size = '5'
+      assign note = 'Brand-new truck, 5" muffler, one switch in the cab.'
+      assign alt = 'White GMC Sierra Denali on a gravel road under trees'
+      assign tiktok = '7653531261197126943'
+      assign cuts = 'Closed|closed|0.05|1.35;Open|open|1.55|3.05'
+    when 'dig-rig'
+      assign truck_name = 'The Dig Rig'
+      assign engine = 'cummins'
+      assign spec = 'Ram, Cummins, G56 six-speed, big turbo'
+      assign size = '4'
+      assign note = '"About as southern as it gets": paint-matched ranch hand and pinstripes.'
+      assign alt = 'White Ram with a black ranch hand bumper in the HMD shop'
+      assign tiktok = '7717561141542669582'
+      assign cuts = 'Closed|closed|4.2|8.0;Open|open|0.05|3.7'
+    when 'ram-4th-gen'
+      assign truck_name = 'Fourth-gen Ram'
+      assign engine = 'cummins'
+      assign spec = 'Cummins'
+      assign size = '4'
+      assign note = "Customer install. He wanted the switch in the console, so that's where it went."
+      assign alt = 'White fourth-generation Ram mega cab parked in a driveway'
+      assign tiktok = '7679959216156609822'
+      assign cuts = 'Closed|closed|0.2|5.0;Open|open|5.25|8.0'
+    when 'longhorn'
+      assign truck_name = 'Ram Longhorn'
+      assign engine = 'cummins'
+      assign spec = 'Cummins, G56 six-speed, big turbo'
+      assign size = ''
+      assign note = 'The crew’s own. "Probably the best mod I’ve done to the truck."'
+      assign alt = 'White Ram Longhorn on grass under oak trees'
+      assign tiktok = '7714127236214918431'
+      assign cuts = 'Closed|closed|0.1|2.3;Open|open|2.55|4.8'
+    when 'ram-5th-gen'
+      assign truck_name = 'Fifth-gen Ram'
+      assign engine = 'cummins'
+      assign spec = 'Second-gen swapped Cummins'
+      assign size = '5'
+      assign note = 'The 5" at idle, right behind the tailpipe.'
+      assign alt = 'Tail light, rear wheel and exhaust tip of a dark grey Ram'
+      assign tiktok = '7604782415889845534'
+      assign cuts = 'Closed|closed|4.15|6.4;Open|open|0.3|3.8'
+    when 'river-ram'
+      assign truck_name = 'River truck'
+      assign engine = 'cummins'
+      assign spec = 'Ram, Cummins'
+      assign size = ''
+      assign note = 'April 2025, still testing. Backing a boat down to the water.'
+      assign alt = 'Black Ram on a sandy river bank with a boat trailer'
+      assign tiktok = '7496530895369800990'
+      assign cuts = 'Closed|closed|4.15|6.4;Open|open|0.05|3.8'
+    when 'ram-6-7'
+      assign truck_name = 'White Ram 6.7'
+      assign engine = 'cummins'
+      assign spec = 'Second-gen swapped 6.7 Cummins'
+      assign size = '5'
+      assign note = '5" muffler, first open and then closed up.'
+      assign alt = 'Rear corner and exhaust tip of a white Ram on gravel'
+      assign tiktok = '7654251935423384863'
+      assign cuts = 'Closed|closed|6.3|9.3;Open|open|0.2|5.8'
+    when 'blue-super-duty'
+      assign truck_name = 'Blue steel-body Ford'
+      assign engine = 'powerstroke'
+      assign spec = 'Power Stroke'
+      assign size = '5'
+      assign note = 'Called the cleanest steel-body around. Idle, then a rev.'
+      assign alt = 'Dark blue Ford Super Duty with the hood up at the shop at night'
+      assign tiktok = '7602662081518783775'
+      assign cuts = 'Idle, then a rev|both|0|6.3'
+  endcase
+  assign tag = heading | default: 'h3'
+  assign photo_name = 'truck-' | append: id
+  assign clip = 'truck-' | append: id | append: '.json'
+  assign photo_sizes = sizes | default: '(min-width: 1000px) 30vw, (min-width: 640px) 45vw, 92vw'
+  assign cut_list = cuts | split: ';'
+-%}
+<article class="truck" data-truck data-engine="{{ engine }}" data-src="{{ clip | asset_url }}">
+  <div class="truck-media">
+    {% render 'photo', name: photo_name, alt: alt, sizes: photo_sizes, priority: priority %}
+    <span class="truck-state" aria-hidden="true"></span>
+  </div>
+  <div class="truck-controls" role="group" aria-label="Play the {{ truck_name }}">
+    {%- for cut in cut_list -%}
+      {%- assign c = cut | split: '|' -%}
+      <button type="button" aria-pressed="false" data-start="{{ c[2] }}" data-end="{{ c[3] }}" data-valve="{{ c[1] }}">{% render 'icon', name: 'play', px: 18 %}{% render 'icon', name: 'stop', px: 18 %}{{ c[0] }}</button>
+    {%- endfor -%}
+  </div>
+  <div class="truck-copy">
+    <{{ tag }}>{{ truck_name }}</{{ tag }}>
+    <p class="truck-spec">{{ spec }}{% if size != blank %}, {{ size }}" muffler{% endif %}</p>
+    <p class="muted">{{ note }}</p>
+    <p><a class="truck-link" href="https://www.tiktok.com/@hmd.fabs/video/{{ tiktok }}">Full video on TikTok<span class="visually-hidden">: {{ truck_name }}</span></a></p>
+  </div>
+</article>

@@ -1,0 +1,63 @@
+{%- if section.settings.photo -%}
+  {{ section.settings.photo | image_url: width: 2000 | image_tag: widths: '800, 1400, 2000', sizes: '100vw', loading: 'lazy', alt: '', class: 'close-photo' }}
+{%- else -%}
+  {% render 'photo', name: 'truck-sunset', alt: '', class: 'close-photo', sizes: '100vw' %}
+{%- endif -%}
+<div class="container close-copy">
+  {%- assign list = collections.all.products | sort: 'price' -%}
+  {%- assign any = false -%}
+  {%- for p in list %}{% if p.available %}{% assign any = true %}{% endif %}{% endfor -%}
+  <h2 class="display section-title">{% if any %}{{ section.settings.title }}{% else %}{{ section.settings.sold_out_title }}{% endif %}</h2>
+  <p class="lead">{% if any %}{{ section.settings.text | replace: '[days]', settings.ship_days }}{% else %}{{ section.settings.sold_out_text }}{% endif %}</p>
+  <div class="close-actions">
+    {%- for p in list limit: 3 -%}
+      <a class="button{% if forloop.first %} button-solid{% endif %}" href="{{ p.url }}">{{ p.title | escape }}, {{ p.price | money }}</a>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Closing photo",
+  "tag": "section",
+  "class": "close",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "In stock, ready to ship"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Order today and it ships in [days]. US delivery usually takes 3–7 business days after that.",
+      "info": "[days] is filled in from Theme settings."
+    },
+    {
+      "type": "text",
+      "id": "sold_out_title",
+      "label": "Heading when sold out",
+      "default": "Sold out right now"
+    },
+    {
+      "type": "textarea",
+      "id": "sold_out_text",
+      "label": "Text when sold out",
+      "default": "Pick your size and leave your email. We'll tell you when it's back."
+    },
+    {
+      "type": "image_picker",
+      "id": "photo",
+      "label": "Photo",
+      "info": "Leave empty to keep the built-in photo."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Closing photo"
+    }
+  ]
+}
+{% endschema %}

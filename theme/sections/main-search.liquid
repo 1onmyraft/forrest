@@ -1,0 +1,28 @@
+<header class="container page-head">
+  <h1 class="display">Search</h1>
+  <form class="search" action="{{ routes.search_url }}" method="get" role="search">
+    <label class="visually-hidden" for="q">Search the store</label>
+    <input id="q" type="search" name="q" value="{{ search.terms | escape }}">
+    <button class="button button-solid" type="submit">Search</button>
+  </form>
+</header>
+<div class="container">
+  {%- if search.performed -%}
+    {%- paginate search.results by 20 -%}
+      <p class="muted" role="status">{{ search.results_count }} {{ search.results_count | pluralize: 'result', 'results' }} for "{{ search.terms | escape }}"</p>
+      <ul class="post-list">
+        {%- for item in search.results -%}
+          <li><a href="{{ item.url }}">{{ item.title | escape }}</a>{% if item.object_type == 'product' %} <span class="muted num">{{ item.price | money }}</span>{% endif %}</li>
+        {%- endfor -%}
+      </ul>
+      {%- if paginate.pages > 1 %}{{ paginate | default_pagination }}{% endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Search",
+  "settings": []
+}
+{% endschema %}

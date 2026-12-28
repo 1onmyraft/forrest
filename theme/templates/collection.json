@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main-collection": {
+      "type": "main-collection",
+      "settings": {}
+    },
+    "engine-hear": {
+      "type": "engine-hear",
+      "settings": {}
+    },
+    "compare": {
+      "type": "compare",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main-collection",
+    "engine-hear",
+    "compare"
+  ]
+}

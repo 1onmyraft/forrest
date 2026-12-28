@@ -1,0 +1,12 @@
+{
+  "general": {
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
+  "gift_cards": {
+    "title": "Your gift card",
+    "balance": "Balance"
+  }
+}

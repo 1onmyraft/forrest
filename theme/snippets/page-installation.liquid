@@ -1,0 +1,60 @@
+<header class="container page-head">
+  <h1 class="display">Install your variable muffler</h1>
+  <p class="lead">Cut, clamp, tack, wire. No tuner required. Most installs take an afternoon. We strongly recommend having a professional do it.</p>
+  {%- if settings.install_pdf != blank -%}
+    <p class="after"><a class="text-link" href="{{ settings.install_pdf }}">Download the printed guide (PDF) {% render 'icon', name: 'arrow-up-right', px: 18 %}</a></p>
+  {%- endif -%}
+</header>
+<div class="container install">
+  <div>{% render 'install-video', title: 'Full installation' %}</div>
+  <div>
+    <div class="tools">
+      <div><h2>In the box</h2><ul class="tick-list">
+      <li>{% render 'icon', name: 'check', px: 18 %}Variable muffler (4" or 5")</li>
+      <li>{% render 'icon', name: 'check', px: 18 %}2 stainless band clamps</li>
+      <li>{% render 'icon', name: 'check', px: 18 %}Braided wiring harness with illuminated switch and 5A fuse</li>
+      <li>{% render 'icon', name: 'check', px: 18 %}Installation guide</li>
+      </ul></div>
+      <div><h2>From your garage</h2><ul class="tick-list">
+      <li>{% render 'icon', name: 'check', px: 18 %}Cutoff wheel or Sawzall</li>
+      <li>{% render 'icon', name: 'check', px: 18 %}Welder for tack welding the clamps (highly recommended)</li>
+      <li>{% render 'icon', name: 'check', px: 18 %}15mm socket, ideally on an impact driver</li>
+      </ul></div>
+    </div>
+    <h2 class="mini-title">Before you start</h2>
+    <ul class="tick-list">
+      <li>{% render 'icon', name: 'check', px: 18 %}Park on level ground, set the parking brake, and let the exhaust cool completely.</li>
+      <li>{% render 'icon', name: 'check', px: 18 %}Working underneath? Support the truck securely, for example with jack stands. Never rely on a jack alone.</li>
+      <li>{% render 'icon', name: 'check', px: 18 %}Wear eye protection and gloves.</li>
+      <li>{% render 'icon', name: 'check', px: 18 %}Don't run the engine in an enclosed space. Exhaust contains carbon monoxide, which can be deadly.</li>
+    </ul>
+  </div>
+</div>
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2 class="display section-title">Step by step</h2></div>
+    <ol class="steps steps-full">
+      <li><strong>Prep your truck</strong><p>Park on level ground, set the parking brake, and let the exhaust cool completely. If your truck sits low, put it on jack stands for clearance.</p></li>
+      <li><strong>Mark and cut your existing exhaust</strong><p>Check your pipe size and the space under the truck before you cut: once the muffler has been test-fitted or installed, it can't be returned. Measure the muffler's length, mark your cut points on the existing pipe, and cut with a cutoff wheel or Sawzall. Deburr the pipe ends so the clamps seat clean.</p></li>
+      <li><strong>Test fit the muffler</strong><p>Slide it into place with the band clamps loose and check that the inlet and outlet line up. The actuator must face up and stay reachable, not hang down or sit against the chassis. On the 5", double-check pipe diameter before tightening.</p></li>
+      <li><strong>Tighten the clamps</strong><p>Tighten the band clamps with a 15mm socket (an impact driver makes it quick). Don't over-tighten; stainless deforms. Once fitment is confirmed, tack weld the clamps.</p></li>
+      <li><strong>Run the wiring harness</strong><p>Route the harness from the valve up to the cab, away from heat, moving parts and sharp edges. Zip-tie it every 12 inches.</p></li>
+      <li><strong>Mount the switch</strong><p>Pick a spot you can reach without looking: center console, a dash blank or an aftermarket switch panel. Mount the switch and connect the harness.</p></li>
+      <li><strong>Wire to power</strong><p>Black wire to chassis ground or the negative battery terminal. Red wire to switched 12V ignition power. Make sure the inline fuse is seated.</p></li>
+      <li><strong>Test it</strong><p>Start the engine and flip the switch. You should hear and feel the valve click. Run the truck in both modes, then button everything up.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="section section-raised">
+  <div class="container">
+    <div class="section-head"><h2 class="display section-title">Final checks</h2></div>
+    <ul class="check-list">
+      <li>{% render 'icon', name: 'check' %}Cycle the valve with the switch while the engine runs. Open is louder, closed is quieter.</li>
+      <li>{% render 'icon', name: 'check' %}Look for binding, interference and exhaust leaks.</li>
+      <li>{% render 'icon', name: 'check' %}Recheck every weld and clamp, and make sure the exhaust is securely mounted.</li>
+      <li>{% render 'icon', name: 'check' %}Make sure no wiring touches anything hot, moving or part of the suspension.</li>
+      <li>{% render 'icon', name: 'check' %}Inspect it all again after the first heat cycle.</li>
+    </ul>
+    <p class="after">Damaged, loose or not working right? Stop using it and email <a href="mailto:{{ settings.email }}">{{ settings.email }}</a> with your order number. The founders answer {{ settings.reply_time }}.</p>
+  </div>
+</section>

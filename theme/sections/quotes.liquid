@@ -1,0 +1,49 @@
+<div class="container">
+  <div class="section-head"><h2 class="display section-title">{{ section.settings.title }}</h2></div>
+  <ul class="quotes" tabindex="0" aria-label="Instagram comments">
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}><blockquote>{{ block.settings.text }}</blockquote><cite>{{ block.settings.who }}</cite></li>
+    {%- endfor -%}
+  </ul>
+  <p class="fine after">Comments on <a href="{{ settings.instagram }}">@hmd.performance</a>. Tag us to be featured.</p>
+</div>
+
+{% schema %}
+{
+  "name": "Instagram comments",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "What people said on Instagram"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Comment",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Comment",
+          "info": "Real comments only, word for word."
+        },
+        {
+          "type": "text",
+          "id": "who",
+          "label": "Handle"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Instagram comments"
+    }
+  ]
+}
+{% endschema %}

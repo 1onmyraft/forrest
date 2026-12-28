@@ -1,0 +1,25 @@
+{%- doc -%}
+  First name and email, saved to Shopify's customer list. Tags say what the person asked about.
+  @param {string} id
+  @param {string} [tags] - comma-separated, added after "newsletter"
+  @param {string} [button]
+{%- enddoc -%}
+{%- form 'customer', id: id, class: 'email-form', data-email-form: 'true' -%}
+  {%- if form.posted_successfully? -%}
+    <p class="form-note" role="status">Thanks, you're on the list.</p>
+  {%- else -%}
+    {%- if form.errors -%}
+      <p class="form-note" role="alert">That didn't go through. Check the email address and try again.</p>
+    {%- endif -%}
+    <input type="hidden" name="contact[tags]" value="newsletter{% if tags != blank %}, {{ tags }}{% endif %}" data-tags>
+    <div class="email-field">
+      <label for="{{ id }}-name">First name</label>
+      <input id="{{ id }}-name" type="text" name="contact[first_name]" autocomplete="given-name" required>
+    </div>
+    <div class="email-field">
+      <label for="{{ id }}-email">Email</label>
+      <input id="{{ id }}-email" type="email" name="contact[email]" autocomplete="email" required>
+    </div>
+    <button class="button button-solid" type="submit">{{ button | default: 'Email me' }}</button>
+  {%- endif -%}
+{%- endform -%}

@@ -1,0 +1,13 @@
+{%- comment -%}
+  A small bar in the corner that offers email news. It never covers the page, never opens on arrival and never takes focus.
+{%- endcomment -%}
+<aside class="nudge" data-nudge data-seconds="{{ settings.nudge_seconds }}" data-days="{{ settings.nudge_days }}" aria-label="Email news" hidden>
+  <button class="nudge-close" type="button" data-nudge-close aria-label="Close">{% render 'icon', name: 'close' %}</button>
+  <details>
+    <summary>
+      <span class="nudge-title">Want to hear about new parts first?</span>
+      <span class="nudge-cta">Email me</span>
+    </summary>
+    {% render 'email-form', id: 'nudge', tags: 'new-parts', button: 'Let me know' %}
+  </details>
+</aside>

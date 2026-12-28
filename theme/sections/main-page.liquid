@@ -1,0 +1,31 @@
+{%- comment -%}
+  Designed pages are picked by the page's handle, so nobody has to choose a template. Every other page (Warranty, Your
+  Privacy Choices, anything new) shows the text typed into Shopify, exactly as written.
+{%- endcomment -%}
+{%- case page.handle -%}
+  {%- when 'hear-it' -%}{% render 'page-hear-it' %}
+  {%- when 'installation' -%}{% render 'page-installation' %}
+  {%- when 'about-us' -%}{% render 'page-about' %}
+  {%- when 'contact' -%}{% render 'page-contact' %}
+  {%- when 'faq' -%}{% render 'page-faq' %}
+  {%- else -%}
+    <div class="container policy">
+      {% render 'policy-nav' %}
+      <article class="policy-body">
+        <h1 class="display">{% if page.handle == 'warranty' %}Limited Lifetime Weld Warranty{% else %}{{ page.title | escape }}{% endif %}</h1>
+        {{ page.content }}
+      </article>
+    </div>
+{%- endcase -%}
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Hear it, Installation, About us, Contact and FAQ have their own designs. Other pages show their text from Online Store → Pages."
+    }
+  ]
+}
+{% endschema %}

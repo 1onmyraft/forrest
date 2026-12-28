@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" data-mode="{{ settings.default_mode }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}</title>
+    {%- if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon %}
+      <link rel="icon" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- else %}
+      <link rel="icon" href="{{ 'favicon.svg' | asset_url }}" type="image/svg+xml">
+    {%- endif %}
+    {{ 'archivo.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ 'archivo-italic.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    <meta name="theme-color" content="#28292b">
+    <meta property="og:type" content="{% if request.page_type == 'product' %}product{% else %}website{% endif %}">
+    <meta property="og:site_name" content="{{ shop.name }}">
+    <meta property="og:title" content="{{ page_title | escape }}">
+    <meta property="og:description" content="{{ page_description | default: shop.description | escape }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:image" content="https:{% if request.page_type == 'product' and product.featured_image %}{{ product.featured_image | image_url: width: 1200 }}{% else %}{{ 'og.jpg' | asset_url }}{% endif %}">
+    <meta name="twitter:card" content="summary_large_image">
+    <script>
+      // Apply the saved valve position before the page paints, so it doesn't flash.
+      try {
+        var m = localStorage.getItem("hmd-valve");
+        if (m === "open" || m === "closed") document.documentElement.dataset.mode = m;
+      } catch (e) {}
+    </script>
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'theme.js' | asset_url }}" type="module"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": {{ shop.name | json }},
+        "alternateName": "HMD Fabs",
+        "url": {{ shop.url | json }},
+        "email": {{ settings.email | json }},
+        "sameAs": [{{ settings.instagram | json }}, {{ settings.tiktok | json }}, {{ settings.youtube | json }}]
+      }
+    </script>
+    {{ content_for_header }}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {% sections 'header-group' %}
+    <main id="main">
+      {%- if request.page_type == 'policy' -%}
+        <div class="container policy">
+          {% render 'policy-nav' %}
+          <div class="policy-body">{{ content_for_layout }}</div>
+        </div>
+      {%- else -%}
+        {{ content_for_layout }}
+      {%- endif -%}
+    </main>
+    {% sections 'footer-group' %}
+    {%- if settings.nudge and request.page_type != 'cart' and request.page_type != 'policy' -%}
+      {% render 'nudge' %}
+    {%- endif -%}
+    {%- comment -%} The real valve moving on a 6.7 Power Stroke with HMD's 4" muffler, idling. Packed by the theme build. {%- endcomment -%}
+    <audio data-valve-sound="open" data-src="{{ 'sound-valve-open.json' | asset_url }}" preload="none"></audio>
+    <audio data-valve-sound="closed" data-src="{{ 'sound-valve-close.json' | asset_url }}" preload="none"></audio>
+  </body>
+</html>

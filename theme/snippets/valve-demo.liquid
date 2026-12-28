@@ -1,0 +1,93 @@
+{%- doc -%}
+  A real side-profile photo with the exhaust path drawn through it. The exhaust enters at the valve's end of the muffler.
+  @param {string} which - "hero", "4" or "5"
+  @param {boolean} [priority] - load right away
+{%- enddoc -%}
+{%- liquid
+  case which
+    when 'hero'
+      assign img = 'hero-cut'
+      assign label = 'Variable Muffler, side profile, with the actuator on the main pipe'
+      assign note = 'Simplified drawing. Sound: our 4" on a 6.7 Power Stroke.'
+      assign w = 958
+      assign h = 377.34
+      assign y = 298
+      assign x = 639
+      assign r = 34
+      assign from = 958
+      assign to = 0
+      assign loop = 'M 958 298 H 812 C 780 298 770 277 770 250 V 213 C 770 161 708 118 639 118 H 319 C 262 118 214 161 214 213 V 250 C 214 277 204 298 172 298 H 0'
+    when '4'
+      assign img = 'muffler-4-side'
+      assign label = '4" Variable Muffler, side profile'
+      assign note = 'Simplified drawing over the real 4" muffler.'
+      assign w = 890
+      assign h = 468
+      assign y = 370
+      assign x = 317
+      assign r = 46
+      assign from = 0
+      assign to = 890
+      assign loop = 'M 0 370 H 160 C 192 370 192 350 192 320 V 210 C 192 150 225 122 290 122 H 610 C 680 122 712 150 712 210 V 320 C 712 350 718 370 745 370 H 890'
+    when '5'
+      assign img = 'muffler-5-side'
+      assign label = '5" Variable Muffler, side profile'
+      assign note = 'Simplified drawing over the real 5" muffler.'
+      assign w = 958
+      assign h = 497
+      assign y = 363
+      assign x = 390
+      assign r = 46
+      assign from = 0
+      assign to = 958
+      assign loop = 'M 0 363 H 205 C 238 363 238 340 238 305 V 200 C 238 142 270 115 330 115 H 650 C 712 115 742 142 742 200 V 305 C 742 340 748 363 780 363 H 958'
+  endcase
+  assign hit = r | times: 2 | at_least: 80
+  assign reach = r | times: 0.78
+  assign gid = 'heat-' | append: which
+-%}
+{%- capture alt -%}{{ label }}. The drawing over it shows where the exhaust flows.{%- endcapture -%}
+<figure class="vdemo">
+  <div class="vdemo-stage">
+    {% render 'photo', name: img, alt: alt, class: 'vdemo-photo', sizes: '(min-width: 1000px) 58vw, 92vw', priority: priority %}
+    <svg class="vdemo-flow" viewBox="0 0 {{ w }} {{ h }}" aria-hidden="true" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="{{ gid }}" gradientUnits="userSpaceOnUse" x1="{{ from }}" y1="0" x2="{{ to }}" y2="0">
+          <stop class="heat-1" offset="0"></stop>
+          <stop class="heat-2" offset="0.35"></stop>
+          <stop class="heat-3" offset="0.7"></stop>
+          <stop class="heat-4" offset="1"></stop>
+        </linearGradient>
+      </defs>
+      <g class="route route-loop">
+        <path class="route-bed" d="{{ loop }}"></path>
+        <path class="route-flow route-halo" d="{{ loop }}"></path>
+        <path class="route-flow" d="{{ loop }}" stroke="url(#{{ gid }})"></path>
+      </g>
+      <g class="route route-straight">
+        <path class="route-bed" d="M {{ from }} {{ y }} H {{ to }}"></path>
+        <path class="route-flow route-halo" d="M {{ from }} {{ y }} H {{ to }}"></path>
+        <path class="route-flow" d="M {{ from }} {{ y }} H {{ to }}" stroke="url(#{{ gid }})"></path>
+      </g>
+      <g class="valve-mark" transform="translate({{ x }} {{ y }})" data-valve-tap>
+        <circle class="valve-hit" r="{{ hit }}"></circle>
+        <g class="valve-dial">
+          <circle class="valve-pulse" r="{{ r }}"></circle>
+          <circle class="valve-face" r="{{ r }}"></circle>
+          <g class="valve-plate"><line x1="-{{ reach }}" y1="0" x2="{{ reach }}" y2="0"></line></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="vdemo-caption">
+    <span class="stack">
+      <span class="when-closed">Closed: exhaust runs through the loop.</span>
+      <span class="when-open">Open: exhaust goes straight through.</span>
+    </span>
+    <span class="vdemo-tap stack" aria-hidden="true">
+      <span class="when-closed">Press the valve to open it.</span>
+      <span class="when-open">Press the valve to close it.</span>
+    </span>
+    <span class="vdemo-note">{{ note }}</span>
+  </figcaption>
+</figure>

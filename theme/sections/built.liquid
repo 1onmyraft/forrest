@@ -1,0 +1,27 @@
+<div class="built-photo">{% render 'photo', name: 'weld-tint', alt: 'Heat-tinted TIG weld where the loop meets the main pipe', sizes: '(min-width: 860px) 58vw, 100vw' %}</div>
+<div class="container">
+  <div class="built-copy">
+    <h2 class="display section-title"><span class="nowrap">Hand-fabricated</span> 304 stainless</h2>
+    <p class="lead">Every weld is covered against defects for as long as you own the muffler. <a href="{{ pages.warranty.url | default: '/pages/warranty' }}">Read the warranty</a>.</p>
+    <ul class="built-facts">
+      <li><h3>Back-purged welds</h3><p>Every joint is TIG-welded and back purged, so the inside of each weld stays clean and resists corrosion.</p></li>
+      <li><h3>Checked before it ships</h3><p>Every muffler is function-tested: the valve is cycled, the switch and harness are checked, and the welds are inspected.</p></li>
+      <li><h3>Tested on our trucks first</h3><p>Each design is prototyped and dialed in on the founders' own diesels before it goes on sale.</p></li>
+    </ul>
+    <p><a class="button button-solid" href="#sizes">Pick your size</a></p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "How it's built",
+  "tag": "section",
+  "class": "built",
+  "settings": [],
+  "presets": [
+    {
+      "name": "How it's built"
+    }
+  ]
+}
+{% endschema %}

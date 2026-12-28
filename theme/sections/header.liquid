@@ -1,0 +1,80 @@
+<div class="header-inner">
+  <a class="brand" href="{{ routes.root_url }}">
+    <span class="brand-mark">HMD</span> <span class="brand-word">Performance</span>
+  </a>
+  <nav class="header-nav" aria-label="Main">
+    {%- if section.settings.menu.links.size > 0 -%}
+      {%- for item in section.settings.menu.links -%}
+        <a href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      <a href="{{ routes.all_products_collection_url }}"{% if request.page_type == 'collection' %} aria-current="page"{% endif %}>Shop</a>
+      {%- assign pairs = 'hear-it:Hear it,installation:Install,about-us:About,faq:FAQ' | split: ',' -%}
+      {%- for pair in pairs -%}
+        {%- assign bits = pair | split: ':' -%}
+        {%- assign handle = bits[0] -%}
+        {%- if pages[handle].url != blank -%}
+          <a href="{{ pages[handle].url }}"{% if page.handle == handle %} aria-current="page"{% endif %}>{{ bits[1] }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </nav>
+  <div class="header-tools">
+    {%- if cart.item_count > 0 -%}
+      <a class="cart-link" href="{{ routes.cart_url }}">Cart ({{ cart.item_count }})</a>
+    {%- endif -%}
+    <a class="button button-solid header-cta" href="{{ routes.all_products_collection_url }}">{{ section.settings.button }}</a>
+    <details class="menu">
+      <summary aria-label="Menu">{% render 'icon', name: 'menu', px: 24 %}{% render 'icon', name: 'close', px: 24 %}</summary>
+      <div class="menu-panel">
+        <nav aria-label="Mobile">
+          {%- if section.settings.menu.links.size > 0 -%}
+            {%- for item in section.settings.menu.links -%}
+              <a href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
+            {%- endfor -%}
+          {%- else -%}
+            <a href="{{ routes.all_products_collection_url }}"{% if request.page_type == 'collection' %} aria-current="page"{% endif %}>Shop</a>
+            {%- assign pairs = 'hear-it:Hear it,installation:Install,about-us:About,faq:FAQ' | split: ',' -%}
+            {%- for pair in pairs -%}
+              {%- assign bits = pair | split: ':' -%}
+              {%- assign handle = bits[0] -%}
+              {%- if pages[handle].url != blank -%}
+                <a href="{{ pages[handle].url }}"{% if page.handle == handle %} aria-current="page"{% endif %}>{{ bits[1] }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+          {%- if section.settings.menu.links.size == 0 or section.settings.menu == blank -%}
+            <a href="{{ pages.contact.url | default: '/pages/contact' }}">Contact</a>
+          {%- endif -%}
+        </nav>
+      </div>
+    </details>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "header",
+  "class": "site-header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "info": "Leave empty for the built-in menu: Shop, Hear it, Install, About, FAQ. Each link appears once its page exists."
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Buy now"
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  }
+}
+{% endschema %}

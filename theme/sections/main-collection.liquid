@@ -1,0 +1,47 @@
+{%- assign all = false -%}
+{%- if collection.handle == 'all' or collection.handle == 'frontpage' or collection == blank %}{% assign all = true %}{% endif -%}
+<header class="container page-head">
+  <h1 class="display">{% if all %}{{ section.settings.title }}{% else %}{{ collection.title | escape }}{% endif %}</h1>
+  {%- if all -%}
+    <p class="lead">{{ section.settings.text | replace: '[days]', settings.ship_days }}</p>
+  {%- elsif collection.description != blank -%}
+    <div class="lead">{{ collection.description }}</div>
+  {%- endif -%}
+</header>
+<div class="container">
+  {%- paginate collection.products by 24 -%}
+    <div class="sizes">
+      {%- assign list = collection.products | sort: 'price' -%}
+      {%- for p in list -%}
+        {%- assign first = forloop.first -%}
+        {% render 'size-row', product: p, heading: 'h2', priority: first %}
+      {%- else -%}
+        <p>Nothing here yet.</p>
+      {%- endfor -%}
+    </div>
+    {%- if paginate.pages > 1 %}{{ paginate | default_pagination }}{% endif -%}
+  {%- endpaginate -%}
+  <p class="fine after">Photos scaled to each muffler's listed length.</p>
+</div>
+<div class="band-gap"></div>
+
+{% schema %}
+{
+  "name": "Shop",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Variable mufflers"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Two sizes, one build. Pick the one that matches your pipe's outside diameter. Both ship in [days].",
+      "info": "[days] is filled in from Theme settings."
+    }
+  ]
+}
+{% endschema %}

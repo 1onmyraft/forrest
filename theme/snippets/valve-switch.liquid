@@ -1,0 +1,33 @@
+{%- doc -%}
+  The push-button from the kit. It and the valve in the photo control the same state.
+  @param {string} [id]
+{%- enddoc -%}
+<div class="vswitch-wrap">
+<button class="vswitch" type="button" role="switch" aria-checked="false" aria-label="Exhaust valve" data-valve-switch{% if id != blank %} id="{{ id }}"{% endif %}>
+  <span class="vswitch-bezel" aria-hidden="true">
+    <span class="vswitch-cap">
+      <svg class="vswitch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 13V9.5C3.5 8 4.5 7 6 7h12.5c1.5 0 2.5 1 2.5 2.5V13" />
+        <circle cx="8.2" cy="14.2" r="3.9" />
+        <circle cx="16.4" cy="14.2" r="3.9" />
+      </svg>
+    </span>
+  </span>
+  <span class="vswitch-text" aria-hidden="true">
+    <span class="vswitch-name">Exhaust valve</span>
+    <span class="vswitch-state stack">
+      <span class="when-closed">Closed</span>
+      <span class="when-open">Open</span>
+    </span>
+    <span class="vswitch-hint stack">
+      <span class="when-closed">Press it</span>
+      <span class="when-open">Press it again</span>
+    </span>
+  </span>
+</button>
+<button class="sound-toggle" type="button" data-sound-toggle>
+  {% render 'icon', name: 'sound' %}{% render 'icon', name: 'muted' %}
+  <span class="sound-on">Sound on</span>
+  <span class="sound-off">Sound off</span>
+</button>
+</div>

@@ -143,3 +143,18 @@ New: orange as the only accent, in-stock wording, and the launch settings. The s
 4. **How it sounds.** Clips were cut by HMD's captions and by measuring the audio; nobody has listened to them on phone speakers. YouTube playback itself wasn't tested (external requests were blocked).
 5. **Dimension labels.** "30" × 14"" is read as length × height from the photos; HMD should confirm.
 6. **Legal.** The off-highway wording is HMD's own, unchanged. No one checked it for any state.
+
+### Shopify theme (December 28, 2026)
+
+Tested on a local stand-in for Shopify with the store's real product data, not on the store itself.
+
+| Check | Result |
+|---|---|
+| Shopify's own theme check, 76 files | No offenses |
+| The preview site's browser walk-through, run against the theme | All steps pass |
+| Cart: update, remove, checkout blocked until the box is ticked, agreement saved | Pass |
+| Sold out, 2 left in stock, a future product with two versions, FAQ edited in Shopify, missing pages | Pass |
+| axe, 18 pages, both modes, 390 and 1280 (72 scans) | 0 violations |
+| iPhone 17e simulator, Safari, real taps | A truck clip plays with sound on; both valve recordings play |
+
+Still to check on the store: one real order, one real signup, and the opt-out form on Your Privacy Choices.

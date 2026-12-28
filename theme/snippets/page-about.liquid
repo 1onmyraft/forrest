@@ -1,0 +1,38 @@
+<header class="container page-head">
+  <h1 class="display">Three guys and their diesels</h1>
+  <p class="lead">HMD Performance, formerly HMD Fabs, began with Austin, Forrest and Giuseppe working on their own diesels. The goal hasn't changed: parts that hold up to abuse and to time, and look good doing it.</p>
+</header>
+<div class="container">{% render 'photo', name: 'founders', alt: 'Giuseppe Dalto, Austin Haase and Forrest Moses', class: 'crew-photo', sizes: '92vw', priority: true %}</div>
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2 class="display section-title">The team</h2></div>
+    <ul class="team">
+      <li>{% render 'photo', name: 'austin', alt: 'Austin Haase', sizes: '(min-width: 860px) 30vw, 8rem' %}<h3>Austin Haase</h3><p class="role">Founder &amp; CEO</p><p>Handles the vision and operations and keeps everything running tight. He's the one thinking three steps ahead about product design, manufacturing and where the brand goes next.</p></li>
+      <li>{% render 'photo', name: 'forrest', alt: 'Forrest Moses', sizes: '(min-width: 860px) 30vw, 8rem' %}<h3>Forrest Moses</h3><p class="role">Co-Founder &amp; COO</p><p>The design and engineering backbone of every product. He's in the shop constantly, solving problems and refining builds, and he's the one customers usually end up talking to.</p></li>
+      <li>{% render 'photo', name: 'giuseppe', alt: 'Giuseppe Dalto', sizes: '(min-width: 860px) 30vw, 8rem' %}<h3>Giuseppe Dalto</h3><p class="role">General Manager</p><p>There from day one with the welding skills. He's stepped back from day-to-day shop work, but his fingerprints are still on everything.</p></li>
+    </ul>
+  </div>
+</section>
+<section class="section section-raised">
+  <div class="container crew">
+    <div class="about-photos">
+      <figure>{% render 'photo', name: 'prototype', alt: 'The first HMD prototype muffler standing on a shop floor', sizes: '(min-width: 860px) 27vw, 46vw' %}<figcaption>The first prototype</figcaption></figure>
+      <figure>{% render 'photo', name: 'tailgate', alt: 'Two of the HMD crew on a tailgate in the shop with a muffler between them', sizes: '(min-width: 860px) 27vw, 46vw' %}<figcaption>In the shop</figcaption></figure>
+    </div>
+    <div class="crew-copy">
+      <h2 class="display section-title">How a muffler gets made</h2>
+      <dl class="process">
+        <div><dt>Prototype</dt><dd>It starts on our own trucks. The first muffler was too big and didn't quiet things down enough, so we kept refining it for two years, until we were proud to run it.</dd></div>
+        <div><dt>Build</dt><dd>Hand-fabricated from 304 stainless and TIG-welded to our spec. It's our own design, not a catalog part. Every unit is checked for fit and finish.</dd></div>
+        <div><dt>Test</dt><dd>Before it ships, every muffler is function-tested: we cycle the valve, check the switch and harness, and inspect the welds.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="section close">
+  <div class="container">
+    <h2 class="display section-title">Questions, ideas, problems</h2>
+    <p class="lead">We answer every email ourselves: no tickets, no bots, no outsourced reps. Write to <a href="mailto:{{ settings.email }}">{{ settings.email }}</a> and expect a reply {{ settings.reply_time }}.</p>
+    <div class="close-actions"><a class="button button-solid" href="mailto:{{ settings.email }}">{% render 'icon', name: 'mail' %}Email us</a></div>
+  </div>
+</section>

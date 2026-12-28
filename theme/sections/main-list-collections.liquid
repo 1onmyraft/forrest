@@ -1,0 +1,18 @@
+<header class="container page-head">
+  <h1 class="display">Shop</h1>
+</header>
+<div class="container">
+  <ul class="post-list">
+    <li><a href="{{ routes.all_products_collection_url }}">Everything</a></li>
+    {%- for c in collections -%}
+      {%- if c.products_count > 0 and c.handle != 'frontpage' %}<li><a href="{{ c.url }}">{{ c.title | escape }}</a></li>{% endif -%}
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Collections",
+  "settings": []
+}
+{% endschema %}
