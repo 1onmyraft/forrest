@@ -19,7 +19,9 @@ const { width, height } = figure.src;
 const W = figure.viewW ?? width;
 const H = (W * height) / width;
 const r = figure.valveR ?? 46;
-const straight = `M 0 ${figure.pipeY} H ${W}`;
+// From the engine end to the tailpipe end.
+const [from, to] = figure.flow === "left" ? [W, 0] : [0, W];
+const straight = `M ${from} ${figure.pipeY} H ${to}`;
 const gid = `heat-${Math.round(W)}-${figure.valveX}`;
 ---
 
@@ -36,7 +38,7 @@ const gid = `heat-${Math.round(W)}-${figure.valveX}`;
     />
     <svg class="vdemo-flow" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" preserveAspectRatio="none">
       <defs>
-        <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={W} y2="0">
+        <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1={from} y1="0" x2={to} y2="0">
           <stop class="heat-1" offset="0" />
           <stop class="heat-2" offset="0.35" />
           <stop class="heat-3" offset="0.7" />

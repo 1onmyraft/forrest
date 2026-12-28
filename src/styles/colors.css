@@ -1,0 +1,52 @@
+/* The colors: charcoal when the valve is closed, black when it's open, HMD orange in both. Components read only these
+   names. No white or near-white page: that's HMD's call.
+   Contrast: text pairs are at least 4.5:1, control outlines at least 3:1. */
+
+:root,
+[data-mode="closed"] {
+  --bg: #28292b;
+  --bg-raised: #313235;
+  --bg-sunk: #1b1c1d;
+  --plate: #b9bbbd;
+  --tile: #1f2021;
+  --tile-hi: #494b4e;
+  --ink: #f4f3ee;
+  --ink-muted: #c6c7c8;
+  --line: #46484b;
+  --line-strong: #8a8d90;
+  --accent: #ff5b1f;
+  --accent-ink: #150c06;
+  --accent-text: #ff6e38;
+  --focus: #ffb27a;
+  --hot: #ff5b1f;
+  --hot-ink: #150c06;
+  --switch-led: #9b9da0;
+  --glow: #ff5b1f;
+  --band: #1b1c1d;
+  --band-ink: #f4f3ee;
+  --band-title: #ff5b1f;
+}
+
+[data-mode="open"] {
+  --bg: #0b0b0a;
+  --bg-raised: #171715;
+  --bg-sunk: #050505;
+  --plate: #b9bbbd;
+  --tile: #0f0f0e;
+  --tile-hi: #31302b;
+  --ink: #f6f4ea;
+  --ink-muted: #b0afa9;
+  --line: #2d2c28;
+  --line-strong: #716f67;
+  --accent: #ff5b1f;
+  --accent-ink: #150c06;
+  --accent-text: #ff5b1f;
+  --focus: #ffb27a;
+  --hot: #ff5b1f;
+  --hot-ink: #150c06;
+  --switch-led: #ff5b1f;
+  --glow: #ff5b1f;
+  --band: #ff5b1f;
+  --band-ink: #150c06;
+  --band-title: #150c06;
+}

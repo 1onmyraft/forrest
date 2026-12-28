@@ -1,7 +1,7 @@
-@import "./themes.css";
+@import "./colors.css";
 
 /* ---------------------------------------------------------------------------
-   Colors come from themes.css; type and flow settings per valve state are here.
+   Colors come from colors.css; type and flow settings per valve state are here.
    Components never hard-code either. "closed" = quiet page, "open" = loud page.
    --------------------------------------------------------------------------- */
 @font-face {
@@ -47,7 +47,7 @@
 }
 
 :root {
-  /* Dark cards that sit on orange or over the page, the same in every theme. */
+  /* Dark cards that sit on orange or over the page, the same in both modes. */
   --card: #131313;
   --card-ink: #f2f0eb;
   --card-muted: #bab8b4;
@@ -474,7 +474,7 @@ ol {
     letter-spacing: 0.06em;
   }
 }
-/* The smallest phones: just the mark, so Pre-order and the menu fit. */
+/* The smallest phones: just the mark, so Buy now and the menu fit. */
 @media (max-width: 350px) {
   .site-header .brand-word {
     position: absolute;
@@ -488,7 +488,7 @@ ol {
   .header-nav {
     display: none;
   }
-  /* A product page has its own Pre-order button and the bar at the bottom. */
+  /* A product page has its own buy button and the bar at the bottom. */
   body:has(.buybar) .header-cta {
     display: none;
   }
@@ -1595,7 +1595,7 @@ ol {
 }
 
 /* ---------------------------------------------------------------------------
-   Phone buy bar: appears once the real Pre-order button has scrolled away
+   Phone buy bar: appears once the real buy button has scrolled away
    --------------------------------------------------------------------------- */
 .buybar {
   display: none;
@@ -1728,51 +1728,6 @@ ol {
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Color button, for comparing the two themes on the preview
-   --------------------------------------------------------------------------- */
-.picker {
-  position: fixed;
-  z-index: 40;
-  right: 1rem;
-  bottom: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 2.75rem;
-  padding: 0.4rem 0.9rem;
-  border: 1px solid #77777a;
-  border-radius: 10px;
-  background: var(--card);
-  color: var(--card-ink);
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 650;
-  cursor: pointer;
-}
-.picker:focus-visible {
-  outline-color: #fff;
-}
-/* A phone gets just the icon, so it doesn't sit on the page's own buttons. */
-@media (max-width: 600px) {
-  .picker {
-    right: 0.5rem;
-    padding-inline: 0.75rem;
-  }
-  .picker-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
-}
-body:has(.picker) .nudge {
-  bottom: 4.5rem;
-}
-body:has(.buybar:not([hidden])) .picker {
-  bottom: 5.25rem;
-}
 /* ---------------------------------------------------------------------------
    Checkout step
    --------------------------------------------------------------------------- */
@@ -2630,7 +2585,7 @@ main:has(> .close:last-child .close-photo) + .site-footer {
     gap: 1rem;
     padding-top: 1rem;
   }
-  /* The size buttons carry the prices here, which keeps Pre-order high on the screen. */
+  /* The size buttons carry the prices here, which keeps Buy now high on the screen. */
   .buy-price {
     display: none;
   }

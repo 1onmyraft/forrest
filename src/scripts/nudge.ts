@@ -4,7 +4,7 @@ import { engine, get, set } from "./prefs";
 const QUIET = "hmd-nudge-quiet-until";
 const box = document.querySelector<HTMLElement>("[data-nudge]");
 
-// "Email me about the next batch" links land on #notify with the form already open.
+// "Email me when it's back" links land on #notify with the form already open.
 const openNotify = () => {
   const notify = document.querySelector<HTMLDetailsElement>("#notify");
   if (notify && location.hash === "#notify") notify.open = true;

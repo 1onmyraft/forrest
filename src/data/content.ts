@@ -13,14 +13,14 @@ export const faqs: Faq[] = [
   {
     q: "When will my order ship?",
     a: [
-      "Pre-orders ship in about 4–5 weeks from your order date. You'll get an email with tracking once yours has shipped.",
-      "If we can't ship in that time, we'll contact you, and you can agree to the new date or cancel for a full refund.",
+      "In-stock orders are processed within 2–5 business days, not counting weekends and holidays. You'll get an email with tracking once yours has shipped.",
+      "US delivery usually takes 3–7 business days after that. If we can't ship in time, we'll contact you, and you can agree to the new date or cancel for a full refund.",
     ],
     link: { label: "Shipping Policy", path: policyPath("shipping-policy") },
   },
   {
-    q: "Can I cancel a pre-order?",
-    a: ["Yes, any time before it ships, and we'll refund what you paid for it. Once it has shipped, it follows the return policy."],
+    q: "Can I cancel my order?",
+    a: ["Yes, until it ships. Once it has shipped, it follows the return policy."],
     link: { label: "Shipping Policy", path: policyPath("shipping-policy") },
   },
   {

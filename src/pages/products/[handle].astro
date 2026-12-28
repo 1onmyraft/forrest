@@ -42,14 +42,14 @@ const schema = [
       "@type": "Offer",
       price: (product.price / 100).toFixed(2),
       priceCurrency: "USD",
-      availability: product.available ? "https://schema.org/PreOrder" : "https://schema.org/OutOfStock",
+      availability: product.available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       url: canonical,
     },
   },
 ];
 ---
 
-<Base title={product.name} description={`${product.summary} ${formatPrice(product.price)}, pre-order.`} schema={schema}>
+<Base title={product.name} description={`${product.summary} ${formatPrice(product.price)}, in stock.`} schema={schema}>
   <div class="container product">
     <ul class="gallery" aria-label="Photos" tabindex="0">
       {
@@ -91,9 +91,9 @@ const schema = [
             {href ? (
               <>
                 <button class="button button-solid" type="button" data-checkout>
-                  Pre-order now
+                  Buy now
                 </button>
-                <noscript><a href={`${site.url}/products/${product.handle}`}>Order on the store</a></noscript>
+                <noscript><a href={`https://${site.checkout.provider === "shopify" ? site.checkout.storeDomain : ""}/products/${product.handle}`}>Order on the store</a></noscript>
               </>
             ) : (
               <span class="button button-solid" aria-disabled="true">Checkout isn't connected</span>
@@ -114,7 +114,7 @@ const schema = [
       </dl>
       <ul class="facts">
         <li><span>Warranty</span><span>Welds for as long as you own it, actuator and harness for 2 years. <a href={link(policyPath("warranty"))}>Limited Lifetime Weld Warranty</a></span></li>
-        <li><span>Cancel</span><span>Any time before it ships, and we refund what you paid for it</span></li>
+        <li><span>Cancel</span><span>Any time before it ships</span></li>
         <li><span>Shipping</span><span>To {site.shipsTo}. Rates at checkout; US delivery usually 3–7 business days after it ships. <a href={link(policyPath("shipping-policy"))}>Shipping policy</a></span></li>
         <li><span>Returns</span><span>30 days if it's unused, uninstalled and hasn't been test-fitted. <a href={link(policyPath("refund-policy"))}>Return policy</a></span></li>
         <li><span>Questions</span><span><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>, answered by the founders {site.contact.replyTime}</span></li>
@@ -229,7 +229,7 @@ const schema = [
         <Checkout product={product} />
         <div class="buybar" data-buybar hidden>
           <p>{product.name}<br /><span class="muted num"><span data-bar-price>{formatPrice(product.price)}</span></span></p>
-          <button class="button button-solid" type="button" data-buybar-go>Pre-order</button>
+          <button class="button button-solid" type="button" data-buybar-go>Buy now</button>
         </div>
       </>
     )
@@ -269,7 +269,7 @@ const schema = [
         plus.disabled = qty >= MAX_QTY;
         document.querySelector("[data-bar-price]")!.textContent = qty > 1 ? `${qty} for ${money.format((price * qty) / 100)}` : money.format(price / 100);
         document.querySelector<HTMLElement>("[data-max]")!.hidden = qty < MAX_QTY;
-        buy.textContent = qty > 1 ? `Pre-order ${qty} now` : "Pre-order now";
+        buy.textContent = qty > 1 ? `Buy ${qty} now` : "Buy now";
       };
       for (const b of [minus, plus]) {
         b.addEventListener("click", () => {
@@ -278,7 +278,7 @@ const schema = [
         });
       }
 
-      // Pre-order opens the checkout step; Shopify opens only once the terms are ticked.
+      // Buy now opens the checkout step; Shopify opens only once the terms are ticked.
       const dialog = document.querySelector<HTMLDialogElement>("[data-checkout-dialog]")!;
       buy.addEventListener("click", () => {
         dialog.querySelector("[data-line-qty]")!.textContent = String(qty);

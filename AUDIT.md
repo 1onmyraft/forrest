@@ -99,6 +99,15 @@ New: the header switch is gone; the valve in the photo works as a button; only S
 | The first buy button sat behind Safari's address bar | Hero tightened; the button clears it |
 | "Duramax" dropped onto its own row on the trucks page | All four filters on one row |
 
+### In-stock round (December 28, 2026)
+
+New: orange as the only accent, in-stock wording, and the launch settings. The second theme and the color button are gone.
+
+| Found | Fix |
+|---|---|
+| The home drawing ran backwards: the exhaust entered at the end far from the valve. In HMD's Denali video, filmed from the passenger side, the valve sits toward the front of the truck, and both product drawings already showed it that way | Home flow reversed, with a test that every drawing enters at the valve end |
+| Orange type on the lighter charcoal was 4.3:1 | Lightened slightly; 4.6:1 |
+
 ## Found and fixed
 
 | Issue | Fix |

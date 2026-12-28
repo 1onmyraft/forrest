@@ -111,7 +111,7 @@ for (let i = 0; i < 5; i++) await page.click('[data-step="1"]');
 assert.equal(await page.$eval("[data-qty]", (e) => e.textContent), "4");
 assert.equal(await page.$eval('[data-step="1"]', (b) => b.disabled), true);
 await page.click('[data-step="-1"]');
-assert.match(await page.$eval("[data-checkout]", (a) => a.textContent), /Pre-order 3 now/);
+assert.match(await page.$eval("[data-checkout]", (a) => a.textContent), /Buy 3 now/);
 assert.equal(await page.evaluate(() => document.querySelector("[data-terms]").checkVisibility()), false, "terms stay hidden until checkout");
 await page.click("[data-checkout]");
 assert.equal(await page.$eval("[data-line-total]", (e) => e.textContent), "$2,097.00");
@@ -142,7 +142,7 @@ await page.goto(BASE + "/products/new-5-variable-muffler", { waitUntil: "network
 const jsonld = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => JSON.parse(x.textContent)));
 const product = jsonld.find((j) => j["@type"] === "Product");
 assert.equal(product.offers.price, "699.00");
-assert.equal(product.offers.availability, "https://schema.org/PreOrder");
+assert.equal(product.offers.availability, "https://schema.org/InStock");
 step("product structured data matches the catalog");
 
 // 4. Trucks: nothing downloads until pressed, a clip stops at its cut, and starting another stops the first.
@@ -191,7 +191,7 @@ await page.$eval("#notify form", (f) => f.addEventListener("submit", (e) => e.pr
 await page.type("#notify-4-name", "Test");
 await page.type("#notify-4-email", "test@example.com");
 await page.click("#notify button[type=submit]");
-assert.equal(await page.$eval("#notify [data-tags]", (i) => i.value), "newsletter, restock-4in, engine-duramax");
+assert.equal(await page.$eval("#notify [data-tags]", (i) => i.value), "newsletter, new-parts-4in, engine-duramax");
 step("stock email asks for first name and email, tagged with product and engine");
 
 await page.goto(BASE + "/pages/installation", { waitUntil: "networkidle0" });
@@ -278,28 +278,30 @@ for (const path of ["/", "/products/new-4-variable-muffler", "/products/new-5-va
   assert.ok(size >= 44, `${path}: valve target is ${size}px`);
 }
 await page.goto(BASE + "/", { waitUntil: "networkidle0" });
-assert.equal(await page.$eval(".header-cta", (a) => a.checkVisibility()), true, "Pre-order is in the phone header");
-step("phone: folding details, size buttons, valve target 44px+, Pre-order in the header");
+assert.equal(await page.$eval(".header-cta", (a) => a.checkVisibility()), true, "the buy button is in the phone header");
+step("phone: folding details, size buttons, valve target 44px+, buy button in the header");
 
-// Color picker (preview only): a link or a pick changes the theme, and it sticks.
-if (await page.$("[data-picker]")) {
-  await page.goto(BASE + "/?theme=high-vis", { waitUntil: "networkidle0" });
-  assert.equal(await page.$eval("html", (h) => h.dataset.theme), "high-vis");
-  assert.equal(await page.$eval("[data-picker]", (b) => b.textContent.trim()), "Colors: High-Vis");
-  await page.click("[data-picker]");
-  await page.goto(BASE + "/pages/faq", { waitUntil: "networkidle0" });
-  assert.equal(await page.$eval("html", (h) => h.dataset.theme), "shop-floor");
-  assert.equal(await page.$eval('meta[name="theme-color"]', (m) => m.content), await page.$eval("html", (h) => getComputedStyle(h).getPropertyValue("--bg").trim()));
-  step("color picker: links and picks change the theme and stick");
+// The exhaust always enters at the valve's end of the muffler, and the phone's browser bar follows the page color.
+for (const path of ["/", "/products/new-4-variable-muffler", "/products/new-5-variable-muffler"]) {
+  await page.goto(BASE + path, { waitUntil: "networkidle0" });
+  const { start, end, valve } = await page.$eval(".route-straight .route-flow", (p) => {
+    const valve = +/translate\(([\d.]+)/.exec(document.querySelector(".valve-mark").getAttribute("transform"))[1];
+    return { start: p.getPointAtLength(0).x, end: p.getPointAtLength(p.getTotalLength()).x, valve };
+  });
+  assert.ok(Math.abs(valve - start) < Math.abs(valve - end), `${path}: flow must enter at the valve end`);
 }
+assert.equal(await page.$eval('meta[name="theme-color"]', (m) => m.content), await page.$eval("html", (h) => getComputedStyle(h).getPropertyValue("--bg").trim()));
+step("exhaust flows in at the valve end on every drawing");
+
 
 // HMD's rule: no California or road-legality wording outside the policies' own sentences.
 for (const path of ["/", "/collections/all", "/products/new-4-variable-muffler", "/pages/installation", "/pages/faq", "/pages/about-us", "/pages/contact"]) {
   await page.goto(BASE + path, { waitUntil: "domcontentloaded" });
   const text = await page.$eval("body", (b) => b.textContent);
+  assert.doesNotMatch(text, /pre-?order/i, path);
   assert.doesNotMatch(text, /street.legal|legal (for|on|in) |emissions|smog|CARB\b/i, path);
 }
-step("no road-legality or emissions wording outside the policies");
+step("no pre-order, road-legality or emissions wording outside the policies");
 await page.close();
 
 // 8. Storage blocked: the switch still works, no errors.

@@ -30,7 +30,12 @@ export interface Figure extends Photo {
   pipeY: number;
   valveX: number;
   valveR?: number;
-  /** Closed-valve route: along the pipe, up through the loop and canister, back down. */
+  /**
+   * Which way the exhaust runs in this photo; "right" if left out. The valve is always nearer the engine end: under a
+   * truck in HMD's videos it sits toward the front.
+   */
+  flow?: "left" | "right";
+  /** Closed-valve route, drawn from the engine end: along the pipe, up through the loop and canister, back down. */
   loop: string;
 }
 
@@ -42,7 +47,7 @@ export interface Product {
   short: string;
   price: number;
   shopifyVariantId: string;
-  /** Set to false when it sells out: Pre-order is replaced by "Email me when it's back". */
+  /** Set to false when it sells out: the buy button is replaced by "Email me when it's back". */
   available: boolean;
   shipping: string;
   /** Listed dimensions, inches. */
@@ -87,7 +92,7 @@ const inBox = (size: number) => [
   "1 × Installation guide",
 ];
 
-const SHIPPING = "Pre-order. Ships 4–5 weeks after you order.";
+const SHIPPING = "In stock. Ships in 2–5 business days.";
 
 export const products: Product[] = [
   {

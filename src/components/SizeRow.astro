@@ -1,5 +1,5 @@
 ---
-// A product at true scale beside the other size, with the three things people want next: buy, hear it, stock email.
+// A product at true scale beside the other size, with the three things people want next: buy, hear it, or an email when it's back.
 import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
 import { formatPrice, type Product } from "../data/catalog";
@@ -28,9 +28,9 @@ const href = link(`/products/${p.handle}`);
     <p class="size-price">{formatPrice(p.price)}</p>
     <p class="muted">{p.summary}</p>
     <div class="size-actions">
-      <a class="button button-solid" href={href}>{p.available ? `Pre-order the ${p.short}` : `See the ${p.short}`}</a>
+      <a class="button button-solid" href={href}>{p.available ? `Buy the ${p.short}` : `See the ${p.short}`}</a>
       <a class="hear-link" href={link("/pages/hear-it")}><Icon name="sound" />Wanna hear it on your engine?</a>
-      <a class="quiet-link" href={`${href}#notify`}>{p.available ? "Email me about the next batch" : "Sold out. Email me when it's back"}</a>
+      {!p.available && <a class="quiet-link" href={`${href}#notify`}>Sold out. Email me when it's back</a>}
     </div>
   </div>
 </div>

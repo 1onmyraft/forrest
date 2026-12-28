@@ -4,7 +4,7 @@
 import Base from "../layouts/Base.astro";
 import { site } from "../site.config";
 import { policies, type PolicySlug } from "../data/policies";
-import { link } from "../lib/paths";
+import { isPreview, link } from "../lib/paths";
 
 interface Props {
   slug: PolicySlug;
@@ -33,7 +33,7 @@ const [before, after] = body.split("<!-- form -->");
           (site.optOutForm ? (
             <p><a class="button button-solid" href={site.optOutForm}>Open the opt-out form</a></p>
           ) : (
-            site.prototype && <p class="preview-note">Preview note: Shopify's own opt-out form goes here. It can only run on the Shopify store.</p>
+            isPreview && <p class="preview-note">Preview note: Shopify's own opt-out form goes here. It can only run on the Shopify store.</p>
           ))
       }
       {after && <Fragment set:html={after} />}

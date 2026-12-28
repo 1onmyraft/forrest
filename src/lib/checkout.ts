@@ -1,11 +1,11 @@
 import { site, type Checkout } from "../site.config";
 import type { Product } from "../data/catalog";
 
-/** Most units per order; batches are limited. */
+/** Most units per order; stock is limited. */
 export const MAX_QTY = 4;
 
 /**
- * Where "Pre-order now" goes: Shopify checkout with this item and quantity filled in,
+ * Where "Buy now" goes: Shopify checkout with this item and quantity filled in,
  * or null when checkout isn't connected. `agreed` is saved on the Shopify order as the "Policies agreed" detail.
  * https://shopify.dev/docs/apps/build/checkout/create-cart-permalinks
  */

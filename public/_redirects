@@ -1,0 +1,10 @@
+# Used by Cloudflare Pages once this site is on www.hmdperformance.com and Shopify has moved to shop.hmdperformance.com.
+# Old order emails and saved carts keep working; old store pages land on their new versions.
+/69559287850/* https://shop.hmdperformance.com/69559287850/:splat 302
+/cart https://shop.hmdperformance.com/cart 302
+/cart/* https://shop.hmdperformance.com/cart/:splat 302
+/checkouts/* https://shop.hmdperformance.com/checkouts/:splat 302
+/account https://shop.hmdperformance.com/account 302
+/account/* https://shop.hmdperformance.com/account/:splat 302
+/collections/frontpage /collections/all 301
+/blogs/* / 302

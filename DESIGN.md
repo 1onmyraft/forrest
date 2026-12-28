@@ -8,26 +8,21 @@
 - **First viewport:** the tagline as two lines where the active line is wide and heavy and the other is narrow and light. The real side-profile photo with exhaust flow drawn through it. A working copy of the illuminated push button that ships in the kit. Both prices and Pre-order links, with the ship window, then the warranty, cancel and return terms.
 - **Signature interaction:** the valve. Press the valve in the photo or the switch beside it, on the home and product pages. It rotates, reroutes the flow (through the muffler loop when closed, straight through when open), widens the display type, takes the page from its quiet colors to its loud ones, and plays the real thing: the valve closing or opening on a 6.7 Power Stroke at idle, cut from HMD's own video at the moment the valve moves.
 
-## Themes and modes
+## Colors and modes
 
-Two color themes left to choose from, each with a quiet (valve closed) and a loud (valve open) half. All values are in `src/styles/themes.css`; components read only the names. The theme in use is `theme` in `src/site.config.ts`; `themePicker` shows the corner button on the preview.
-
-| Theme | Quiet | Loud |
-|---|---|---|
-| Shop Floor (default) | Graphite, amber | Black, HMD orange |
-| High-Vis | Charcoal, safety yellow, dark sound band | Black, yellow sound band |
+HMD's pick (December 28, 2026): one accent that never changes. Charcoal when the valve is closed, black when it's open, HMD orange (`#ff5b1f`) in both. Opening the valve turns the "Wanna hear it on your engine?" band from dark to full orange. All values are in `src/styles/colors.css`.
 
 | Token | Use |
 |---|---|
 | `--bg`, `--bg-raised`, `--bg-sunk` | Page, alternate sections and footer, darkest sections and inputs |
 | `--accent` / `--accent-ink` | Solid buttons |
-| `--accent-text` | Accent used as type: active headline, prices |
+| `--accent-text` | Orange as type, a touch lighter on charcoal so small text stays readable |
 | `--hot` | Top bar and the "open" play buttons |
 | `--band`, `--band-ink`, `--band-title` | "Wanna hear it on your engine?" and the trucks page header |
 | `--tile`, `--tile-hi` | The lit bay behind cut-out parts that run off their frame |
 | `--plate` | The store's white-background photos are multiplied onto this, so white turns grey |
 
-Rules: no white or near-white page. Text pairs are at least 4.5:1 and control outlines 3:1 in all four halves; check both when changing a color. Nothing may move when the switch flips: text that changes sits in a `.stack`, and headings shrink slightly (`--display-scale`) as their letters widen so line breaks hold.
+Rules: no white or near-white page. Text pairs are at least 4.5:1 and control outlines 3:1 in both modes; check both when changing a color. Nothing may move when the switch flips: text that changes sits in a `.stack`, and headings shrink slightly (`--display-scale`) as their letters widen so line breaks hold.
 
 Shoot photos are cut out (transparent), so parts sit straight on the page.
 
@@ -45,12 +40,13 @@ No popup on arrival. The form asks for first name and email only, and lives besi
 
 ## Phones
 
-Pre-order is always in reach: in the header, or in the bottom bar on product pages. Size, with prices, is chosen in the buy box. Details fold on product pages, Instagram comments swipe sideways. Checked in Safari on an iPhone 17e simulator, where the address bar floats over the bottom of the page: the first buy button must sit above it.
+Buy now is always in reach: in the header, or in the bottom bar on product pages. Size, with prices, is chosen in the buy box. Details fold on product pages, Instagram comments swipe sideways. Checked in Safari on an iPhone 17e simulator, where the address bar floats over the bottom of the page: the first buy button must sit above it.
 
 ## Motion
 
 - The switch: valve plate rotates 90° over 420 ms on `cubic-bezier(0.23, 1, 0.32, 1)`. The flow crossfades, and the page colors cross over 450 ms (only while switching, so loads never animate).
-- Flow: dashes move along the path, slower through the loop and faster straight through.
+- Flow: the exhaust enters at the valve end of the muffler, so it runs right to left in the home photo and left to right in the product photos, which were taken from the other side.
+- Dashes move along the path, slower through the loop and faster straight through.
 - Truck clips cut straight in and out; short ones repeat to about six seconds, and one sound plays at a time across the whole site.
 - A slow ring around the valve says it can be pressed. Its target is at least 44 px on a phone.
 - Buttons press to 0.97. Hover effects only on fine pointers.

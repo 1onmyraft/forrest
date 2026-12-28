@@ -10,7 +10,7 @@ web
 
 ## Stack
 
-delegated: static Astro site with "Pre-order now" handing off to HMD's existing Shopify checkout through cart permalinks. Shopify keeps payments, tax, order emails, policies and fulfillment; the site is files on free hosting.
+delegated: static Astro site with "Buy now" handing off to HMD's existing Shopify checkout through cart permalinks. Shopify keeps payments, tax, order emails, policies and fulfillment; the site is files on free hosting.
 
 ## Users
 
@@ -18,7 +18,7 @@ Diesel truck owners (Ram, Ford, GM; 4" and 5" exhaust) who found HMD on Instagra
 
 ## Product Purpose
 
-Sell two variable exhaust mufflers on pre-order and cut the questions that stall a $500–$700 purchase. Success: a visitor understands how the switch works, picks the right size, and starts a pre-order without emailing first.
+Sell two variable exhaust mufflers and cut the questions that stall a $500–$700 purchase. Success: a visitor understands how the switch works, picks the right size, and orders without emailing first.
 
 ## Positioning
 
@@ -26,13 +26,13 @@ Electric valve plus a hardwired illuminated switch in the cab, with no vacuum pu
 
 ## Operating Context
 
-Small crew in California. Orders ship 4–5 weeks after purchase in limited batches. They answer email themselves within 24 hours. Shipping to the US and Canada. Social: Instagram @hmd.performance, TikTok @hmd.fabs, YouTube @hmdfab.
+Small crew in California. In stock since December 28, 2026 (told to us by HMD; Shopify's own pages still said pre-order that day); in-stock orders ship in 2–5 business days per the Shipping Policy. They answer email themselves within 24 hours. Shipping to the US and Canada. Social: Instagram @hmd.performance, TikTok @hmd.fabs, YouTube @hmdfab.
 
 ## Capabilities and Constraints
 
 - Two products: 4" ($499.99, 30" × 14") and 5" ($699.00, 25" × 14", full 5" valve). V-band versions announced, no date.
 - Legal wording comes only from HMD's "New Policy Pages" document (December 25, 2026): the seven policy pages, the checkbox "I have read and agree to the Terms of Service and Return & Refund Policy.", and the use sentence from Terms section 2, shown at checkout and in the footer. HMD's rules: paste it exactly, add no other checkboxes, disclaimers or notices, don't reuse the old site's FAQ, and don't raise road legality anywhere else.
-- The pre-order link skips the Shopify cart, so the checkout step must stay; it's the only place the checkbox appears. The agreement is saved on the order.
+- The buy link skips the Shopify cart, so the checkout step must stay; it's the only place the checkbox appears. The agreement is saved on the order.
 - Warranty: Limited Lifetime Weld Warranty on the welds for the original buyer; 2 years on the valve actuator and harness. The switch isn't named either way (HMD's open decision). The document also mentions V-band mufflers and intake horns, which the store doesn't sell yet.
 - Legal entity: HMD Fabrications LLC. HMD's own FAQ is coming separately.
 - Checkout, policies, tax and currency (USD/CAD) stay in Shopify.

@@ -16,6 +16,8 @@ function sync(mode: Mode): void {
   for (const el of document.querySelectorAll<HTMLElement>("[data-valve-switch]")) {
     el.setAttribute("aria-checked", String(mode === "open"));
   }
+  // The phone browser's own bar follows the page color.
+  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = getComputedStyle(root).getPropertyValue("--bg").trim();
 }
 
 export function setMode(mode: Mode): void {
