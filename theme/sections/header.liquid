@@ -1,3 +1,11 @@
+{%- liquid
+  assign in_stock = false
+  for p in collections.all.products limit: 10
+    if p.available
+      assign in_stock = true
+    endif
+  endfor
+-%}
 <div class="header-inner">
   <a class="brand" href="{{ routes.root_url }}">
     <span class="brand-mark">HMD</span> <span class="brand-word">Performance</span>
@@ -23,7 +31,7 @@
     {%- if cart.item_count > 0 -%}
       <a class="cart-link" href="{{ routes.cart_url }}">Cart ({{ cart.item_count }})</a>
     {%- endif -%}
-    <a class="button button-solid header-cta" href="{{ routes.all_products_collection_url }}">{{ section.settings.button }}</a>
+    <a class="button button-solid header-cta" href="{{ routes.all_products_collection_url }}">{% if in_stock %}{{ section.settings.button }}{% else %}Shop{% endif %}</a>
     <details class="menu">
       <summary aria-label="Menu">{% render 'icon', name: 'menu', px: 24 %}{% render 'icon', name: 'close', px: 24 %}</summary>
       <div class="menu-panel">
