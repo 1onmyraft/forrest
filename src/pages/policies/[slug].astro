@@ -1,0 +1,8 @@
+---
+import PolicyPage from "../../components/PolicyPage.astro";
+import { policies, type PolicySlug } from "../../data/policies";
+
+export const getStaticPaths = () => policies.filter((p) => p.path.startsWith("/policies/")).map((p) => ({ params: { slug: p.slug } }));
+---
+
+<PolicyPage slug={Astro.params.slug as PolicySlug} />

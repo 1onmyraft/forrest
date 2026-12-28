@@ -1,0 +1,42 @@
+---
+// One policy, rendered from src/data/policies/<slug>.md exactly as written. Don't add notices here: HMD asked for the
+// text to stand on its own.
+import Base from "../layouts/Base.astro";
+import { site } from "../site.config";
+import { policies, type PolicySlug } from "../data/policies";
+import { link } from "../lib/paths";
+
+interface Props {
+  slug: PolicySlug;
+}
+const { slug } = Astro.props;
+const files = import.meta.glob<{ frontmatter: { title: string }; compiledContent: () => Promise<string> }>("../data/policies/*.md", { eager: true });
+const file = files[`../data/policies/${slug}.md`];
+const { label } = policies.find((p) => p.slug === slug)!;
+// Links between policies are written as root paths; add the deploy base. The opt-out page has a slot for Shopify's form.
+const body = (await file.compiledContent()).replaceAll('href="/', `href="${link("/")}`);
+const [before, after] = body.split("<!-- form -->");
+---
+
+<Base title={label} description={`${label} for ${site.name}.`}>
+  <div class="container policy">
+    <nav class="policy-nav" aria-label="Policies">
+      <ul>
+        {policies.map((p) => <li><a href={link(p.path)} aria-current={p.slug === slug ? "page" : undefined}>{p.label}</a></li>)}
+      </ul>
+    </nav>
+    <article class="policy-body">
+      <h1 class="display">{file.frontmatter.title}</h1>
+      <Fragment set:html={before} />
+      {
+        after !== undefined &&
+          (site.optOutForm ? (
+            <p><a class="button button-solid" href={site.optOutForm}>Open the opt-out form</a></p>
+          ) : (
+            site.prototype && <p class="preview-note">Preview note: Shopify's own opt-out form goes here. It can only run on the Shopify store.</p>
+          ))
+      }
+      {after && <Fragment set:html={after} />}
+    </article>
+  </div>
+</Base>

@@ -28,6 +28,7 @@ if (box && !(Number(get(QUIET)) > Date.now())) {
 
   const busy = () =>
     !!document.querySelector("dialog[open], .menu[open], [data-playing], .notify[open]") ||
+    !!document.querySelector<HTMLElement>("[data-buybar]")?.checkVisibility() || // One bar at a time.
     !!document.activeElement?.closest("form, [data-buy]") ||
     [...document.querySelectorAll<HTMLMediaElement>("audio, video")].some((m) => !m.paused);
   // Interest: scrolled past the buy box on a product, or a good way down any other page.

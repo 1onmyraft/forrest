@@ -18,7 +18,7 @@ What Forrest asked for, and what changed:
 | Condensed upright headings | Heavy wide italics, related to the logo without copying it |
 | No sound anywhere | The switch plays a real valve opening and closing; nine trucks play open and closed |
 | "Sold out" ends the visit | Sold out swaps the buy button for the stock email form |
-| Terms checkbox in the cart | The same checkbox, word for word, in the checkout step; nothing reaches Shopify until it's ticked |
+| Terms checkbox in the cart | HMD's new checkbox wording in the checkout step; nothing reaches Shopify until it's ticked, and the agreement is saved on the order |
 | Founders on the About page only | First names, the first prototype, the shop and Giuseppe's own words on the home page |
 
 | Mobile, December 22, 2026 | Perf | A11y | Best practices | SEO | LCP | Blocking time | Weight |
@@ -82,10 +82,10 @@ About 1.3 MB of the current site's 4 MB is hCaptcha, loaded on every page by the
 2. **Price, size and ship window in the first screen.** Both prices and "Pre-order now. Ships 4–5 weeks" show without scrolling. The current hero has no price.
 3. **Sizes at true scale.** The 4" (30") and 5" (25") are drawn from their real side profiles at their listed lengths. This also answers a question the current site leaves open: the 5" is the shorter one.
 4. **Fit check before buying.** Pipe OD with the tape-measure trick (12.6" around = 4", 15.7" = 5"), the length and height to clear, actuator orientation, and a switched 12V source.
-5. **The buy box carries the policies.** Cancel any time before it ships, 30-day returns if uninstalled, US delivery time, and the founders' email. These are taken from HMD's own policy pages, which the current product page only links to.
+5. **The buy box carries the policies.** Limited lifetime weld warranty, 2 years on the electrics, cancel any time before it ships, 30-day returns if uninstalled, US delivery time, and the founders' email. These are taken from HMD's own policy pages, which the current product page only links to.
 6. **Hear it on your engine.** Nine real trucks play open and closed on demand, sorted by Cummins, Power Stroke and Duramax, and the valve switch itself plays the real recording. No competitor lets you compare the two on a truck like yours.
 7. **Removed what hurts trust.** It drops the unsourced "4.9/5.0" rating, the unmeasured "near-silent", the 4× marquee and the rebrand popup.
-8. **Speed.** Pages are about 7–11× lighter than the current site (0.36–0.56 MB against 4.0 MB), with 1.3–2.7 s LCP and no hCaptcha on page load.
+8. **Speed.** Pages are about 7–10× lighter than the current site (0.41–0.56 MB against 4.0 MB), with 1.4–2.8 s LCP and no hCaptcha on page load.
 9. **No URL changes.** Every path matches the current store (`/products/new-5-variable-muffler`, `/pages/installation`, …), so search rankings and shared links survive the switch.
 
 ## Where it can't win yet ★
@@ -93,13 +93,12 @@ About 1.3 MB of the current site's 4 MB is hCaptcha, loaded on every page by the
 These need something from HMD; nothing is missing in the code.
 
 1. **Independent sound evidence.** The trucks page is HMD's own footage; GD embeds third-party reviewers. The strongest move no competitor has made is to record one controlled clip per size (same truck, same mic spot, idle and a rev, closed then open) with a phone dB reading for each.
-2. **Warranty near the button (VT, SPE score 2).** HMD doesn't state a warranty anywhere. If they offer one, add a row to the buy box facts in `src/pages/products/[handle].astro`.
-3. **Counted reviews (VT, GD score 2).** Install a review app in Shopify (Judge.me or Yotpo), then show its average and count. Never type a rating by hand.
-4. **Per-truck fitment list.** Cummins, Duramax and Power Stroke notes need HMD's install experience.
-5. **Financing.** VT and GD offer Affirm. Shop Pay Installments can be turned on in Shopify if HMD wants it.
+2. **Counted reviews (VT, GD score 2).** Install a review app in Shopify (Judge.me or Yotpo), then show its average and count. Never type a rating by hand.
+3. **Per-truck fitment list.** Cummins, Duramax and Power Stroke notes need HMD's install experience.
+4. **Financing.** VT and GD offer Affirm. Shop Pay Installments can be turned on in Shopify if HMD wants it.
 
 ## What it deliberately doesn't copy
 
-- Emissions-delete footage or products. Three of HMD's own TikToks mention a deleted truck or say "socal approved??!"; none is used or linked.
+- Emissions-delete footage or products. A few of HMD's own TikToks don't fit the site for this reason; none is used or linked.
 - Street-use hype ("Quiet for the street, riot for the strip") and #1 superlatives.
 - Countdown timers, promo-code stacks and catalog menus. HMD sells two SKUs, so one focused path wins.

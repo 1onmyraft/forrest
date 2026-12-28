@@ -55,6 +55,33 @@ New: graphite and black modes with amber and orange, italic display type, cut-ou
 | One truck's full video mentions an emissions delete | Truck removed |
 | Logo and sound buttons had names that didn't match their text; the top bar was outside any landmark; the swipe gallery wasn't reachable by keyboard | Fixed |
 
+### Re-run after the themes, policies and design reviews (December 27, 2026)
+
+New: five color themes with a preview picker, HMD's seven policy pages, the new checkout checkbox, questions rebuilt from the policies, a phone buy bar, and a shorter home page.
+
+Three independent reviewers (a buyer with a 5" Cummins, an automotive art director, an e-commerce and accessibility designer) reviewed the site twice without seeing each other's notes. Round 1: 7, 7.5 and 8 out of 10, changes needed. Round 2: 9, 8.7 and 9, all approved. All three rank Shop Floor first.
+
+| Check | Result |
+|---|---|
+| Type check, unit tests | 0 errors; 4/4 pass |
+| End-to-end (`npm run test:e2e`) | 19/19 pass. New: the switch stays put when pressed, 320 to 1280 px; clips play for every engine on home, shop and product pages; the checkbox wording is exact, starts unticked, blocks checkout, and the agreement goes with the order; the phone buy bar; the color picker; no road-legality or emissions wording outside the policies |
+| Policy pages against HMD's PDF, character by character | 7/7 identical |
+| axe, 17 pages in theme 1 and 5 pages in themes 2–5, both modes, 390 and 1280, plus checkout, email form and phone menu open (198 scans) | 0 violations |
+| Lighthouse (mobile), home, both products, shop, trucks, refund policy | Performance 96–100, accessibility and best practices 100, SEO 100 (92 on the refund policy, because its text shows a web address as a link; that text is fixed) |
+| Strict CSP, 17 pages × 2 modes, plus switch sound, truck clips and YouTube | 0 violations |
+| Outside links | All work except three addresses HMD still has to publish on Shopify (see README) |
+| Dependencies | `npm audit`: 5 warnings, all in the image tool Astro uses while building. Nothing from it is in the published site |
+
+| Found this round | Fix |
+|---|---|
+| The color picker's page marker made truck clips on home, shop and product pages vanish when played (caught by two reviewers) | Fixed, with a test |
+| Spaces missing before some links ("Write tosupport@...") since the first version: Astro 7 drops the space at a line break | `compressHTML: true` |
+| Phone menu covered its own header and had no close button | Hangs from the header, with an X |
+| Pressing the switch moved it 26–61 px, so a second tap could open a product | Nothing moves now |
+| The 4" cut-out had see-through slits along the pipe; the 5" had chipped ends | Masks repaired from the original photo |
+| Every question came from the old FAQ, which HMD doesn't want reused | Replaced with answers from the policies |
+| "Current pre-orders ship mid to late January" no longer fits an order placed today | Removed; 4–5 weeks stands |
+
 ## Found and fixed
 
 | Issue | Fix |

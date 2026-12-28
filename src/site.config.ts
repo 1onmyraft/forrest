@@ -11,7 +11,11 @@ export const site = {
   description: "Variable exhaust mufflers for diesel trucks. One switch in the cab opens or closes the valve.",
   /** While true, the footer says this is a redesign concept. */
   prototype: true,
-  /** The valve state a first-time visitor sees. "closed" = grey, quiet page; "open" = black, loud page. */
+  /** The color theme, 1 to 5 (see src/data/themes.ts). */
+  theme: 1 as 1 | 2 | 3 | 4 | 5,
+  /** Shows the "Colors" picker in the corner so HMD can compare themes. Turn off once one is chosen. */
+  themePicker: true,
+  /** The valve state a first-time visitor sees. "closed" = quiet page, "open" = loud page. */
   defaultMode: "closed" as "closed" | "open",
   /**
    * Pre-order buttons open Shopify checkout with the item filled in (a cart permalink).
@@ -19,8 +23,8 @@ export const site = {
    * root domain, switch to the store's own domain, "fjwqwh-me.myshopify.com" (or a shop. subdomain).
    */
   checkout: { provider: "shopify", storeDomain: "www.hmdperformance.com" } as Checkout,
-  /** Policies stay on Shopify, where checkout shows them. */
-  policyBase: "https://www.hmdperformance.com/policies",
+  /** Where Shopify's privacy opt-out form lives once that page is published. "" shows a note in its place on the preview. */
+  optOutForm: "",
   /** Shopify's newsletter form endpoint. Set to "" to hide the signup. */
   newsletterAction: "https://www.hmdperformance.com/contact#newsletter",
   installGuidePdf: "https://cdn.shopify.com/s/files/1/0695/5928/7850/files/HMD_Performance_Install_Guide.pdf",
@@ -30,10 +34,12 @@ export const site = {
   /** The corner email prompt: seconds before it may appear, and days it stays quiet after showing once. */
   nudge: { minSeconds: 15, quietDays: 60 },
   shipsTo: "the US and Canada",
-  /** Word for word from hmdperformance.com. Shown in the footer and at checkout. */
-  legalUse: "For off-highway, closed-course and competition use only. Not for use on vehicles operated on public roads.",
-  /** The checkbox from the current store's cart, word for word: [before link, link text, after link]. */
-  checkoutTerms: ["I have read and accept the ", "Terms of Service,", " including the off-road use and emissions compliance requirements."],
+  /** Word for word from the Terms of Service, section 2. Shown in the footer and at checkout. */
+  legalUse: "Our variable exhaust mufflers are sold for off-highway, closed-course and competition use only. They are not intended for use on vehicles operated on public roads.",
+  legalEntity: "HMD Fabrications LLC",
+  address: "261 Montgomery Ave, Oxnard, CA 93036",
+  /** The "Last updated" date on the policies. Saved on each order with the buyer's agreement. */
+  policiesUpdated: "December 25, 2026",
   contact: {
     email: "support@hmdperformance.com",
     replyTime: "within 24 hours",

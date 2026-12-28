@@ -1,6 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import type { Faq } from "../data/content";
+import { link } from "../lib/paths";
 
 interface Props {
   items: Faq[];
@@ -20,6 +21,7 @@ const { items } = Astro.props;
           {f.a.map((p) => (
             <p>{p}</p>
           ))}
+          {f.link && <p><a class="text-link" href={link(f.link.path)}>{f.link.label} <Icon name="arrow-right" size={18} /></a></p>}
         </div>
       </details>
     ))

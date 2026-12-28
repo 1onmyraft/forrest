@@ -25,7 +25,7 @@ const { truck, heading: Heading = "h3", sizes = "(min-width: 1000px) 30vw, (min-
     {
       truck.cuts.map((c) => (
         <button type="button" aria-pressed="false" data-start={c.start} data-end={c.end} data-valve={c.valve}>
-          <Icon name="play" size={18} />
+          <Icon name="play" size={18} /><Icon name="stop" size={18} />
           {c.label}
         </button>
       ))

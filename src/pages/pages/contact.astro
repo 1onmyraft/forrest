@@ -6,7 +6,7 @@ import { site } from "../../site.config";
 
 <Base title="Contact" description={`Email ${site.contact.email}. The founders answer ${site.contact.replyTime}.`}>
   <header class="container page-head">
-    <h1 class="display">Talk to the people who build it</h1>
+    <h1 class="display">Talk to the people behind it</h1>
     <p class="lead">Fitment questions, install help, order problems, product ideas. The founders answer every email themselves, {site.contact.replyTime}.</p>
   </header>
 
@@ -24,6 +24,7 @@ import { site } from "../../site.config";
         <a class="button button-solid" href={`mailto:${site.contact.email}?subject=${encodeURIComponent("Fitment question")}`}><Icon name="mail" />Email us</a>
       </p>
     </div>
+    <address class="after muted">{site.legalEntity} ({site.name})<br />{site.address}</address>
     <p class="after muted">
       Or message us on <a href={site.social.instagram}>Instagram</a>, <a href={site.social.tiktok}>TikTok</a> or
       <a href={site.social.youtube}>YouTube</a>.

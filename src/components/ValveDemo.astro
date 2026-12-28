@@ -43,10 +43,12 @@ const gid = `heat-${Math.round(W)}-${figure.valveX}`;
       </defs>
       <g class="route route-loop">
         <path class="route-bed" d={figure.loop} />
+        <path class="route-flow route-halo" d={figure.loop} />
         <path class="route-flow" d={figure.loop} stroke={`url(#${gid})`} />
       </g>
       <g class="route route-straight">
         <path class="route-bed" d={straight} />
+        <path class="route-flow route-halo" d={straight} />
         <path class="route-flow" d={straight} stroke={`url(#${gid})`} />
       </g>
       <g class="valve-mark" transform={`translate(${figure.valveX} ${figure.pipeY})`}>
@@ -56,8 +58,10 @@ const gid = `heat-${Math.round(W)}-${figure.valveX}`;
     </svg>
   </div>
   <figcaption class="vdemo-caption">
-    <span class="when-closed">Valve closed: exhaust runs through the muffler loop.</span>
-    <span class="when-open">Valve open: exhaust goes straight through.</span>
+    <span class="stack">
+      <span class="when-closed">Valve closed: exhaust runs through the muffler loop.</span>
+      <span class="when-open">Valve open: exhaust goes straight through.</span>
+    </span>
     <span class="vdemo-note">{figure.note}</span>
   </figcaption>
 </figure>

@@ -87,7 +87,7 @@ const inBox = (size: number) => [
   "1 × Installation guide",
 ];
 
-const SHIPPING = "Pre-order. Ships 4–5 weeks from your order; current pre-orders are expected to ship mid to late January 2027.";
+const SHIPPING = "Pre-order. Ships 4–5 weeks after you order.";
 
 export const products: Product[] = [
   {

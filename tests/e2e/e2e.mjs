@@ -30,6 +30,24 @@ async function newPage({ width = 1280, blockStorage = false, reducedMotion = fal
 const mode = (page) => page.$eval("html", (h) => h.dataset.mode);
 const checked = (page, sel) => page.$eval(sel, (b) => b.getAttribute("aria-checked"));
 
+// Nothing may move under a finger: the switch stays put when pressed, at every phone width and on product pages.
+const settle = () => sleep(650);
+for (const [w, path, sel] of [[320, "/", "#hero-switch"], [360, "/", "#hero-switch"], [390, "/", "#hero-switch"], [430, "/", "#hero-switch"], [768, "/", "#hero-switch"], [1280, "/", "#hero-switch"], [1280, "/products/new-4-variable-muffler", ".hero-side .vswitch"], [390, "/products/new-5-variable-muffler", ".hero-side .vswitch"]]) {
+  const p = await newPage({ width: w });
+  await p.goto(BASE + path, { waitUntil: "networkidle0" });
+  await p.$eval(sel, (e) => e.scrollIntoView({ block: "center" }));
+  await settle(); // Let lazy photos above it load first.
+  const top = () => p.$eval(sel, (e) => Math.round(e.getBoundingClientRect().top));
+  const before = await top();
+  await p.click(sel);
+  await settle();
+  const after = await top();
+  assert.ok(Math.abs(before - after) <= 2, `${path} at ${w}: switch moved ${after - before}px`);
+  await p.evaluate(() => localStorage.clear());
+  await p.close();
+}
+step("the switch stays put when pressed, 320 to 1280px");
+
 // 1. The switch: default closed, flips the whole page, every switch stays in sync, state persists.
 let page = await newPage();
 await page.goto(BASE + "/", { waitUntil: "networkidle0" });
@@ -96,9 +114,11 @@ await page.click("[data-checkout]");
 assert.equal(await page.$eval("[data-line-total]", (e) => e.textContent), "$2,097.00");
 assert.equal(
   await page.$eval(".checkout-terms", (e) => e.textContent.replace(/\s+/g, " ").trim()),
-  "I have read and accept the Terms of Service, including the off-road use and emissions compliance requirements.",
+  "I have read and agree to the Terms of Service and Return & Refund Policy.",
 );
-assert.match(await page.$eval(".checkout", (e) => e.textContent), /For off-highway, closed-course and competition use only\. Not for use on vehicles operated on public roads\./);
+assert.match(await page.$eval(".checkout", (e) => e.textContent), /sold for off-highway, closed-course and competition use only\. They are not intended for use on vehicles operated on public roads\./);
+assert.equal(await page.$$eval(".checkout input[type=checkbox]", (b) => b.length === 1 && !b[0].checked && b[0].required), true);
+for (const a of await page.$$eval(".checkout-terms a", (as) => as.map((x) => x.pathname))) assert.match(a, /\/policies\/(terms-of-service|refund-policy)$/);
 blocked.length = 0;
 await page.click(".checkout button[type=submit]");
 await sleep(300);
@@ -109,8 +129,11 @@ await page.click("[data-checkout]");
 await page.click("[data-terms]");
 await page.click(".checkout button[type=submit]");
 await sleep(500);
-assert.deepEqual(blocked.filter((u) => u.includes("/cart/")), ["https://www.hmdperformance.com/cart/44283445280810:3"]);
-step("checkout: quantity 1–4, verbatim terms, blocked until ticked, then Shopify with the right cart");
+const sent = blocked.filter((u) => u.includes("/cart/")).map((u) => new URL(u));
+assert.equal(sent.length, 1);
+assert.equal(sent[0].origin + sent[0].pathname, "https://www.hmdperformance.com/cart/44283445280810:3");
+assert.match(sent[0].searchParams.get("attributes[Policies agreed]"), /^\d{4}-\d\d-\d\d: Terms of Service and Return & Refund Policy \(last updated December 25, 2026\)$/);
+step("checkout: quantity 1–4, exact checkbox, blocked until ticked, then Shopify with the right cart and the agreement saved");
 
 await page.goto(BASE + "/products/new-5-variable-muffler", { waitUntil: "networkidle0" });
 const jsonld = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => JSON.parse(x.textContent)));
@@ -136,12 +159,25 @@ for (const card of cards) {
 const short = await page.$('[data-src$="denali.mp4"] [data-valve="closed"]');
 await short.click();
 await sleep(2200);
+assert.equal((await page.$$("[data-playing]")).length, 1, "short clips repeat");
+await sleep(6500);
 assert.equal((await page.$$("[data-playing]")).length, 0);
 await page.click('[data-filter="duramax"]');
 assert.equal((await page.$$(".truck-wall [data-truck]:not([hidden])")).length, 1);
 await page.goto(BASE + "/products/new-4-variable-muffler", { waitUntil: "networkidle0" });
 assert.equal(await page.$eval('[data-pick="duramax"]', (b) => b.getAttribute("aria-pressed")), "true");
 assert.equal(await page.$eval('[data-for="duramax"]', (d) => d.hidden), false);
+for (const path of ["/", "/collections/all", "/products/new-5-variable-muffler"]) {
+  await page.goto(BASE + path, { waitUntil: "networkidle0" });
+  for (const id of ["cummins", "powerstroke", "duramax"]) {
+    await page.click(`button[data-pick="${id}"]`);
+    await page.click(`[data-for="${id}"] .truck-controls button`);
+    await page.waitForFunction((i) => document.querySelector(`[data-for="${i}"] [data-truck]`)?.dataset.playing, { timeout: 8000 }, id);
+    assert.equal(await page.$eval(`[data-for="${id}"]`, (d) => d.hidden), false, `${path} ${id} card stays after pressing play`);
+  }
+}
+await page.goto(BASE + "/pages/hear-it", { waitUntil: "networkidle0" });
+assert.equal(await page.$eval('[data-filter="duramax"]', (b) => b.getAttribute("aria-pressed")), "true");
 step(`${cards.length} trucks play the right cut, one at a time; the engine choice carries to product pages`);
 
 // 5. Stock emails: first name and email only, tagged by product and engine.
@@ -192,7 +228,7 @@ for (const width of [320, 390]) {
   for (const m of ["closed", "open"]) {
     await page.goto(BASE + "/", { waitUntil: "networkidle0" });
     await page.evaluate((v) => localStorage.setItem("hmd-valve", v), m);
-    for (const path of ["/", "/collections/all", "/pages/hear-it", "/products/new-4-variable-muffler", "/products/new-5-variable-muffler", "/pages/installation", "/pages/about-us", "/pages/faq", "/pages/contact", "/404"]) {
+    for (const path of ["/", "/collections/all", "/pages/hear-it", "/products/new-4-variable-muffler", "/products/new-5-variable-muffler", "/pages/installation", "/pages/about-us", "/pages/faq", "/pages/contact", "/pages/warranty", "/pages/data-sharing-opt-out", "/policies/terms-of-service", "/policies/privacy-policy", "/policies/refund-policy", "/policies/shipping-policy", "/policies/contact-information", "/404"]) {
       await page.goto(BASE + path, { waitUntil: "networkidle0" });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert.equal(overflow, 0, `${path} (${m}) overflows by ${overflow}px at ${width}`);
@@ -208,6 +244,44 @@ assert.equal(await page.$eval(".menu", (d) => d.open), true);
 await page.keyboard.press("Escape");
 assert.equal(await page.$eval(".menu", (d) => d.open), false);
 step("320 and 390px: no overflow on any page in either mode; menu opens and closes with Escape");
+await page.close();
+
+// Phones: the buy bar shows only while the real button is above the screen, and opens the same checkout step.
+page = await newPage({ width: 390 });
+await page.goto(BASE + "/products/new-4-variable-muffler", { waitUntil: "networkidle0" });
+const bar = () => page.$eval("[data-buybar]", (b) => b.checkVisibility());
+assert.equal(await bar(), false);
+await page.evaluate(() => scrollTo(0, 2600));
+await sleep(200);
+assert.equal(await bar(), true);
+assert.match(await page.$eval("[data-buybar] p", (p) => p.textContent), /\$499\.99, ships/);
+await page.click("[data-buybar-go]");
+assert.equal(await page.$eval(".checkout", (d) => d.open), true);
+await page.keyboard.press("Escape");
+await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+await sleep(200);
+assert.equal(await bar(), false);
+step("phone buy bar appears after the button scrolls away, opens checkout, and clears the footer");
+
+// Color picker (preview only): a link or a pick changes the theme, and it sticks.
+if (await page.$("[data-picker]")) {
+  await page.goto(BASE + "/?theme=3", { waitUntil: "networkidle0" });
+  assert.equal(await page.$eval("html", (h) => h.dataset.theme), "3");
+  await page.click(".picker summary");
+  await page.click('[data-theme-pick="5"]');
+  await page.goto(BASE + "/pages/faq", { waitUntil: "networkidle0" });
+  assert.equal(await page.$eval("html", (h) => h.dataset.theme), "5");
+  assert.equal(await page.$eval('meta[name="theme-color"]', (m) => m.content), await page.$eval("html", (h) => getComputedStyle(h).getPropertyValue("--bg").trim()));
+  step("color picker: links and picks change the theme and stick");
+}
+
+// HMD's rule: no California or road-legality wording outside the policies' own sentences.
+for (const path of ["/", "/collections/all", "/products/new-4-variable-muffler", "/pages/installation", "/pages/faq", "/pages/about-us", "/pages/contact"]) {
+  await page.goto(BASE + path, { waitUntil: "domcontentloaded" });
+  const text = await page.$eval("body", (b) => b.textContent);
+  assert.doesNotMatch(text, /street.legal|legal (for|on|in) |emissions|smog|CARB\b/i, path);
+}
+step("no road-legality or emissions wording outside the policies");
 await page.close();
 
 // 8. Storage blocked: the switch still works, no errors.

@@ -4,8 +4,10 @@ import Icon from "../components/Icon.astro";
 import ValveSwitch from "../components/ValveSwitch.astro";
 import EmailForm from "../components/EmailForm.astro";
 import Nudge from "../components/Nudge.astro";
+import ThemePicker from "../components/ThemePicker.astro";
 import { site } from "../site.config";
 import { bySize } from "../data/catalog";
+import { policies, policyPath } from "../data/policies";
 import { isPreview, link, storePath } from "../lib/paths";
 
 interface Props {
@@ -41,7 +43,7 @@ const orgSchema = {
 ---
 
 <!doctype html>
-<html lang="en" data-mode={site.defaultMode}>
+<html lang="en" data-mode={site.defaultMode} data-theme={site.theme} data-themes={site.themePicker ? "" : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -52,7 +54,7 @@ const orgSchema = {
     <link rel="icon" href={link("/favicon.svg")} type="image/svg+xml" />
     <link rel="preload" href={link("/fonts/archivo.woff2")} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={link("/fonts/archivo-italic.woff2")} as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#3a3d41" />
+    <meta name="theme-color" content="#2d3034" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
@@ -60,11 +62,18 @@ const orgSchema = {
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- Apply the saved valve state before paint so the page doesn't flash. -->
+    <!-- Apply the saved valve state (and, on the preview, the picked colors) before paint so the page doesn't flash. -->
     <script is:inline>
       try {
         var m = localStorage.getItem("hmd-valve");
-        if (m === "open" || m === "closed") document.documentElement.dataset.mode = m;
+        var r = document.documentElement;
+        if (m === "open" || m === "closed") r.dataset.mode = m;
+        if (r.hasAttribute("data-themes")) {
+          var q = /[?&]theme=([1-5])\b/.exec(location.search);
+          if (q) localStorage.setItem("hmd-theme", q[1]);
+          var t = localStorage.getItem("hmd-theme");
+          if (/^[1-5]$/.test(t)) r.dataset.theme = t;
+        }
       } catch (e) {}
     </script>
     {[orgSchema, ...schema].map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
@@ -105,7 +114,7 @@ const orgSchema = {
           <ValveSwitch size="sm" />
           <a class="button button-solid header-cta" href={link("/collections/all")}>Pre-order</a>
           <details class="menu">
-            <summary aria-label="Menu"><Icon name="menu" size={24} /></summary>
+            <summary aria-label="Menu"><Icon name="menu" size={24} /><Icon name="close" size={24} /></summary>
             <div class="menu-panel">
               <nav aria-label="Mobile">
                 {nav.map((item) => <a href={link(item.path)}>{item.label}</a>)}
@@ -113,8 +122,8 @@ const orgSchema = {
               </nav>
               <button class="sound-toggle" type="button" data-sound-toggle>
                 <Icon name="sound" /><Icon name="muted" />
-                <span class="sound-on">Switch sound on</span>
-                <span class="sound-off">Switch sound off</span>
+                <span class="sound-on">Switch sound: on</span>
+                <span class="sound-off">Switch sound: off</span>
               </button>
             </div>
           </details>
@@ -163,8 +172,7 @@ const orgSchema = {
             <li><a href={link("/pages/installation")}>Install guide</a></li>
             <li><a href={link("/pages/faq")}>FAQ</a></li>
             <li><a href={link("/pages/contact")}>Contact</a></li>
-            <li><a href={`${site.policyBase}/shipping-policy`}>Shipping</a></li>
-            <li><a href={`${site.policyBase}/refund-policy`}>Returns</a></li>
+            <li><a href={link(policyPath("warranty"))}>Warranty</a></li>
           </ul>
         </nav>
         <nav aria-label="Company">
@@ -177,21 +185,21 @@ const orgSchema = {
           </ul>
         </nav>
         <nav aria-label="Legal">
-          <h2>Legal</h2>
+          <h2>Policies</h2>
           <ul>
-            <li><a href={`${site.policyBase}/privacy-policy`}>Privacy</a></li>
-            <li><a href={`${site.policyBase}/terms-of-service`}>Terms</a></li>
+            {policies.filter((p) => p.slug !== "warranty" && p.slug !== "contact-information").map((p) => <li><a href={link(p.path)}>{p.label}</a></li>)}
           </ul>
         </nav>
       </div>
       <div class="container footer-legal">
-        <p>{site.name}, formerly {site.formerName}. {site.legalUse}</p>
-        {site.prototype && <p>Redesign concept. Products and prices come from hmdperformance.com (December 21, 2026). Checkout is HMD's real Shopify store.</p>}
-        <p>© {year} {site.name}</p>
+        <p>{site.legalUse}</p>
+        {site.prototype && <p>Redesign concept. Products and prices come from hmdperformance.com (December 27, 2026). Checkout is HMD's real Shopify store.</p>}
+        <p>© {year} {site.legalEntity}. {site.name}, formerly {site.formerName}, is a brand of {site.legalEntity}.</p>
       </div>
     </footer>
 
     <Nudge />
+    {site.themePicker && <ThemePicker />}
     {/* The real valve moving on a 6.7 Power Stroke with HMD's 4" muffler, idling. Cut from HMD's own video. */}
     <audio data-valve-sound="open" src={link("/media/valve-open.m4a")} preload="none"></audio>
     <audio data-valve-sound="closed" src={link("/media/valve-close.m4a")} preload="none"></audio>
@@ -199,10 +207,14 @@ const orgSchema = {
     <script>
       import "../scripts/valve";
       import "../scripts/nudge";
+      import "../scripts/theme";
       // Close the mobile menu on outside click or Escape.
       const menu = document.querySelector<HTMLDetailsElement>(".menu")!;
       document.addEventListener("click", (e) => {
         if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+      });
+      menu.addEventListener("focusout", (e) => {
+        if (e.relatedTarget && !menu.contains(e.relatedTarget as Node)) menu.open = false;
       });
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && menu.open) {

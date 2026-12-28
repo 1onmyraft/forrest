@@ -16,6 +16,12 @@ test("clamps quantity to 1..4 and ignores fractions and junk", () => {
   assert.equal(checkoutHref(item, Number.NaN, shop), "https://www.hmdperformance.com/cart/44283445280810:1");
 });
 
+test("saves the buyer's agreement on the order", () => {
+  const url = new URL(checkoutHref(item, 1, shop, "2026-12-27: Terms & Refunds")!);
+  assert.equal(url.pathname, "/cart/44283445280810:1");
+  assert.equal(url.searchParams.get("attributes[Policies agreed]"), "2026-12-27: Terms & Refunds");
+});
+
 test("returns null when checkout is off", () => {
   assert.equal(checkoutHref(item, 1, { provider: "none" }), null);
 });

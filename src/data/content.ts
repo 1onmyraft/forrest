@@ -1,74 +1,76 @@
-// Copy shared across pages. Facts from hmdperformance.com, December 21, 2026.
+// Copy shared across pages. Product and install facts from hmdperformance.com and HMD's printed guide.
+import { policyPath } from "./policies";
 
 export interface Faq {
   q: string;
   a: string[];
-  /** Shown on the install page and product pages. */
-  install?: boolean;
+  link?: { label: string; path: string };
 }
 
+// Answers come only from HMD's December 25, 2026 policies, their printed install guide and the product listings.
+// HMD's own FAQ is coming separately: replace these when it arrives. Don't add questions about road legality.
 export const faqs: Faq[] = [
   {
-    q: "How loud is it open vs closed?",
+    q: "When will my order ship?",
     a: [
-      "Closed is noticeably quieter, and open gives a deeper, louder note. The exact difference depends on your truck and the rest of your exhaust.",
+      "Pre-orders ship in about 4–5 weeks from your order date. You'll get an email with tracking once yours has shipped.",
+      "If we can't ship in that time, we'll contact you, and you can agree to the new date or cancel for a full refund.",
     ],
-  },
-  {
-    q: "Is it street legal?",
-    a: [
-      "HMD variable mufflers are sold for off-highway, closed-course and competition use only. They are not for use on vehicles operated on public roads, and they are not legal for use on public roads in California.",
-      "Exhaust, emissions and noise laws vary by state. You're responsible for checking yours before you install.",
-    ],
-  },
-  {
-    q: "Will this void my truck's warranty?",
-    a: [
-      "Aftermarket exhaust modifications can affect powertrain warranty coverage. Check with your dealer if you're under warranty.",
-      "The federal Magnuson-Moss Warranty Act protects you in some cases: the dealer has to show the modification caused the failure.",
-    ],
-  },
-  {
-    q: "Do I need a tuner or extra modules?",
-    a: ["No. Flip the switch to open the valve, flip it back to close it. There's nothing to program."],
+    link: { label: "Shipping Policy", path: policyPath("shipping-policy") },
   },
   {
     q: "Can I cancel a pre-order?",
-    a: ["Yes, any time before it ships. Email us with your order number. Once it has shipped, the return policy applies."],
+    a: ["Yes, any time before it ships, and we'll refund what you paid for it. Once it has shipped, it follows the return policy."],
+    link: { label: "Shipping Policy", path: policyPath("shipping-policy") },
   },
   {
-    q: "What if it doesn't fit my truck?",
+    q: "What does the warranty cover?",
     a: [
-      "Ask us before you order and we'll check your setup. Returns are accepted within 30 days of delivery if the muffler is unused, uninstalled and in its original packaging; you pay return shipping unless we made a mistake.",
-      "A muffler that has been installed, test-fitted, welded or heat-cycled can't be returned, so test-fit with the clamps loose and check everything before you weld.",
+      "The welds, against cracking or separating because of a defect, for as long as you own the muffler. The electric valve actuator and the wiring harness are covered for 2 years from purchase.",
+      "It's for the original buyer, and it doesn't cover damage from improper installation. Labor and removal aren't included.",
     ],
+    link: { label: "Limited Lifetime Weld Warranty", path: policyPath("warranty") },
+  },
+  {
+    q: "Which size do I need?",
+    a: ["Match the muffler to your exhaust pipe's outside diameter, 4\" or 5\". Not sure? Email us your truck, engine and a photo of where it would go, and we'll check it before you order."],
+    link: { label: "Ask about fitment", path: "/pages/contact" },
+  },
+  {
+    q: "Can I return it if it doesn't fit?",
+    a: [
+      "Yes, within 30 days of receiving it, if it's unused, uninstalled and in its original packaging. Email us first. You pay return shipping unless we made a mistake.",
+      "Once it has been installed or test-fitted, it can't be returned. Measure your pipe and the space under the truck before it comes out of the box.",
+    ],
+    link: { label: "Return & Refund Policy", path: policyPath("refund-policy") },
   },
   {
     q: "What if it arrives damaged?",
-    a: ["Take photos of the box and the part and email us within 48 hours of delivery with your order number. If approved, we'll repair, replace or refund it."],
+    a: ["Email us within 48 hours of delivery with your order number and photos of the part and the packaging. If approved, we'll repair, replace or refund it. Notice something later? Contact us anyway."],
+    link: { label: "Return & Refund Policy", path: policyPath("refund-policy") },
   },
   {
-    q: "The valve doesn't click when I flip the switch",
-    a: [
-      "Check power first: put a multimeter on the harness leads with the switch in the open position.",
-      "If you have 12V at the connector but no movement, the actuator may be stiff from shipping. Run the switch back and forth 10–15 times to free it. Still nothing? Email us with your order number.",
-    ],
-    install: true,
+    q: "Do you ship to Canada?",
+    a: ["Yes. Rates are calculated at checkout. Import duties, taxes and customs fees are paid by the buyer."],
+    link: { label: "Shipping Policy", path: policyPath("shipping-policy") },
   },
-  {
-    q: "There's a rattle in closed mode",
-    a: [
-      "Usually the band clamps aren't fully seated. Loosen them, reseat the muffler so each clamp grips clean stainless (not heat-tinted weld), and re-tighten.",
-    ],
-    install: true,
-  },
-  {
-    q: "I hear drone in the cab even with the valve closed",
-    a: [
-      "Drone happens when your exhaust resonates at cruising RPM. Adding a resonator upstream of the muffler fixes it without changing the open-mode sound.",
-    ],
-    install: true,
-  },
+];
+
+/** From HMD's printed install guide: function test and final inspection. */
+export const finalChecks = [
+  "Cycle the valve with the switch while the engine runs. Open is louder, closed is quieter.",
+  "Look for binding, interference and exhaust leaks.",
+  "Recheck every weld and clamp, and make sure the exhaust is securely mounted.",
+  "Make sure no wiring touches anything hot, moving or part of the suspension.",
+  "Inspect it all again after the first heat cycle.",
+];
+
+/** From section 3 of the Terms of Service. */
+export const safety = [
+  "Park on level ground, set the parking brake, and let the exhaust cool completely.",
+  "Working underneath? Support the truck securely, for example with jack stands. Never rely on a jack alone.",
+  "Wear eye protection and gloves.",
+  "Don't run the engine in an enclosed space. Exhaust contains carbon monoxide, which can be deadly.",
 ];
 
 export interface Step {
@@ -83,7 +85,7 @@ export const installSteps: Step[] = [
   },
   {
     title: "Mark and cut your existing exhaust",
-    body: "Measure the muffler's length, mark your cut points on the existing pipe, and cut with a cutoff wheel or Sawzall. Deburr the pipe ends so the clamps seat clean.",
+    body: "Check your pipe size and the space under the truck before you cut: once the muffler has been test-fitted or installed, it can't be returned. Measure the muffler's length, mark your cut points on the existing pipe, and cut with a cutoff wheel or Sawzall. Deburr the pipe ends so the clamps seat clean.",
   },
   {
     title: "Test fit the muffler",
@@ -109,6 +111,14 @@ export const installSteps: Step[] = [
     title: "Test it",
     body: "Start the engine and flip the switch. You should hear and feel the valve click. Run the truck in both modes, then button everything up.",
   },
+];
+
+/** The home page's short version. */
+export const installShort: Step[] = [
+  { title: "Cut", body: "Measure, mark and cut your existing pipe. Deburr the ends." },
+  { title: "Clamp", body: "Slide the muffler in with the actuator facing up and tighten the band clamps." },
+  { title: "Tack", body: "Tack weld the clamps once it lines up. Highly recommended." },
+  { title: "Wire", body: "Red to switched 12V, black to ground, switch where you can reach it." },
 ];
 
 export const inTheBox = [

@@ -46,19 +46,25 @@ import { link } from "../../lib/paths";
   </section>
 
   <script>
-    import { setEngine } from "../../scripts/prefs";
+    import { engine, setEngine } from "../../scripts/prefs";
     const bar = document.querySelector<HTMLElement>("[data-truck-filter]")!;
     const status = document.querySelector<HTMLElement>("[data-filter-status]")!;
     const cards = [...document.querySelectorAll<HTMLElement>(".truck-wall [data-truck]")];
-    bar.addEventListener("click", (e) => {
-      const b = (e.target as Element).closest<HTMLElement>("[data-filter]");
-      if (!b) return;
-      const id = b.dataset.filter!;
+    const show = (id: string) => {
+      const b = bar.querySelector(`[data-filter="${id}"]`);
       for (const x of bar.querySelectorAll("[data-filter]")) x.setAttribute("aria-pressed", String(x === b));
       for (const c of cards) {
         c.hidden = id !== "all" && c.dataset.engine !== id;
         if (c.hidden) c.querySelector("video")?.pause();
       }
+    };
+    // Picked an engine on another page? Start there.
+    const saved = engine();
+    if (saved) show(saved);
+    bar.addEventListener("click", (e) => {
+      const id = (e.target as Element).closest<HTMLElement>("[data-filter]")?.dataset.filter;
+      if (!id) return;
+      show(id);
       status.textContent = `${cards.filter((c) => !c.hidden).length} trucks shown`;
       if (id !== "all") setEngine(id);
     });

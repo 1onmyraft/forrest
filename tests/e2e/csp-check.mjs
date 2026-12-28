@@ -9,7 +9,7 @@ const page = await browser.newPage();
 const violations = [];
 await page.evaluateOnNewDocument(() => document.addEventListener("securitypolicyviolation", (e) => console.log("CSP", e.violatedDirective, e.blockedURI, e.sample)));
 page.on("console", (m) => m.text().startsWith("CSP") && violations.push(page.url() + " " + m.text()));
-const paths = ["/", "/collections/all", "/pages/hear-it", "/products/new-4-variable-muffler", "/products/new-5-variable-muffler", "/pages/installation", "/pages/about-us", "/pages/contact", "/pages/faq", "/nope"];
+const paths = ["/", "/collections/all", "/pages/hear-it", "/products/new-4-variable-muffler", "/products/new-5-variable-muffler", "/pages/installation", "/pages/about-us", "/pages/contact", "/pages/faq", "/pages/warranty", "/pages/data-sharing-opt-out", "/policies/terms-of-service", "/policies/privacy-policy", "/policies/refund-policy", "/policies/shipping-policy", "/policies/contact-information", "/nope"];
 for (const mode of ["closed", "open"]) {
   await page.goto(BASE + "/", { waitUntil: "networkidle0" });
   await page.evaluate((m) => localStorage.setItem("hmd-valve", m), mode);

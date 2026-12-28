@@ -1,0 +1,21 @@
+---
+// Preview only: lets HMD try the five color themes on any page. The choice sticks while browsing, and ?theme=2 links to one.
+import Icon from "./Icon.astro";
+import { site } from "../site.config";
+import { themes } from "../data/themes";
+---
+
+<details class="picker" data-picker>
+  <summary><Icon name="palette" /><span class="picker-label">Colors: <span data-picker-name>{themes[site.theme - 1].name}</span></span></summary>
+  <div class="picker-list" role="group" aria-label="Color themes">
+    {
+      themes.map((t) => (
+        <button type="button" data-theme-pick={t.id} aria-pressed={t.id === site.theme ? "true" : "false"}>
+          <span class="swatch" data-theme={t.id} data-mode="closed" aria-hidden="true"><i /><i /><i /></span>
+          <strong>{t.id}. {t.name}</strong>
+          <small>{t.note}</small>
+        </button>
+      ))
+    }
+  </div>
+</details>

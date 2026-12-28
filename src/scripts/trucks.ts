@@ -46,11 +46,14 @@ for (const card of document.querySelectorAll<HTMLElement>("[data-truck]")) {
       state.textContent = "Couldn't load the video. Try the TikTok link.";
       card.dataset.failed = "";
     };
+    const start = Number(button.dataset.start);
     const end = Number(button.dataset.end);
+    // Some cuts are barely over a second. Repeat those so there's about six seconds to listen to.
+    let left = Math.ceil(6 / (end - start));
     try {
       if (v.readyState < 1) await new Promise((ok, no) => (v.addEventListener("loadedmetadata", ok, { once: true }), v.addEventListener("error", no, { once: true })));
       if (button.getAttribute("aria-pressed") !== "true") return;
-      v.currentTime = Number(button.dataset.start);
+      v.currentTime = start;
       await v.play();
       running = true;
     } catch {
@@ -58,8 +61,12 @@ for (const card of document.querySelectorAll<HTMLElement>("[data-truck]")) {
       return;
     }
     const tick = () => {
-      if (v.currentTime >= end || v.ended) reset();
-      else frame = requestAnimationFrame(tick);
+      if (v.currentTime >= end || v.ended) {
+        if (--left < 1) return reset();
+        v.currentTime = start;
+        if (v.paused) v.play().catch(reset);
+      }
+      frame = requestAnimationFrame(tick);
     };
     tick();
   };
@@ -79,7 +86,7 @@ for (const box of document.querySelectorAll<HTMLElement>("[data-engine-hear]")) 
   if (saved) show(saved);
   onEngine(show);
   box.addEventListener("click", (e) => {
-    const pick = (e.target as Element).closest<HTMLElement>("[data-pick]");
+    const pick = (e.target as Element).closest<HTMLElement>("button[data-pick]");
     if (pick) setEngine(pick.dataset.pick!);
   });
 }

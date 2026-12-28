@@ -11,8 +11,9 @@ import Icon from "../../components/Icon.astro";
 import { site } from "../../site.config";
 import { products, formatPrice, type Product } from "../../data/catalog";
 import { faqs } from "../../data/content";
+import { policyPath } from "../../data/policies";
 import { shoot } from "../../data/shoot";
-import { checkoutHref } from "../../lib/checkout";
+import { checkoutHref, MAX_QTY } from "../../lib/checkout";
 import { link, storePath } from "../../lib/paths";
 
 export function getStaticPaths() {
@@ -71,7 +72,6 @@ const schema = [
       <h1 class="display">{product.name}</h1>
       <p class="buy-price">{formatPrice(product.price)}</p>
       <p>{product.summary}</p>
-      {product.available && <p class="muted">{product.shipping}</p>}
       {
         product.available ? (
           <div class="buy-row" data-buy data-variant={product.shopifyVariantId} data-price={product.price} data-domain={site.checkout.provider === "shopify" ? site.checkout.storeDomain : ""}>
@@ -99,12 +99,14 @@ const schema = [
           <p class="sold-out">Sold out right now</p>
         )
       }
+      {product.available && <p class="buy-note muted">{product.shipping} <span data-max hidden>Max {MAX_QTY} per order.</span></p>}
       <p><a class="hear-link" href="#hear"><Icon name="sound" />Wanna hear it on your engine?</a></p>
       <Notify product={product} />
       <ul class="facts">
-        <li><span>Cancel</span><span>Any time before it ships</span></li>
-        <li><span>Shipping</span><span>To {site.shipsTo}. Rates at checkout; US delivery usually 3–7 business days after it ships. <a href={`${site.policyBase}/shipping-policy`}>Shipping policy</a></span></li>
-        <li><span>Returns</span><span>30 days if unused and uninstalled. <a href={`${site.policyBase}/refund-policy`}>Refund policy</a></span></li>
+        <li><span>Warranty</span><span>Welds for as long as you own it, actuator and harness for 2 years. <a href={link(policyPath("warranty"))}>Limited Lifetime Weld Warranty</a></span></li>
+        <li><span>Cancel</span><span>Any time before it ships, and we refund what you paid for it</span></li>
+        <li><span>Shipping</span><span>To {site.shipsTo}. Rates at checkout; US delivery usually 3–7 business days after it ships. <a href={link(policyPath("shipping-policy"))}>Shipping policy</a></span></li>
+        <li><span>Returns</span><span>30 days if it's unused, uninstalled and hasn't been test-fitted. <a href={link(policyPath("refund-policy"))}>Return policy</a></span></li>
         <li><span>Questions</span><span><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>, answered by the founders {site.contact.replyTime}</span></li>
       </ul>
       <p><a class="text-link" href={link("/collections/all#compare")}>Compare with the {other.short} <Icon name="arrow-right" size={18} /></a></p>
@@ -118,7 +120,7 @@ const schema = [
         <h2 class="display section-title" id="demo-title">See the valve work</h2>
         <ValveSwitch />
         <p class="lead">The switch in your cab drives a 12V actuator. Closed, exhaust runs through the muffler loop. Open, it goes straight through.</p>
-        <figure class="photo-note">
+        <figure class="photo-note photo-bay">
           <Image {...shoot.valveInside} widths={[320, 640]} sizes="(min-width: 1000px) 20rem, 60vw" loading="lazy" />
           <figcaption>Inside the main pipe: the butterfly plate the actuator turns.</figcaption>
         </figure>
@@ -169,6 +171,7 @@ const schema = [
         <div class="detail-block">
           <h2 class="display">Will it fit?</h2>
           <p class="muted">{product.fitment}</p>
+          <p><a class="text-link" href={link("/pages/contact")}>Ask us about fitment <Icon name="arrow-right" size={18} /></a></p>
           <ul class="check-list">
             <li><Icon name="check" />Your exhaust pipe is {product.size}" outside diameter. Wrap a tape measure around it: about {(product.size * Math.PI).toFixed(1)}" around means {product.size}" OD.</li>
             <li><Icon name="check" />There's a straight run under the truck for a {product.length}" × {product.height}" muffler.</li>
@@ -200,7 +203,17 @@ const schema = [
     </div>
   </section>
 
-  {product.available && href && <Checkout product={product} />}
+  {
+    product.available && href && (
+      <>
+        <Checkout product={product} />
+        <div class="buybar" data-buybar hidden>
+          <p>{product.name}<br /><span class="muted num"><span data-bar-price>{formatPrice(product.price)}</span>, ships in 4–5 weeks</span></p>
+          <button class="button button-solid" type="button" data-buybar-go>Pre-order</button>
+        </div>
+      </>
+    )
+  }
 
   <script>
     import { checkoutHref, MAX_QTY } from "../../lib/checkout";
@@ -212,11 +225,15 @@ const schema = [
       const [minus, plus] = box.querySelectorAll<HTMLButtonElement>("[data-step]");
       const item = { shopifyVariantId: box.dataset.variant! };
       const shop = { provider: "shopify" as const, storeDomain: box.dataset.domain };
+      const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+      const price = Number(box.dataset.price);
       let qty = 1;
       const render = () => {
         out.textContent = String(qty);
         minus.disabled = qty <= 1;
         plus.disabled = qty >= MAX_QTY;
+        document.querySelector("[data-bar-price]")!.textContent = qty > 1 ? `${qty} for ${money.format((price * qty) / 100)}` : money.format(price / 100);
+        document.querySelector<HTMLElement>("[data-max]")!.hidden = qty < MAX_QTY;
         buy.textContent = qty > 1 ? `Pre-order ${qty} now` : "Pre-order now";
       };
       for (const b of [minus, plus]) {
@@ -228,18 +245,30 @@ const schema = [
 
       // Pre-order opens the checkout step; Shopify opens only once the terms are ticked.
       const dialog = document.querySelector<HTMLDialogElement>("[data-checkout-dialog]")!;
-      const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
       buy.addEventListener("click", () => {
         dialog.querySelector("[data-line-qty]")!.textContent = String(qty);
-        dialog.querySelector("[data-line-total]")!.textContent = money.format((Number(box.dataset.price) * qty) / 100);
+        dialog.querySelector("[data-line-total]")!.textContent = money.format((price * qty) / 100);
         dialog.showModal();
       });
       dialog.querySelector("[data-checkout-close]")!.addEventListener("click", () => dialog.close());
       dialog.addEventListener("click", (e) => e.target === dialog && dialog.close());
       dialog.querySelector("form")!.addEventListener("submit", (e) => {
         e.preventDefault(); // Only fires when the required checkbox is ticked.
-        location.href = checkoutHref(item, qty, shop)!;
+        const policies = dialog.querySelector("form")!.dataset.policies;
+        location.href = checkoutHref(item, qty, shop, `${new Date().toISOString().slice(0, 10)}: Terms of Service and Return & Refund Policy (last updated ${policies})`)!;
       });
+
+      // Phones: a slim bar stands in whenever the real button is off screen, and steps aside for the footer.
+      const bar = document.querySelector<HTMLElement>("[data-buybar]")!;
+      bar.querySelector("[data-buybar-go]")!.addEventListener("click", () => buy.click());
+      const place = () => {
+        const r = box.getBoundingClientRect();
+        const past = r.bottom < 0 || r.bottom > innerHeight;
+        const footer = document.querySelector(".site-footer")!.getBoundingClientRect().top < innerHeight;
+        bar.hidden = !past || footer;
+      };
+      addEventListener("scroll", place, { passive: true });
+      place();
     }
   </script>
 </Base>

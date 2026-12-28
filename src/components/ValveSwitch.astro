@@ -25,11 +25,11 @@ const { size = "lg", id } = Astro.props;
       </span>
       <span class="vswitch-text" aria-hidden="true">
         <span class="vswitch-name">Exhaust valve</span>
-        <span class="vswitch-state">
+        <span class="vswitch-state stack">
           <span class="when-closed">Closed</span>
           <span class="when-open">Open</span>
         </span>
-        <span class="vswitch-hint">
+        <span class="vswitch-hint stack">
           <span class="when-closed">Press it</span>
           <span class="when-open">Press it again</span>
         </span>
@@ -42,11 +42,12 @@ const { size = "lg", id } = Astro.props;
     </button>
     </div>
   ) : (
-    <button class="vswitch-sm" type="button" role="switch" aria-checked="false" aria-label="Exhaust valve" data-valve-switch>
+    <button class="vswitch-sm" type="button" role="switch" aria-checked="false" data-valve-switch>
+      <span class="visually-hidden">Exhaust valve:</span>
       <span class="vswitch-sm-track" aria-hidden="true">
         <span class="vswitch-sm-knob" />
       </span>
-      <span class="vswitch-sm-label" aria-hidden="true">
+      <span class="vswitch-sm-label">
         <span class="when-closed">Quiet</span>
         <span class="when-open">Loud</span>
       </span>

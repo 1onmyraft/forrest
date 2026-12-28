@@ -178,4 +178,4 @@ export const trucks: Truck[] = [
 
 /** Best match for an engine, preferring the given muffler size. */
 export const truckFor = (engine: Engine, size?: number): Truck =>
-  trucks.find((t) => t.engine === engine && t.size === size) ?? trucks.find((t) => t.engine === engine)!;
+  trucks.find((t) => t.engine === engine && t.size && (!size || t.size === size)) ?? trucks.find((t) => t.engine === engine)!;

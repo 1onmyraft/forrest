@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-Every fact comes from hmdperformance.com as read on December 21, 2026. Facts marked _(inferred)_ need HMD's confirmation.
+Every fact comes from hmdperformance.com as read on December 21, 2026 (prices, stock and install steps rechecked December 27) and HMD's policy document. Facts marked _(inferred)_ need HMD's confirmation.
 
 ## Platform
 
@@ -14,7 +14,7 @@ delegated: static Astro site with "Pre-order now" handing off to HMD's existing 
 
 ## Users
 
-Diesel truck owners (Ram, Ford, GM; 4" and 5" exhaust) who found HMD on Instagram or TikTok, mostly on phones _(inferred)_. They want to know how loud it gets, whether it fits their truck, what's in the box, how hard the install is, when it ships, and whether it's legal where they drive.
+Diesel truck owners (Ram, Ford, GM; 4" and 5" exhaust) who found HMD on Instagram or TikTok, mostly on phones _(inferred)_. They want to know how loud it gets, whether it fits their truck, what's in the box, how hard the install is, when it ships, and what happens if something goes wrong.
 
 ## Product Purpose
 
@@ -31,7 +31,10 @@ Small crew in California. Orders ship 4–5 weeks after purchase in limited batc
 ## Capabilities and Constraints
 
 - Two products: 4" ($499.99, 30" × 14") and 5" ($699.00, 25" × 14", full 5" valve). V-band versions announced, no date.
-- Sold for off-highway, closed-course and competition use only; not legal on public roads in California. HMD wants this said at checkout, not beside every button: the checkout step shows it with the store's own terms checkbox, word for word, and the footer carries the line on every page. The pre-order link skips the Shopify cart where that checkbox normally lives, so the checkout step must stay.
+- Legal wording comes only from HMD's "New Policy Pages" document (December 25, 2026): the seven policy pages, the checkbox "I have read and agree to the Terms of Service and Return & Refund Policy.", and the use sentence from Terms section 2, shown at checkout and in the footer. HMD's rules: paste it exactly, add no other checkboxes, disclaimers or notices, don't reuse the old site's FAQ, and don't raise road legality anywhere else.
+- The pre-order link skips the Shopify cart, so the checkout step must stay; it's the only place the checkbox appears. The agreement is saved on the order.
+- Warranty: Limited Lifetime Weld Warranty on the welds for the original buyer; 2 years on the valve actuator and harness. The switch isn't named either way (HMD's open decision). The document also mentions V-band mufflers and intake horns, which the store doesn't sell yet.
+- Legal entity: HMD Fabrications LLC. HMD's own FAQ is coming separately.
 - Checkout, policies, tax and currency (USD/CAD) stay in Shopify.
 - No measured sound levels exist. Don't print dB numbers or "X times louder".
 
@@ -57,7 +60,7 @@ Small crew in California. Orders ship 4–5 weeks after purchase in limited batc
 ## Product Principles
 
 1. Show how the valve works before asking for money.
-2. Put fit, ship date, legal scope and contact next to the buy button.
+2. Put fit, ship date, warranty, returns and contact next to the buy button.
 3. Only HMD's own facts and photos; anything unmeasured stays unsaid.
 4. Product, terms, Shopify: one short step between them.
 5. Talk like the three of them, not like a brand.

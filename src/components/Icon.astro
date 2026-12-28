@@ -1,7 +1,7 @@
 ---
 // One 24px grid, 1.5 stroke, round joins.
 interface Props {
-  name: "arrow-right" | "arrow-up-right" | "menu" | "play" | "minus" | "plus" | "mail" | "check" | "close" | "sound" | "muted";
+  name: "arrow-right" | "arrow-up-right" | "menu" | "play" | "minus" | "plus" | "mail" | "check" | "close" | "sound" | "muted" | "palette" | "stop";
   size?: number;
 }
 const { name, size = 20 } = Astro.props;
@@ -10,6 +10,7 @@ const paths: Record<Props["name"], string> = {
   "arrow-up-right": "M7 17 17 7M8 7h9v9",
   menu: "M4 7h16M4 12h16M4 17h16",
   play: "M8 5.5v13l10.5-6.5z",
+  stop: "M7 7h10v10H7z",
   minus: "M5 12h14",
   plus: "M12 5v14M5 12h14",
   mail: "M3.5 6.5h17v11h-17zM4 7l8 6 8-6",
@@ -17,6 +18,7 @@ const paths: Record<Props["name"], string> = {
   close: "M6 6l12 12M18 6 6 18",
   sound: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11",
   muted: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5",
+  palette: "M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-.9 2-1.8 0-1.4-1-1.6-1-2.7 0-.9.7-1.5 1.7-1.5h2.3a3.5 3.5 0 0 0 3.5-3.6C20.5 6.6 16.7 3.5 12 3.5zM7.5 12.5v.01M9.5 8.5v.01M14.5 8.5v.01",
 };
 ---
 

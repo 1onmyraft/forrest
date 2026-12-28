@@ -1,0 +1,245 @@
+/* The five color themes. Each has a quiet (valve closed) and a loud (valve open) half; components read only these names.
+   The theme in use is set in src/site.config.ts. No white or near-white page in any of them: that's HMD's call.
+   Contrast: text pairs are at least 4.5:1, control outlines at least 3:1. */
+
+:root,
+[data-theme="1"][data-mode="closed"] {
+  --bg: #2c2f33;
+  --bg-raised: #3a3e44;
+  --bg-sunk: #1d1f22;
+  --plate: #b7bbc0;
+  --tile: #24272a;
+  --tile-hi: #4a4e54;
+  --ink: #f2f0eb;
+  --ink-muted: #c8cbcf;
+  --line: #484c52;
+  --line-strong: #8b9096;
+  --accent: #f7b52f;
+  --accent-ink: #15110a;
+  --accent-text: #f7b52f;
+  --focus: #ffe0a3;
+  --hot: #ff5b1f;
+  --hot-ink: #150c06;
+  --switch-led: #9a9ea4;
+  --glow: #ff5b1f;
+  --band: #f7b52f;
+  --band-ink: #15110a;
+  --band-title: #15110a;
+}
+
+[data-theme="1"][data-mode="open"] {
+  --bg: #0d0e0f;
+  --bg-raised: #1b1d20;
+  --bg-sunk: #000000;
+  --plate: #b7bbc0;
+  --tile: #101112;
+  --tile-hi: #2e3135;
+  --ink: #f2f0eb;
+  --ink-muted: #abafb3;
+  --line: #2b2e32;
+  --line-strong: #747a81;
+  --accent: #ff5b1f;
+  --accent-ink: #150c06;
+  --accent-text: #ff5b1f;
+  --focus: #ffb27a;
+  --hot: #ff5b1f;
+  --hot-ink: #150c06;
+  --switch-led: #ff7a45;
+  --glow: #ff5b1f;
+  --band: #ff5b1f;
+  --band-ink: #150c06;
+  --band-title: #150c06;
+}
+
+[data-theme="2"][data-mode="closed"] {
+  --bg: #161718;
+  --bg-raised: #1f2123;
+  --bg-sunk: #0b0c0d;
+  --plate: #aeb2b7;
+  --tile: #121314;
+  --tile-hi: #34373b;
+  --ink: #f1f1ef;
+  --ink-muted: #b3b7bc;
+  --line: #313438;
+  --line-strong: #767c83;
+  --accent: #ff5b1f;
+  --accent-ink: #150c06;
+  --accent-text: #f1f1ef;
+  --focus: #ffffff;
+  --hot: #ff5b1f;
+  --hot-ink: #150c06;
+  --switch-led: #8f949a;
+  --glow: #ff5b1f;
+  --band: #0b0c0d;
+  --band-ink: #f1f1ef;
+  --band-title: #ff5b1f;
+}
+
+[data-theme="2"][data-mode="open"] {
+  --bg: #040405;
+  --bg-raised: #151618;
+  --bg-sunk: #000000;
+  --plate: #aeb2b7;
+  --tile: #08090a;
+  --tile-hi: #292b2f;
+  --ink: #f5f3ef;
+  --ink-muted: #a9adb1;
+  --line: #27292c;
+  --line-strong: #6f757b;
+  --accent: #ff5b1f;
+  --accent-ink: #150c06;
+  --accent-text: #ff5b1f;
+  --focus: #ffb27a;
+  --hot: #ff5b1f;
+  --hot-ink: #150c06;
+  --switch-led: #ff7a45;
+  --glow: #ff5b1f;
+  --band: #0f1011;
+  --band-ink: #f5f3ef;
+  --band-title: #ff5b1f;
+}
+
+[data-theme="3"][data-mode="closed"] {
+  --bg: #28292b;
+  --bg-raised: #343538;
+  --bg-sunk: #1b1c1d;
+  --plate: #b9bbbd;
+  --tile: #1f2021;
+  --tile-hi: #494b4e;
+  --ink: #f4f3ee;
+  --ink-muted: #c6c7c8;
+  --line: #46484b;
+  --line-strong: #8a8d90;
+  --accent: #ffcb1a;
+  --accent-ink: #14120a;
+  --accent-text: #ffcb1a;
+  --focus: #fff0b0;
+  --hot: #ffcb1a;
+  --hot-ink: #14120a;
+  --switch-led: #9b9da0;
+  --glow: #ffcb1a;
+  --band: #1b1c1d;
+  --band-ink: #f4f3ee;
+  --band-title: #ffcb1a;
+}
+
+[data-theme="3"][data-mode="open"] {
+  --bg: #0b0b0a;
+  --bg-raised: #171715;
+  --bg-sunk: #050505;
+  --plate: #b9bbbd;
+  --tile: #0f0f0e;
+  --tile-hi: #31302b;
+  --ink: #f6f4ea;
+  --ink-muted: #b0afa9;
+  --line: #2d2c28;
+  --line-strong: #716f67;
+  --accent: #ffd60a;
+  --accent-ink: #14120a;
+  --accent-text: #ffd60a;
+  --focus: #fff0b0;
+  --hot: #ffd60a;
+  --hot-ink: #14120a;
+  --switch-led: #ffd60a;
+  --glow: #ffd60a;
+  --band: #ffd60a;
+  --band-ink: #14120a;
+  --band-title: #14120a;
+}
+
+[data-theme="4"][data-mode="closed"] {
+  color-scheme: light;
+  --bg: #989ea3;
+  --bg-raised: #a7adb1;
+  --bg-sunk: #8b9196;
+  --plate: #bcc0c4;
+  --tile: #7d8388;
+  --tile-hi: #b3b8bc;
+  --ink: #0b0c0d;
+  --ink-muted: #1d2022;
+  --line: #7b8187;
+  --line-strong: #3f4448;
+  --accent: #ff5b1f;
+  --accent-ink: #150c06;
+  --accent-text: #0b0c0d;
+  --focus: #0b0c0d;
+  --hot: #ff5b1f;
+  --hot-ink: #150c06;
+  --switch-led: #c9cdd1;
+  --glow: #ff5b1f;
+  --band: #101112;
+  --band-ink: #eef0f1;
+  --band-title: #ff5b1f;
+}
+
+[data-theme="4"][data-mode="open"] {
+  --bg: #101112;
+  --bg-raised: #1b1d1f;
+  --bg-sunk: #090a0a;
+  --plate: #b7bbc0;
+  --tile: #141617;
+  --tile-hi: #383c40;
+  --ink: #eef0f1;
+  --ink-muted: #aeb3b8;
+  --line: #303438;
+  --line-strong: #737a81;
+  --accent: #ff5b1f;
+  --accent-ink: #150c06;
+  --accent-text: #ff5b1f;
+  --focus: #ffb27a;
+  --hot: #ff5b1f;
+  --hot-ink: #150c06;
+  --switch-led: #ff7a45;
+  --glow: #ff5b1f;
+  --band: #a4a9ae;
+  --band-ink: #0b0c0d;
+  --band-title: #0b0c0d;
+}
+
+[data-theme="5"][data-mode="closed"] {
+  --bg: #222e3b;
+  --bg-raised: #2d3b4a;
+  --bg-sunk: #18212b;
+  --plate: #b3bcc5;
+  --tile: #1a242f;
+  --tile-hi: #40546a;
+  --ink: #eff3f6;
+  --ink-muted: #c0cbd5;
+  --line: #3e4e5f;
+  --line-strong: #7f93a6;
+  --accent: #f4bd48;
+  --accent-ink: #14110a;
+  --accent-text: #f4bd48;
+  --focus: #ffe9b5;
+  --hot: #f4bd48;
+  --hot-ink: #150f04;
+  --switch-led: #93a5b6;
+  --glow: #f4bd48;
+  --band: #f4bd48;
+  --band-ink: #150f04;
+  --band-title: #150f04;
+}
+
+[data-theme="5"][data-mode="open"] {
+  --bg: #080d13;
+  --bg-raised: #111a24;
+  --bg-sunk: #04070a;
+  --plate: #b3bcc5;
+  --tile: #0b121a;
+  --tile-hi: #28384a;
+  --ink: #eff3f6;
+  --ink-muted: #a9b6c2;
+  --line: #253341;
+  --line-strong: #637688;
+  --accent: #ffb02e;
+  --accent-ink: #150f04;
+  --accent-text: #ffb02e;
+  --focus: #ffe0a8;
+  --hot: #ffb02e;
+  --hot-ink: #150f04;
+  --switch-led: #ffb02e;
+  --glow: #ffb02e;
+  --band: #ffb02e;
+  --band-ink: #150f04;
+  --band-title: #150f04;
+}
