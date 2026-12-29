@@ -867,7 +867,7 @@ ol {
   }
   /* Each line always fits, so the headline can't rewrap when the valve flips. */
   .hero-title {
-    --hero: min(2.75rem, 10.6vw);
+    --hero: min(2.75rem, 9.7vw);
   }
   .hero-title > span {
     display: block;
