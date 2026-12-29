@@ -19,9 +19,9 @@
   assign form_id = 'notify-' | append: product.id
 -%}
 <details class="notify" id="notify"{% unless product.available %} open{% endunless %}>
-  <summary>{% render 'icon', name: 'mail' %}{% if product.available %}Email me about new parts{% else %}Email me when the {{ short | escape }} is back{% endif %}</summary>
+  <summary><span>{% if product.available %}Email me about new parts{% else %}Email me when the {{ short | escape }} is back{% endif %}</span>{% render 'icon', name: 'plus' %}</summary>
   <div class="notify-body">
-    <p class="muted">{% if product.available %}V-band versions are next. Leave your name and we'll email you when there's something new.{% else %}Leave your name and we'll email you as soon as it's back in stock.{% endif %}</p>
+    <p class="muted">{% if product.available %}V-band mufflers and an intake horn kit are next.{% else %}We'll email you as soon as it's back in stock.{% endif %}</p>
     {% render 'email-form', id: form_id, tags: tags, button: 'Let me know' %}
   </div>
 </details>

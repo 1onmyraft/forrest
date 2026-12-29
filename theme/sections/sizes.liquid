@@ -9,12 +9,14 @@
       {% render 'size-row', product: p %}
     {%- endfor -%}
   </div>
-  <p class="fine after">Photos scaled to each muffler's listed length. Not sure which fits? <a href="{{ pages.contact.url | default: '/pages/contact' }}">Ask us</a> before ordering.{% if section.settings.vband %} V-band ends are <a href="{{ routes.all_products_collection_url }}#vband">coming next</a>.{% endif %}</p>
+  {%- if section.settings.next != blank -%}
+    <p class="after"><a class="text-link" href="{{ routes.all_products_collection_url }}#next">{{ section.settings.next }} {% render 'icon', name: 'arrow-right', px: 18 %}</a></p>
+  {%- endif -%}
 </div>
 
 {% schema %}
 {
-  "name": "Sizes, drawn to scale",
+  "name": "Mufflers",
   "tag": "section",
   "class": "section",
   "settings": [
@@ -22,24 +24,25 @@
       "type": "text",
       "id": "title",
       "label": "Heading",
-      "default": "Two sizes, drawn to scale"
+      "default": "Pick your size"
     },
     {
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "Match the muffler to your pipe's outside diameter. Both are 14\" tall; the 5\" is shorter end to end."
+      "default": "Match it to your pipe's outside diameter."
     },
     {
-      "type": "checkbox",
-      "id": "vband",
-      "label": "Mention V-band ends",
-      "default": true
+      "type": "text",
+      "id": "next",
+      "label": "Link to what's coming next",
+      "default": "Coming next: V-band and an intake horn kit",
+      "info": "Clear this once they're all on the store."
     }
   ],
   "presets": [
     {
-      "name": "Sizes, drawn to scale"
+      "name": "Mufflers"
     }
   ]
 }

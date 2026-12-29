@@ -25,7 +25,7 @@ asset("theme.css", (await transform(css, { loader: "css", minify: true })).code)
 // Scripts: the same modules the preview site uses.
 await build({ entryPoints: [at("src/scripts/shopify.ts")], bundle: true, minify: true, format: "esm", target: ["es2022", "safari16"], outfile: join(out, "assets", "theme.js") });
 
-for (const f of ["archivo.woff2", "archivo-italic.woff2"]) cpSync(at("public/fonts", f), join(out, "assets", f));
+for (const f of ["archivo.woff2", "archivo-italic.woff2", "permanent-marker.woff2"]) cpSync(at("public/fonts", f), join(out, "assets", f));
 for (const f of ["favicon.svg", "og.jpg"]) cpSync(at("public", f), join(out, "assets", f));
 
 // Clips: packed as JSON, which src/scripts/media.ts unpacks. Shopify may refuse raw video files in a theme.
@@ -36,9 +36,8 @@ for (const f of readdirSync(at("public/media/trucks"))) if (f.endsWith(".mp4")) 
 
 // Photos: each one in the sizes the pages ask for, and a snippet that knows them all.
 const photos = {
-  "hero-cut": [480, 960, 1440], "muffler-4-side": [480, 890], "muffler-5-side": [480, 958],
+  "hero-cut": [480, 960, 1440], "cut-5": [480, 960, 1440], "vband-4": [400, 800], "vband-5": [400, 800], horn: [400, 800],
   switch: [320, 640], "valve-inside": [320, 640], loop: [320, 640], "weld-tint": [800, 1600],
-  kit: [320, 640], box: [320, 640], vband: [600, 1200], "vband-clamps": [400, 800],
   founders: [800, 1600], austin: [320, 640], forrest: [320, 640], giuseppe: [320, 640],
   prototype: [320, 576], tailgate: [320, 576], boxes: [320, 576], "two-mufflers": [640, 1280], "truck-sunset": [800, 1400, 2000],
 };

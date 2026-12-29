@@ -6,7 +6,6 @@
       <blockquote>{{ section.settings.quote }}</blockquote>
       <figcaption>{{ section.settings.quote_by }}</figcaption>
     </figure>
-    <p class="muted">Email us and one of us writes back, {{ settings.reply_time }}.</p>
     {%- if pages['about-us'].url != blank -%}
       <p><a class="text-link" href="{{ pages['about-us'].url }}">Meet the three of us {% render 'icon', name: 'arrow-right', px: 18 %}</a></p>
     {%- endif -%}
@@ -34,7 +33,7 @@
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "HMD is Austin, Forrest and Giuseppe, working on our own diesels. We wanted one muffler that's loud when you want it and quiet when you need it, so we made one, ran it on our trucks, and kept changing it."
+      "default": "HMD is Austin, Forrest and Giuseppe, working on our own diesels."
     },
     {
       "type": "textarea",

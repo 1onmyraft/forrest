@@ -3,7 +3,9 @@
 <header class="container page-head">
   <h1 class="display">{% if all %}{{ section.settings.title }}{% else %}{{ collection.title | escape }}{% endif %}</h1>
   {%- if all -%}
-    <p class="lead">{{ section.settings.text | replace: '[days]', settings.ship_days }}</p>
+    {%- assign any = false -%}
+    {%- for p in collection.products %}{% if p.available %}{% assign any = true %}{% endif %}{% endfor -%}
+    <p class="lead">{{ section.settings.text }}{% if any %} In stock, ships in {{ settings.ship_days }}.{% endif %}</p>
   {%- elsif collection.description != blank -%}
     <div class="lead">{{ collection.description }}</div>
   {%- endif -%}
@@ -21,7 +23,7 @@
     </div>
     {%- if paginate.pages > 1 %}{{ paginate | default_pagination }}{% endif -%}
   {%- endpaginate -%}
-  <p class="fine after">Photos scaled to each muffler's listed length.</p>
+  {%- if all %}{% render 'coming-next' %}{% endif -%}
 </div>
 <div class="band-gap"></div>
 
@@ -39,8 +41,8 @@
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "Two sizes, one build. Pick the one that matches your pipe's outside diameter. Both ship in [days].",
-      "info": "[days] is filled in from Theme settings."
+      "default": "Match the size to your pipe's outside diameter.",
+      "info": "When something is in stock, the shipping time from Theme settings is added after this."
     }
   ]
 }

@@ -1,11 +1,10 @@
 ---
-import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import EngineHear from "../../components/EngineHear.astro";
 import SizeRow from "../../components/SizeRow.astro";
+import ComingNext from "../../components/ComingNext.astro";
 import Icon from "../../components/Icon.astro";
 import { bySize, formatPrice } from "../../data/catalog";
-import { shoot } from "../../data/shoot";
 import { link } from "../../lib/paths";
 
 const [four, five] = bySize;
@@ -13,19 +12,15 @@ const rows: [string, string, string][] = [
   ["Price", formatPrice(four.price), formatPrice(five.price)],
   ["Pipe size (inlet / outlet)", '4" OD', '5" OD'],
   ["Valve", "12V electric", 'Full 5" high-flow, 12V electric'],
-  ["Length × height", `${four.length}" × ${four.height}"`, `${five.length}" × ${five.height}"`],
+  ["Length", `${four.length}"`, `${five.length}"`],
   ["Band clamps", '2 × 4" OD', '2 × 5" OD'],
-  ["Switch and fused harness", "Included", "Included"],
-  ["Material", "304 stainless, TIG-welded, back purged", "304 stainless, TIG-welded, back purged"],
-  ["Warranty", "Limited lifetime on welds, 2 years on actuator and harness", "Limited lifetime on welds, 2 years on actuator and harness"],
-  ["Ships", "In stock, 2–5 business days", "In stock, 2–5 business days"],
 ];
 ---
 
 <Base title="Shop" description={`HMD Variable Mufflers: 4" ${formatPrice(four.price)}, 5" ${formatPrice(five.price)}. In stock, ships in 2–5 business days.`}>
   <header class="container page-head">
     <h1 class="display">Variable mufflers</h1>
-    <p class="lead">Two sizes, one build. Pick the one that matches your pipe's outside diameter. Both are in stock and ship in 2–5 business days.</p>
+    <p class="lead">Match the size to your pipe's outside diameter. In stock, ships in 2–5 business days.</p>
   </header>
 
   <section class="container" aria-label="Products">
@@ -34,7 +29,7 @@ const rows: [string, string, string][] = [
         bySize.map((p) => <SizeRow product={p} heading="h2" eager />)
       }
     </div>
-    <p class="fine after">Photos scaled to each muffler's listed length.</p>
+    <ComingNext />
   </section>
 
   <div class="band-gap"></div>
@@ -67,18 +62,6 @@ const rows: [string, string, string][] = [
         </table>
       </div>
       <p class="after"><a class="text-link" href={link("/pages/contact")}>Not sure about fitment? Ask us <Icon name="arrow-right" size={18} /></a></p>
-      <div class="vband" id="vband">
-        <figure class="vband-photo bay"><Image {...shoot.vband} widths={[600, 1200]} sizes="(min-width: 860px) 55vw, 92vw" loading="lazy" /></figure>
-        <div class="vband-copy">
-          <h2 class="display">Coming next: V-band ends</h2>
-          <p class="muted">
-            The same muffler with flanged ends and a pair of V-band clamps, in place of slip-fit ends and band clamps. It isn't on
-            the store yet.
-          </p>
-          <p><a class="text-link" href="#signup">Email me when it is <Icon name="arrow-right" size={18} /></a></p>
-          <figure class="vband-clamps bay"><Image {...shoot.vbandClamps} widths={[400, 800]} sizes="(min-width: 860px) 30vw, 92vw" loading="lazy" /></figure>
-        </div>
-      </div>
     </div>
   </section>
 </Base>

@@ -1,13 +1,6 @@
-{%- liquid
-  assign known = product.handle | append: ' ' | append: product.title
-  assign size = ''
-  if known contains '4-variable-muffler' or known contains '4" Variable'
-    assign size = '4'
-  elsif known contains '5-variable-muffler' or known contains '5" Variable'
-    assign size = '5'
-  endif
--%}
-
+{%- capture kind %}{% render 'product-kind', product: product %}{% endcapture -%}
+{%- assign size = '' -%}
+{%- unless kind == blank or kind == 'horn' %}{% assign size = kind | slice: 0 %}{% endunless -%}
 {%- liquid
   assign current = product.selected_or_first_available_variant
   assign photos = product.media | where: 'media_type', 'image'
@@ -18,7 +11,7 @@
 -%}
 <div class="container product">
   <div class="product-photos">
-    <ul class="gallery" aria-label="Photos" tabindex="0">
+    <ul class="gallery" aria-label="Photos">
       {%- for photo in photos -%}
         {%- liquid
           assign n = forloop.index
@@ -35,7 +28,13 @@
             assign sizes = '(min-width: 900px) 36vw, 82vw'
           endif
         -%}
-        <li>{{ photo | image_url: width: 1400 | image_tag: widths: widths, sizes: sizes, loading: lazy, alt: alt }}</li>
+        <li>
+          <button type="button" data-zoom="{{ photo | image_url: width: 3000 }}">
+            {{ photo | image_url: width: 1400 | image_tag: widths: widths, sizes: sizes, loading: lazy, alt: alt }}
+            <span class="visually-hidden">, zoom in</span>
+            {%- if n == 1 %}<span class="zoom-hint" aria-hidden="true">{% render 'icon', name: 'plus' %}</span>{% endif -%}
+          </button>
+        </li>
       {%- endfor -%}
     </ul>
     <div class="gallery-bar" aria-hidden="true" data-gallery-bar>{% for photo in photos %}<i{% if forloop.first %} data-on{% endif %}></i>{% endfor %}</div>
@@ -47,17 +46,12 @@
       <nav class="size-pick" aria-label="Size">
         {%- assign list = collections.all.products | sort: 'price' -%}
         {%- for p in list -%}
-          {%- liquid
-            assign k = p.handle | append: ' ' | append: p.title
-            assign s = ''
-            if k contains '4-variable-muffler' or k contains '4" Variable'
-              assign s = '4'
-            elsif k contains '5-variable-muffler' or k contains '5" Variable'
-              assign s = '5'
-            endif
-          -%}
+          {%- capture k %}{% render 'product-kind', product: p %}{% endcapture -%}
+          {%- assign s = '' -%}
+          {%- unless k == blank or k == 'horn' %}{% assign s = k | slice: 0 | append: '"' %}{% endunless -%}
+          {%- if k contains 'vband' %}{% assign s = s | append: ' V-band' %}{% endif -%}
           {%- if s != blank -%}
-            <a href="{{ p.url }}"{% if p.id == product.id %} aria-current="page"{% endif %}>{{ s }}"<span class="visually-hidden"> muffler, </span><span class="size-price-tag">{{ p.price | money }}</span></a>
+            <a href="{{ p.url }}"{% if p.id == product.id %} aria-current="page"{% endif %}>{{ s }}<span class="visually-hidden"> muffler, </span><span class="size-price-tag">{{ p.price | money }}</span></a>
           {%- endif -%}
         {%- endfor -%}
       </nav>
@@ -92,29 +86,25 @@
       <p class="buy-note muted">In stock. Ships in {{ settings.ship_days }}. <span data-max hidden>{% if max < 4 %}Only {{ max }} left.{% else %}Max 4 per order.{% endif %}</span></p>
     {%- else -%}
       <p class="sold-out">Sold out right now</p>
+      {% render 'notify', product: product, size: size %}
     {%- endif -%}
     {%- if size != blank -%}
       <p><a class="hear-link" href="#hear">{% render 'icon', name: 'sound' %}Wanna hear it on your engine?</a></p>
     {%- endif -%}
-    {% render 'notify', product: product, size: size %}
-    {%- if size != blank -%}
+    {%- if kind contains 'slip' -%}
       <dl class="keys">
         <div><dt>Pipe size</dt><dd>{{ size }}" OD</dd></div>
-        <div><dt>Length × height</dt><dd class="num">{% if size == '4' %}30{% else %}25{% endif %} × 14"</dd></div>
+        <div><dt>Length</dt><dd class="num">30"</dd></div>
         <div><dt>Valve</dt><dd>12V electric</dd></div>
         <div><dt>Steel</dt><dd>304 stainless</dd></div>
       </dl>
     {%- endif -%}
+    {%- if product.available %}{% render 'notify', product: product, size: size %}{% endif -%}
     <ul class="facts">
-      <li><span>Warranty</span><span>{% if size != blank %}Welds for as long as you own it, actuator and harness for 2 years. {% endif %}<a href="{{ pages.warranty.url | default: '/pages/warranty' }}">Limited Lifetime Weld Warranty</a></span></li>
-      <li><span>Cancel</span><span>Any time before it ships</span></li>
-      <li><span>Shipping</span><span>To {{ settings.ships_to }}. Rates at checkout; US delivery usually 3–7 business days after it ships. <a href="/policies/shipping-policy">Shipping policy</a></span></li>
-      <li><span>Returns</span><span>30 days if it's unused, uninstalled and hasn't been test-fitted. <a href="/policies/refund-policy">Return policy</a></span></li>
-      <li><span>Questions</span><span><a href="mailto:{{ settings.email }}">{{ settings.email }}</a>, answered by the founders {{ settings.reply_time }}</span></li>
+      <li><span>Warranty</span><a href="{{ pages.warranty.url | default: '/pages/warranty' }}">{% if size != blank %}Limited lifetime on welds{% else %}What's covered{% endif %}</a></li>
+      <li><span>Shipping</span><a href="/policies/shipping-policy">To {{ settings.ships_to }}</a></li>
+      <li><span>Returns</span><a href="/policies/refund-policy">30 days, if unused</a></li>
     </ul>
-    {%- if size != blank -%}
-      <p><a class="text-link" href="{{ routes.all_products_collection_url }}#compare">Compare with the {% if size == '4' %}5"{% else %}4"{% endif %} {% render 'icon', name: 'arrow-right', px: 18 %}</a></p>
-    {%- endif -%}
   </div>
 </div>
 {%- if product.available -%}

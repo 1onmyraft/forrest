@@ -1,0 +1,22 @@
+---
+// The products HMD has made but not put on the store yet.
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import { upcoming } from "../data/catalog";
+---
+
+<div class="next" id="next">
+  <h2 class="display">Coming next</h2>
+  <ul class="next-list">
+    {
+      upcoming.map(({ name, note, src, alt }) => (
+        <li>
+          <div class="next-photo bay"><Image src={src} alt={alt} widths={[400, 800]} sizes="(min-width: 760px) 30vw, 92vw" loading="lazy" /></div>
+          <h3>{name}</h3>
+          <p class="muted">{note}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <p><a class="text-link" href="#signup">Email me when they're out <Icon name="arrow-right" size={18} /></a></p>
+</div>

@@ -36,16 +36,16 @@ First names, first person, plain words. Real shop photos and the first prototype
 
 ## Email
 
-No popup on arrival. The form asks for first name and email only, and lives beside each product and in the footer. The corner prompt is a small bar: 15 seconds plus real scrolling (past the buy box on a product), never while something is playing or being filled in, once per 60 days.
+Nothing on arrival. The popup opens once someone has scrolled through two pages, once per visit, never while something is playing or being filled in, and never after they've signed up. It asks for first name and email only. On product pages the signup line sits above Warranty in orange marker lettering (Permanent Marker, used nowhere else).
 
 ## Phones
 
-Buy now is always in reach: in the header, or in the bottom bar on product pages. Size, with prices, is chosen in the buy box. Details fold on product pages, Instagram comments swipe sideways. Checked in Safari on an iPhone 17e simulator, where the address bar floats over the bottom of the page: the first buy button must sit above it.
+Little text: one line per idea. Anything marked `wide-only` is extra detail that phones leave out. Buy now is always in reach: in the header, or in the bottom bar on product pages. Size, with prices, is chosen in the buy box. Details fold on product pages, Instagram comments swipe sideways. Checked in Safari on an iPhone 17e simulator, where the address bar floats over the bottom of the page: the first buy button must sit above it.
 
 ## Motion
 
 - The switch: valve plate rotates 90° over 420 ms on `cubic-bezier(0.23, 1, 0.32, 1)`. The flow crossfades, and the page colors cross over 450 ms (only while switching, so loads never animate).
-- Flow: the exhaust enters at the valve end of the muffler, so it runs right to left in the home photo and left to right in the product photos, which were taken from the other side.
+- Flow: the exhaust enters at the valve end of the muffler, so it runs right to left in every photo.
 - Dashes move along the path, slower through the loop and faster straight through.
 - Truck clips cut straight in and out; short ones repeat to about six seconds, and one sound plays at a time across the whole site.
 - A slow ring around the valve says it can be pressed. Its target is at least 44 px on a phone.

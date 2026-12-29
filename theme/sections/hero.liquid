@@ -1,8 +1,5 @@
 <div class="hero container">
-  <h1 class="hero-title">
-    <span class="line-loud"><span>{{ section.settings.loud_a }}</span> <span>{{ section.settings.loud_b }}</span></span>
-    <span class="line-quiet"><span>{{ section.settings.quiet_a }}</span> <span>{{ section.settings.quiet_b }}</span></span>
-  </h1>
+  <h1 class="hero-title display"><span>{{ section.settings.line_1 }}</span> <span class="hero-accent">{{ section.settings.line_2 }}</span></h1>
   <p class="hero-sub">{{ section.settings.text }}</p>
   <div class="hero-grid">
     {% render 'valve-demo', which: 'hero', priority: true %}
@@ -16,20 +13,10 @@
           <a class="offer-link" href="{{ p.url }}">{{ p.title | escape }}<span class="price">{{ p.price | money }}</span>{% render 'icon', name: 'arrow-right' %}</a>
         {%- endfor -%}
       </div>
-      <p class="offer-meta">{% if any %}In stock. Ships in {{ settings.ship_days }}, to {{ settings.ships_to }}.{% else %}Sold out right now. We ship to {{ settings.ships_to }}.{% endif %}</p>
+      <p class="offer-meta">{% if any %}In stock. Ships in {{ settings.ship_days }}.{% else %}Sold out right now.{% endif %}</p>
     </div>
   </div>
 </div>
-{%- if section.settings.promises -%}
-<div class="container">
-  <ul class="promises">
-    <li><strong>Limited lifetime weld warranty</strong><span>Covered for as long as you own it. <a href="{{ pages.warranty.url | default: '/pages/warranty' }}">See what's covered</a></span></li>
-    <li><strong>2 years on the electrics</strong><span>The valve actuator and the harness.</span></li>
-    <li><strong>Ships in {{ settings.ship_days }}</strong><span>{% if any %}In stock now.{% else %}When it's in stock.{% endif %}</span></li>
-    <li><strong>30-day returns</strong><span>If it's unused, uninstalled and not test-fitted.</span></li>
-  </ul>
-</div>
-{%- endif -%}
 
 {% schema %}
 {
@@ -37,39 +24,21 @@
   "settings": [
     {
       "type": "text",
-      "id": "loud_a",
-      "label": "Loud line, first half",
-      "default": "Loud when"
+      "id": "line_1",
+      "label": "Headline, first line",
+      "default": "Your exhaust,"
     },
     {
       "type": "text",
-      "id": "loud_b",
-      "label": "Loud line, second half",
-      "default": "you want it."
-    },
-    {
-      "type": "text",
-      "id": "quiet_a",
-      "label": "Quiet line, first half",
-      "default": "Quiet when"
-    },
-    {
-      "type": "text",
-      "id": "quiet_b",
-      "label": "Quiet line, second half",
-      "default": "you need it."
+      "id": "line_2",
+      "label": "Headline, orange line",
+      "default": "on a switch."
     },
     {
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "Variable exhaust mufflers for diesel trucks, with a valve you open and close from the cab."
-    },
-    {
-      "type": "checkbox",
-      "id": "promises",
-      "label": "Show warranty, shipping and returns",
-      "default": true
+      "default": "Variable mufflers for diesel trucks."
     }
   ],
   "presets": [

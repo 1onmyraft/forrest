@@ -59,8 +59,8 @@
       {%- endif -%}
     </main>
     {% sections 'footer-group' %}
-    {%- if settings.nudge and request.page_type != 'cart' and request.page_type != 'policy' -%}
-      {% render 'nudge' %}
+    {%- if settings.popup and request.page_type != 'cart' and request.page_type != 'policy' and customer.accepts_marketing != true -%}
+      {% render 'email-popup' %}
     {%- endif -%}
     {%- comment -%} The real valve moving on a 6.7 Power Stroke with HMD's 4" muffler, idling. Packed by the theme build. {%- endcomment -%}
     <audio data-valve-sound="open" data-src="{{ 'sound-valve-open.json' | asset_url }}" preload="none"></audio>

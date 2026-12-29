@@ -137,34 +137,36 @@
     ]
   },
   {
-    "name": "Corner email prompt",
+    "name": "Email popup",
     "settings": [
       {
         "type": "checkbox",
-        "id": "nudge",
-        "label": "Show the small corner prompt",
+        "id": "popup",
+        "label": "Show the email popup",
         "default": true,
-        "info": "It never opens on arrival. It waits for the time below and for real scrolling."
+        "info": "Once per visit, never on arrival, and never again after someone signs up."
       },
       {
         "type": "range",
-        "id": "nudge_seconds",
-        "label": "Wait at least",
-        "min": 5,
-        "max": 60,
-        "step": 5,
-        "unit": "s",
-        "default": 15
-      },
-      {
-        "type": "range",
-        "id": "nudge_days",
-        "label": "Then stay quiet for",
-        "min": 7,
-        "max": 90,
+        "id": "popup_pages",
+        "label": "Open after scrolling through",
+        "min": 1,
+        "max": 5,
         "step": 1,
-        "unit": "d",
-        "default": 60
+        "unit": "pg",
+        "default": 2
+      },
+      {
+        "type": "text",
+        "id": "popup_title",
+        "label": "Heading",
+        "default": "New parts, first"
+      },
+      {
+        "type": "textarea",
+        "id": "popup_text",
+        "label": "Text",
+        "default": "V-band mufflers and an intake horn kit are next. Want an email when they're out?"
       }
     ]
   }

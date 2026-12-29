@@ -46,7 +46,7 @@ writeFileSync(
   a { color: inherit; }
 </style>
 <h1>Launching the new HMD site on Shopify</h1>
-<p>Nothing customers see changes until step 5. The web address, email and orders stay exactly as they are.</p>
+<p>Your storefront keeps its current design until step 6. Policy and product edits show right away. The web address, email and orders stay exactly as they are.</p>
 
 <h2>1. Upload the theme</h2>
 <ol>
@@ -69,16 +69,24 @@ writeFileSync(
 </ol>
 <p>Installation, About us and Contact already exist. The theme shows the new design for them by itself.</p>
 
-<h2>4. Preview it</h2>
+<h2>4. Update the products</h2>
+<ol>
+  <li><b>5" muffler:</b> the photos on it now are small screenshots. Replace them with the ones in your <b>5 in slip fit</b> folder so they stay sharp when customers zoom in.</li>
+  <li><b>Both mufflers:</b> the descriptions open with "Loud when you want it, quiet when you need it." The new site doesn't show it, but Google and the Shop app can. Delete that line if you're done with it.</li>
+  <li><b>The three new products:</b> the shop page lists them under "Coming next". When one is ready to sell, add it under <b>Products</b> with one of these titles and it moves into the shop by itself:
+    <b>4" V-band Muffler</b>, <b>5" V-band Muffler</b>, <b>Intake Horn Kit</b>. Its page shows the photos, price and description you give it.</li>
+</ol>
+
+<h2>5. Preview it</h2>
 <ol>
   <li><b>Online Store → Themes</b>, next to the new theme press <b>⋯ → Preview</b>. Open it on your phone too.</li>
-  <li>Check: press the valve, play a truck, open both products, open Warranty and FAQ.</li>
+  <li>Check: press the valve, play a truck, open both products, tap a photo to zoom, open Warranty and FAQ.</li>
   <li>Buy one: press Buy now, tick the box, pay. In <b>Orders</b> the order must show <b>Policies agreed</b> under Additional details. Then refund it.</li>
-  <li>Sign up with your own email in the footer and check that it shows up in <b>Customers</b>.</li>
+  <li>Sign up with your own email in the footer and check that it shows up in <b>Customers</b>. After that the email popup won't show on that phone or computer again.</li>
   <li>If you see the old "Join our community" popup or a second checkbox: <b>Customize → App embeds</b> and turn it off.</li>
 </ol>
 
-<h2>5. Go live</h2>
+<h2>6. Go live</h2>
 <p><b>Online Store → Themes → ⋯ → Publish</b> on the new theme.</p>
 <p><b>To undo it:</b> publish "HMD Performance Rebrand (Dec 2026)" again. The old site is back right away.</p>
 
@@ -86,6 +94,7 @@ writeFileSync(
 <ul>
   <li><b>Price, stock, photos, new products:</b> change them in <b>Products</b>. The site follows. At zero stock it switches to "Email me when it's back".</li>
   <li><b>Shipping time, email address, social links:</b> <b>Customize → Theme settings → Store details</b>. One change updates every page.</li>
+  <li><b>Email popup:</b> <b>Customize → Theme settings → Email popup</b>. Its text, how many pages to wait, or turn it off.</li>
   <li><b>Headlines, quotes, home photos, order of the home page:</b> <b>Customize</b>, click the section.</li>
   <li><b>Leave express buttons off.</b> The theme has none on purpose: Shop Pay and Apple Pay buttons on the product page or cart would skip the agreement box.</li>
 </ul>

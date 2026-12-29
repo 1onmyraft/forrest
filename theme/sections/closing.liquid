@@ -8,7 +8,9 @@
   {%- assign any = false -%}
   {%- for p in list %}{% if p.available %}{% assign any = true %}{% endif %}{% endfor -%}
   <h2 class="display section-title">{% if any %}{{ section.settings.title }}{% else %}{{ section.settings.sold_out_title }}{% endif %}</h2>
-  <p class="lead">{% if any %}{{ section.settings.text | replace: '[days]', settings.ship_days }}{% else %}{{ section.settings.sold_out_text }}{% endif %}</p>
+  {%- assign words = section.settings.text | replace: '[days]', settings.ship_days -%}
+  {%- unless any %}{% assign words = section.settings.sold_out_text %}{% endunless -%}
+  {%- if words != blank %}<p class="lead">{{ words }}</p>{% endif -%}
   <div class="close-actions">
     {%- for p in list limit: 3 -%}
       <a class="button{% if forloop.first %} button-solid{% endif %}" href="{{ p.url }}">{{ p.title | escape }}, {{ p.price | money }}</a>
@@ -32,7 +34,6 @@
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "Order today and it ships in [days]. US delivery usually takes 3–7 business days after that.",
       "info": "[days] is filled in from Theme settings."
     },
     {

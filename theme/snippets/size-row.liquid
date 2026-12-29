@@ -1,45 +1,35 @@
 {%- doc -%}
-  A product beside its photo. The two mufflers are drawn at true scale from their listed length; anything else uses its Shopify photo.
+  A product, its price and a way in. The two slip-fit mufflers use their cut-out photo; anything else its Shopify photo.
   @param {product} product
   @param {string} [heading]
   @param {boolean} [priority]
 {%- enddoc -%}
+{%- capture kind %}{% render 'product-kind', product: product %}{% endcapture -%}
 {%- liquid
-  assign known = product.handle | append: ' ' | append: product.title
-  assign size = ''
-  if known contains '4-variable-muffler' or known contains '4" Variable'
-    assign size = '4'
-  elsif known contains '5-variable-muffler' or known contains '5" Variable'
-    assign size = '5'
+  assign tag = heading | default: 'h3'
+  assign short = product.title | escape
+  if kind contains 'slip'
+    assign short = kind | slice: 0 | append: '"'
   endif
 -%}
-{%- assign tag = heading | default: 'h3' -%}
-{%- assign short = product.title | escape -%}
-{%- if size != blank %}{% assign short = size | append: '"' %}{% endif -%}
 <div class="size-row">
-  <figure class="size-figure{% if size == '5' %} len-25{% endif %}">
+  <figure class="size-figure">
     <a href="{{ product.url }}" tabindex="-1" aria-hidden="true">
-      {%- if size == '4' -%}
-        {% render 'photo', name: 'muffler-4-side', alt: '', sizes: '(min-width: 760px) 55vw, 92vw', priority: priority %}
-      {%- elsif size == '5' -%}
-        {% render 'photo', name: 'muffler-5-side', alt: '', sizes: '(min-width: 760px) 55vw, 92vw', priority: priority %}
+      {%- if kind == '4-slip' -%}
+        {% render 'photo', name: 'hero-cut', alt: '', sizes: '(min-width: 760px) 55vw, 92vw', priority: priority %}
+      {%- elsif kind == '5-slip' -%}
+        {% render 'photo', name: 'cut-5', alt: '', sizes: '(min-width: 760px) 55vw, 92vw', priority: priority %}
       {%- elsif product.featured_image -%}
         {{ product.featured_image | image_url: width: 1100 | image_tag: widths: '480, 800, 1100', sizes: '(min-width: 760px) 55vw, 92vw', alt: '', class: 'size-photo' }}
       {%- endif -%}
     </a>
-    {%- if size != blank -%}
-      <figcaption class="ruler"><span>{% if size == '4' %}30{% else %}25{% endif %}" long</span></figcaption>
-    {%- endif -%}
   </figure>
   <div class="size-info">
     <{{ tag }} class="display"><a href="{{ product.url }}">{{ product.title | escape }}</a></{{ tag }}>
     <p class="size-price">{{ product.price | money }}</p>
-    <p class="muted">{% render 'product-summary', product: product %}</p>
+    <p class="muted wide-only">{% render 'product-summary', product: product %}</p>
     <div class="size-actions">
       <a class="button button-solid" href="{{ product.url }}">{% if product.available %}Buy the {{ short }}{% else %}See the {{ short }}{% endif %}</a>
-      {%- if size != blank and pages['hear-it'].url != blank -%}
-        <a class="hear-link" href="{{ pages['hear-it'].url }}">{% render 'icon', name: 'sound' %}Wanna hear it on your engine?</a>
-      {%- endif -%}
       {%- unless product.available -%}
         <a class="quiet-link" href="{{ product.url }}#notify">Sold out. Email me when it's back</a>
       {%- endunless -%}

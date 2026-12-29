@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import FaqList from "../../components/FaqList.astro";
 import { site } from "../../site.config";
-import { faqs } from "../../data/content";
+import { faqs, versusVacuum } from "../../data/content";
 
 const schema = [
   {
@@ -20,5 +20,34 @@ const schema = [
   </header>
   <section class="container" aria-label="Questions and answers">
     <FaqList items={faqs} />
+  </section>
+  <section class="section" id="versus" aria-labelledby="versus-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="display section-title" id="versus-title">Electric valve vs. vacuum kits</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="table table-stack" role="table">
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">Feature</span></th>
+              <th scope="col">HMD Variable Muffler</th>
+              <th scope="col">Typical vacuum-actuated kit</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              versusVacuum.map(([label, ours, theirs]) => (
+                <tr role="row">
+                  <th scope="row" role="rowheader">{label}</th>
+                  <td class="ours" role="cell"><span class="cell-name" aria-hidden="true">HMD</span>{ours}</td>
+                  <td role="cell"><span class="cell-name" aria-hidden="true">Vacuum kit</span>{theirs}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
   </section>
 </Base>

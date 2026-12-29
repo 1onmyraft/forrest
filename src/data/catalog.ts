@@ -1,20 +1,32 @@
-// Single source for every product fact. Copied from hmdperformance.com on December 21, 2026.
+// Single source for every product fact. From hmdperformance.com and HMD, December 28, 2026.
 // Prices are in cents. Shopify charges its own price at checkout; keep these in sync.
 import type { ImageMetadata } from "astro";
-import m4Angle from "../assets/photos/m4-angle.jpg";
-import m4Side from "../assets/photos/m4-side.jpg";
-import m4Valve from "../assets/photos/m4-valve.jpg";
-import m4ValveWeld from "../assets/photos/m4-valve-weld.jpg";
-import m4Tig from "../assets/photos/m4-tig.jpg";
-import m4Kit from "../assets/photos/m4-kit.jpg";
-import m5Angle from "../assets/photos/m5-angle.jpg";
-import m5Side from "../assets/photos/m5-side.jpg";
-import m5Kit from "../assets/photos/m5-kit.jpg";
-import m5Weld1 from "../assets/photos/m5-weld-1.jpg";
-import m5Weld2 from "../assets/photos/m5-weld-2.jpg";
-import m5Weld3 from "../assets/photos/m5-weld-3.jpg";
-import cut4 from "../assets/photos/muffler-4-side.png";
-import cut5 from "../assets/photos/muffler-5-side.png";
+import fourKit from "../assets/photos/four/kit.jpg";
+import fourSide from "../assets/photos/four/side.jpg";
+import fourAngle from "../assets/photos/four/angle.jpg";
+import fourValveBand from "../assets/photos/four/valve-band.jpg";
+import fourBack from "../assets/photos/four/back.jpg";
+import fourWeld from "../assets/photos/four/weld.jpg";
+import fourActuator from "../assets/photos/four/actuator.jpg";
+import fourInlet from "../assets/photos/four/inlet.jpg";
+import fourBody from "../assets/photos/four/body.jpg";
+import fourHarness from "../assets/photos/four/harness.jpg";
+import fiveKit from "../assets/photos/five/kit.jpg";
+import fiveSide from "../assets/photos/five/side.jpg";
+import fiveAngle from "../assets/photos/five/angle.jpg";
+import fiveActuator from "../assets/photos/five/actuator.jpg";
+import fiveBack from "../assets/photos/five/back.jpg";
+import fiveWeld from "../assets/photos/five/weld.jpg";
+import fiveValveBand from "../assets/photos/five/valve-band.jpg";
+import fiveClamps from "../assets/photos/five/clamps.jpg";
+import fiveHarness from "../assets/photos/five/harness.jpg";
+import fiveSwitch from "../assets/photos/five/switch.jpg";
+import fiveBox from "../assets/photos/five/box.jpg";
+import cut4 from "../assets/photos/shoot/hero-cut.png";
+import cut5 from "../assets/photos/shoot/cut-5.webp";
+import vband4 from "../assets/photos/shoot/vband-4.webp";
+import vband5 from "../assets/photos/shoot/vband-5.webp";
+import horn from "../assets/photos/shoot/horn.webp";
 
 export interface Photo {
   src: ImageMetadata;
@@ -50,24 +62,23 @@ export interface Product {
   /** Set to false when it sells out: the buy button is replaced by "Email me when it's back". */
   available: boolean;
   shipping: string;
-  /** Listed dimensions, inches. */
+  /** Inches, end to end. HMD hasn't confirmed the height of the new version, so it isn't shown anywhere. */
   length: number;
-  height: number;
   summary: string;
   features: string[];
   specs: [string, string][];
   inBox: string[];
   fitment: string;
   photos: Photo[];
-  /** Side profile with the background removed; drawn at true relative scale. */
+  /** Side profile with the background removed. */
   cutout: Figure;
 }
 
-const sharedSpecs = (size: number, length: number, height: number): [string, string][] => [
+const sharedSpecs = (size: number, length: number): [string, string][] => [
   ["Material", "304 stainless steel"],
   ["Construction", "Fully TIG-welded, back purged"],
   ["Inlet / outlet", `${size}" OD`],
-  ["Dimensions", `${length}" × ${height}"`],
+  ["Length", `${length}"`],
   ["Valve", "12V electronically actuated"],
   ["Control", "Illuminated 12V switch (included)"],
   ["Electrical", "5A fused harness (included)"],
@@ -105,29 +116,34 @@ export const products: Product[] = [
     available: true,
     shipping: SHIPPING,
     length: 30,
-    height: 14,
-    summary:
-      "For 4\" diesel exhaust. An illuminated switch in the cab opens the valve for a deeper, more aggressive tone and closes it for a quieter note.",
+    summary: 'For 4" diesel exhaust. A switch in the cab opens and closes the valve.',
     features: features(4),
-    specs: sharedSpecs(4, 30, 14),
+    specs: sharedSpecs(4, 30),
     inBox: inBox(4),
     fitment:
       "Works with most 4\" diesel exhaust setups. Installation may require cutting existing exhaust and clamping or welding into place. If you're unsure about fitment for your truck, message us before ordering.",
     photos: [
-      { src: m4Angle, alt: '4" Variable Muffler, three-quarter view' },
-      { src: m4Side, alt: '4" Variable Muffler, side profile' },
-      { src: m4Valve, alt: "Electric valve actuator on the 4\" muffler" },
-      { src: m4ValveWeld, alt: "Valve and weld close-up" },
-      { src: m4Tig, alt: "TIG-welded seam where the loop meets the main pipe" },
-      { src: m4Kit, alt: '4" kit: muffler, two band clamps, wiring harness with switch' },
+      { src: fourKit, alt: '4" kit: muffler, two band clamps, wiring harness with switch' },
+      { src: fourSide, alt: '4" Variable Muffler, side profile' },
+      { src: fourAngle, alt: '4" Variable Muffler, three-quarter view' },
+      { src: fourValveBand, alt: 'Welded valve housing on the main pipe' },
+      { src: fourBack, alt: '4" Variable Muffler, back side' },
+      { src: fourWeld, alt: 'TIG weld where the loop meets the main pipe' },
+      { src: fourActuator, alt: 'Electric valve actuator beside the loop' },
+      { src: fourInlet, alt: 'The 4" slip-fit end' },
+      { src: fourBody, alt: 'The canister and loop, close up' },
+      { src: fourHarness, alt: 'Braided wiring harness with the illuminated switch' },
     ],
     cutout: {
       src: cut4,
-      alt: '4" Variable Muffler, side profile',
-      note: 'Simplified drawing over the real 4" muffler.',
-      pipeY: 370,
-      valveX: 317,
-      loop: "M 0 370 H 160 C 192 370 192 350 192 320 V 210 C 192 150 225 122 290 122 H 610 C 680 122 712 150 712 210 V 320 C 712 350 718 370 745 370 H 890",
+      alt: '4" Variable Muffler, side profile, with the actuator on the main pipe',
+      note: "Simplified drawing.",
+      viewW: 958,
+      pipeY: 298,
+      valveX: 639,
+      valveR: 34,
+      flow: "left",
+      loop: "M 958 298 H 812 C 780 298 770 277 770 250 V 213 C 770 161 708 118 639 118 H 319 C 262 118 214 161 214 213 V 250 C 214 277 204 298 172 298 H 0",
     },
   },
   {
@@ -139,32 +155,45 @@ export const products: Product[] = [
     shopifyVariantId: "44283445280810",
     available: true,
     shipping: SHIPPING,
-    length: 25,
-    height: 14,
-    summary:
-      "For 5\" diesel exhaust, with a full 5\" high-flow internal valve. Open it up for a deeper, more aggressive tone; close it down for towing and early starts.",
+    length: 30,
+    summary: 'For 5" diesel exhaust, with a full 5" high-flow valve. A switch in the cab opens and closes it.',
     features: features(5),
-    specs: [["Valve size", '5" high-flow internal valve'], ...sharedSpecs(5, 25, 14)],
+    specs: [["Valve size", '5" high-flow internal valve'], ...sharedSpecs(5, 30)],
     inBox: inBox(5),
     fitment:
       "Fits most 5\" diesel exhaust setups. Installation may require cutting existing exhaust and clamping or welding into place. If you're unsure about fitment for your truck, message us before ordering.",
     photos: [
-      { src: m5Angle, alt: '5" Variable Muffler, three-quarter view' },
-      { src: m5Side, alt: '5" Variable Muffler, side profile' },
-      { src: m5Weld1, alt: "Valve actuator and welded loop on the 5\" muffler" },
-      { src: m5Weld2, alt: "TIG weld where the loop joins the canister" },
-      { src: m5Weld3, alt: "Heat-tinted weld bead on the 5\" muffler" },
-      { src: m5Kit, alt: '5" kit: muffler, two band clamps, wiring harness with switch' },
+      { src: fiveKit, alt: '5" kit: muffler, two band clamps, wiring harness with switch' },
+      { src: fiveSide, alt: '5" Variable Muffler, side profile' },
+      { src: fiveAngle, alt: '5" Variable Muffler, three-quarter view' },
+      { src: fiveActuator, alt: 'Electric valve actuator and the 5" slip-fit end' },
+      { src: fiveBack, alt: '5" Variable Muffler, back side' },
+      { src: fiveWeld, alt: 'TIG weld where the loop meets the main pipe' },
+      { src: fiveValveBand, alt: 'Welded valve housing on the main pipe' },
+      { src: fiveClamps, alt: 'Two 5" band clamps' },
+      { src: fiveHarness, alt: 'Braided wiring harness with the illuminated switch' },
+      { src: fiveSwitch, alt: 'The illuminated 12V switch' },
+      { src: fiveBox, alt: 'The muffler in its foam-lined shipping box' },
     ],
     cutout: {
       src: cut5,
-      alt: '5" Variable Muffler, side profile',
-      note: 'Simplified drawing over the real 5" muffler.',
-      pipeY: 363,
-      valveX: 390,
-      loop: "M 0 363 H 205 C 238 363 238 340 238 305 V 200 C 238 142 270 115 330 115 H 650 C 712 115 742 142 742 200 V 305 C 742 340 748 363 780 363 H 958",
+      alt: '5" Variable Muffler, side profile, with the actuator on the main pipe',
+      note: "Simplified drawing.",
+      viewW: 958,
+      pipeY: 300,
+      valveX: 648,
+      valveR: 34,
+      flow: "left",
+      loop: "M 958 300 H 802 C 770 300 760 279 760 252 V 208 C 760 155 702 110 636 110 H 322 C 262 110 208 155 208 208 V 252 C 208 279 198 300 166 300 H 0",
     },
   },
+];
+
+/** Made and photographed, but not on the store yet. No price or fitment here until HMD gives them. */
+export const upcoming: (Photo & { id: string; name: string; note: string })[] = [
+  { id: "vband-4", name: '4" V-band Muffler', note: "V-band ends and clamps instead of slip-fit.", src: vband4, alt: '4" Variable Muffler with V-band ends' },
+  { id: "vband-5", name: '5" V-band Muffler', note: "V-band ends and clamps instead of slip-fit.", src: vband5, alt: '5" Variable Muffler with V-band ends' },
+  { id: "horn", name: "Intake Horn Kit", note: "Horn, plate, gaskets and hardware.", src: horn, alt: "Intake horn with the HMD logo engraved on it" },
 ];
 
 /** Smallest first. */

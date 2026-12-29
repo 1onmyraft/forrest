@@ -1,0 +1,25 @@
+{%- doc -%}
+  Says which HMD product this is, from its title and web address: 4-slip, 5-slip, 4-vband, 5-vband or horn. Prints
+  nothing for anything else. The two slip-fit mufflers get the built-in specs and valve drawing.
+  @param {product} [product]
+{%- enddoc -%}
+{%- liquid
+  assign k = product.handle | append: ' ' | append: product.title | downcase | replace: '”', '"' | replace: '″', '"'
+  assign size = ''
+  if k contains 'muffler'
+    if k contains '4"' or k contains '4-' or k contains '4 in'
+      assign size = '4'
+    elsif k contains '5"' or k contains '5-' or k contains '5 in'
+      assign size = '5'
+    endif
+  endif
+  if size != blank
+    if k contains 'v-band' or k contains 'vband' or k contains 'v band'
+      echo size | append: '-vband'
+    elsif k contains 'variable'
+      echo size | append: '-slip'
+    endif
+  elsif k contains 'horn'
+    echo 'horn'
+  endif
+-%}

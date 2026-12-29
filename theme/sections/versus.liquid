@@ -1,20 +1,9 @@
 <div class="container">
   <div class="section-head">
     <h2 class="display section-title">{{ section.settings.title }}</h2>
-    <p class="lead">{{ section.settings.text }}</p>
+    {%- if section.settings.text != blank %}<p class="lead">{{ section.settings.text }}</p>{% endif -%}
   </div>
-  <div class="table-wrap">
-    <table class="table table-stack" role="table">
-      <thead><tr><th scope="col"><span class="visually-hidden">Feature</span></th><th scope="col">HMD Variable Muffler</th><th scope="col">Typical vacuum-actuated kit</th></tr></thead>
-      <tbody>
-        <tr role="row"><th scope="row" role="rowheader">How the valve moves</th><td class="ours" role="cell"><span class="cell-name" aria-hidden="true">HMD</span>12V electric actuator</td><td role="cell"><span class="cell-name" aria-hidden="true">Vacuum kit</span>Vacuum actuator driven by a separate vacuum pump and control box</td></tr>
-        <tr role="row"><th scope="row" role="rowheader">Control</th><td class="ours" role="cell"><span class="cell-name" aria-hidden="true">HMD</span>Hardwired illuminated switch in the cab</td><td role="cell"><span class="cell-name" aria-hidden="true">Vacuum kit</span>Wireless key fob remote</td></tr>
-        <tr role="row"><th scope="row" role="rowheader">Extra parts to mount and route</th><td class="ours" role="cell"><span class="cell-name" aria-hidden="true">HMD</span>Wiring harness with 5A fuse</td><td role="cell"><span class="cell-name" aria-hidden="true">Vacuum kit</span>Vacuum control box, vacuum tubing to each muffler, power adapter</td></tr>
-        <tr role="row"><th scope="row" role="rowheader">Sizes</th><td class="ours" role="cell"><span class="cell-name" aria-hidden="true">HMD</span>4" and 5"</td><td role="cell"><span class="cell-name" aria-hidden="true">Vacuum kit</span>Varies by brand</td></tr>
-        <tr role="row"><th scope="row" role="rowheader">Mounting</th><td class="ours" role="cell"><span class="cell-name" aria-hidden="true">HMD</span>Band clamps included (tack weld recommended)</td><td role="cell"><span class="cell-name" aria-hidden="true">Vacuum kit</span>Varies; some kits are weld-in</td></tr>
-      </tbody>
-    </table>
-  </div>
+  {% render 'versus-table' %}
 </div>
 
 {% schema %}
@@ -32,8 +21,7 @@
     {
       "type": "textarea",
       "id": "text",
-      "label": "Text",
-      "default": "Many universal valved mufflers run on vacuum and a remote. Here's what changes when the valve is electric."
+      "label": "Text"
     }
   ],
   "presets": [

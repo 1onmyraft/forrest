@@ -16,12 +16,12 @@ const label = product.available ? "Email me about new parts" : `Email me when th
   site.newsletterAction && (
     <details class="notify" id="notify" open={!product.available}>
       <summary>
-        <Icon name="mail" />
-        {label}
+        <span>{label}</span>
+        <Icon name="plus" />
       </summary>
       <div class="notify-body">
         <p class="muted">
-          {product.available ? "V-band versions are next. Leave your name and we'll email you when there's something new." : "Leave your name and we'll email you as soon as it's back in stock."}
+          {product.available ? "V-band mufflers and an intake horn kit are next." : "We'll email you as soon as it's back in stock."}
         </p>
         <EmailForm id={`notify-${product.size}`} tags={[product.available ? `new-parts-${product.size}in` : `restock-${product.size}in`]} button="Let me know" />
       </div>

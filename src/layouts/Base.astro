@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import Icon from "../components/Icon.astro";
 import EmailForm from "../components/EmailForm.astro";
-import Nudge from "../components/Nudge.astro";
+import EmailPopup from "../components/EmailPopup.astro";
 import { site } from "../site.config";
 import { bySize } from "../data/catalog";
 import { policies, policyPath } from "../data/policies";
@@ -124,16 +124,14 @@ const orgSchema = {
             <span class="brand-mark">HMD</span>
             <span class="brand-word">Performance</span>
           </a>
-          <p>Three guys, a shop full of diesels. Designed in California, shipped to {site.shipsTo}.</p>
-          <p>
-            <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>, answered by the founders {site.contact.replyTime}.
-          </p>
+          <p>Three guys, a shop full of diesels.</p>
+          <p><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
         </div>
         {
           site.newsletterAction && (
             <div class="signup" id="signup">
               <h2>New parts, first</h2>
-              <p>We'll email you about V-band versions, restocks and what we're testing next. That's it.</p>
+              <p>V-band mufflers, restocks and what we're testing next.</p>
               <EmailForm id="signup" button="Sign me up" />
             </div>
           )
@@ -180,14 +178,14 @@ const orgSchema = {
       </div>
     </footer>
 
-    <Nudge />
+    <EmailPopup />
     {/* The real valve moving on a 6.7 Power Stroke with HMD's 4" muffler, idling. Cut from HMD's own video. */}
     <audio data-valve-sound="open" src={link("/media/valve-open.m4a")} preload="none"></audio>
     <audio data-valve-sound="closed" src={link("/media/valve-close.m4a")} preload="none"></audio>
 
     <script>
       import "../scripts/valve";
-      import "../scripts/nudge";
+      import "../scripts/email";
       import "../scripts/menu";
     </script>
   </body>

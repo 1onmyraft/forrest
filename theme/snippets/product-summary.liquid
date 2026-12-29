@@ -1,20 +1,12 @@
 {%- doc -%}
-  One short paragraph about a product. Unknown products use the start of their Shopify description.
+  One short paragraph about a product. Anything but the two slip-fit mufflers uses the start of its Shopify description.
   @param {product} product
 {%- enddoc -%}
-{%- liquid
-  assign known = product.handle | append: ' ' | append: product.title
-  assign size = ''
-  if known contains '4-variable-muffler' or known contains '4" Variable'
-    assign size = '4'
-  elsif known contains '5-variable-muffler' or known contains '5" Variable'
-    assign size = '5'
-  endif
--%}
-{%- if size == '4' -%}
-  For 4" diesel exhaust. An illuminated switch in the cab opens the valve for a deeper, more aggressive tone and closes it for a quieter note.
-{%- elsif size == '5' -%}
-  For 5" diesel exhaust, with a full 5" high-flow internal valve. Open it up for a deeper, more aggressive tone; close it down for towing and early starts.
+{%- capture kind %}{% render 'product-kind', product: product %}{% endcapture -%}
+{%- if kind == '4-slip' -%}
+  For 4" diesel exhaust. A switch in the cab opens and closes the valve.
+{%- elsif kind == '5-slip' -%}
+  For 5" diesel exhaust, with a full 5" high-flow valve. A switch in the cab opens and closes it.
 {%- else -%}
   {{ product.description | replace: '<', ' <' | strip_html | truncatewords: 40 }}
 {%- endif -%}

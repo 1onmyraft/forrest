@@ -141,20 +141,20 @@ New: orange as the only accent, in-stock wording, and the launch settings. The s
 2. **Live checkout.** The pre-order links are built and unit-tested against HMD's real variant IDs, but no cart link was opened, so nothing was added to HMD's store.
 3. **Emails.** The forms post to Shopify's customer endpoint; none was submitted, to avoid creating a real subscriber. Shopify may show its own captcha page after submitting.
 4. **How it sounds.** Clips were cut by HMD's captions and by measuring the audio; nobody has listened to them on phone speakers. YouTube playback itself wasn't tested (external requests were blocked).
-5. **Dimension labels.** "30" × 14"" is read as length × height from the photos; HMD should confirm.
+5. **Height.** Both mufflers are 30" long; HMD hasn't given the new version's height.
 6. **Legal.** The off-highway wording is HMD's own, unchanged. No one checked it for any state.
 
-### Shopify theme (December 28, 2026)
+### HMD's changes, on the site and the Shopify theme (December 28, 2026)
 
-Tested on a local stand-in for Shopify with the store's real product data, not on the store itself.
+Both mufflers are 30" long and no height is shown. Old-muffler photos are gone. Five products: two for sale, three under "Coming next". Seven trucks. New headline, far less text on phones, product photos that zoom, and the email popup.
+
+The theme was tested on a local stand-in for Shopify with the store's real product data, not on the store itself.
 
 | Check | Result |
 |---|---|
-| Shopify's own theme check, 76 files | No offenses |
-| The preview site's browser walk-through, run against the theme | All steps pass |
-| Cart: update, remove, checkout blocked until the box is ticked, agreement saved | Pass |
-| Sold out, 2 left in stock, a future product with two versions, FAQ edited in Shopify, missing pages | Pass |
-| axe, 18 pages, both modes, 390 and 1280 (72 scans) | 0 violations |
-| iPhone 17e simulator, Safari, real taps | A truck clip plays with sound on; both valve recordings play |
+| Browser walk-through, site and theme | All 21 steps pass on both |
+| Shopify's own theme check, 77 files | No offenses |
+| Theme only: sold out, 2 left, V-band and intake horn products added later, cart, popup's thank-you | Pass |
+| axe, both modes, 390 and 1280, including the open photo and popup (124 scans) | 0 violations |
 
 Still to check on the store: one real order, one real signup, and the opt-out form on Your Privacy Choices.

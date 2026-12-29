@@ -4,43 +4,30 @@
   @param {boolean} [priority] - load right away
 {%- enddoc -%}
 {%- liquid
+  assign w = 958
+  assign r = 34
+  assign from = 958
+  assign to = 0
   case which
-    when 'hero'
+    when 'hero', '4'
       assign img = 'hero-cut'
-      assign label = 'Variable Muffler, side profile, with the actuator on the main pipe'
-      assign note = 'Simplified drawing. Sound: our 4" on a 6.7 Power Stroke.'
-      assign w = 958
+      assign label = '4" Variable Muffler, side profile, with the actuator on the main pipe'
+      assign note = 'Simplified drawing.'
       assign h = 377.34
       assign y = 298
       assign x = 639
-      assign r = 34
-      assign from = 958
-      assign to = 0
       assign loop = 'M 958 298 H 812 C 780 298 770 277 770 250 V 213 C 770 161 708 118 639 118 H 319 C 262 118 214 161 214 213 V 250 C 214 277 204 298 172 298 H 0'
-    when '4'
-      assign img = 'muffler-4-side'
-      assign label = '4" Variable Muffler, side profile'
-      assign note = 'Simplified drawing over the real 4" muffler.'
-      assign w = 890
-      assign h = 468
-      assign y = 370
-      assign x = 317
-      assign r = 46
-      assign from = 0
-      assign to = 890
-      assign loop = 'M 0 370 H 160 C 192 370 192 350 192 320 V 210 C 192 150 225 122 290 122 H 610 C 680 122 712 150 712 210 V 320 C 712 350 718 370 745 370 H 890'
+      if which == 'hero'
+        assign note = 'Sound: our 4" on a 6.7 Power Stroke.'
+      endif
     when '5'
-      assign img = 'muffler-5-side'
-      assign label = '5" Variable Muffler, side profile'
-      assign note = 'Simplified drawing over the real 5" muffler.'
-      assign w = 958
-      assign h = 497
-      assign y = 363
-      assign x = 390
-      assign r = 46
-      assign from = 0
-      assign to = 958
-      assign loop = 'M 0 363 H 205 C 238 363 238 340 238 305 V 200 C 238 142 270 115 330 115 H 650 C 712 115 742 142 742 200 V 305 C 742 340 748 363 780 363 H 958'
+      assign img = 'cut-5'
+      assign label = '5" Variable Muffler, side profile, with the actuator on the main pipe'
+      assign note = 'Simplified drawing.'
+      assign h = 385.33
+      assign y = 300
+      assign x = 648
+      assign loop = 'M 958 300 H 802 C 770 300 760 279 760 252 V 208 C 760 155 702 110 636 110 H 322 C 262 110 208 155 208 208 V 252 C 208 279 198 300 166 300 H 0'
   endcase
   assign hit = r | times: 2 | at_least: 80
   assign reach = r | times: 0.78
@@ -84,10 +71,10 @@
       <span class="when-closed">Closed: exhaust runs through the loop.</span>
       <span class="when-open">Open: exhaust goes straight through.</span>
     </span>
-    <span class="vdemo-tap stack" aria-hidden="true">
+    <span class="vdemo-tap stack wide-only" aria-hidden="true">
       <span class="when-closed">Press the valve to open it.</span>
       <span class="when-open">Press the valve to close it.</span>
     </span>
-    <span class="vdemo-note">{{ note }}</span>
+    <span class="vdemo-note wide-only">{{ note }}</span>
   </figcaption>
 </figure>

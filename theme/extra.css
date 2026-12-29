@@ -19,37 +19,6 @@
     display: none;
   }
 }
-/* The store decides how many photos there are, so the last one stretches to finish its row. */
-.product-photos {
-  display: grid;
-  gap: 1rem;
-  min-width: 0;
-}
-@media (min-width: 901px) {
-  .product-photos {
-    position: sticky;
-    top: 5.5rem;
-  }
-  .gallery {
-    position: static;
-  }
-  .gallery li:first-child:last-child,
-  .gallery li:nth-child(3n + 7):last-child {
-    grid-column: span 3;
-  }
-  .gallery li:nth-child(3n + 7):last-child {
-    aspect-ratio: 2;
-  }
-  .gallery li:nth-child(3n + 8):last-child {
-    position: relative;
-    grid-column: span 2;
-    aspect-ratio: auto;
-  }
-  .gallery li:nth-child(3n + 8):last-child img {
-    position: absolute;
-    inset: 0;
-  }
-}
 .buy-price-always {
   display: block !important;
 }
@@ -67,10 +36,6 @@
   background: var(--bg);
   color: var(--ink);
   font: inherit;
-}
-.size-photo {
-  width: 100%;
-  height: auto;
 }
 .search {
   display: flex;

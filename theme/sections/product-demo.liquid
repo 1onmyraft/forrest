@@ -1,24 +1,11 @@
-{%- liquid
-  assign known = product.handle | append: ' ' | append: product.title
-  assign size = ''
-  if known contains '4-variable-muffler' or known contains '4" Variable'
-    assign size = '4'
-  elsif known contains '5-variable-muffler' or known contains '5" Variable'
-    assign size = '5'
-  endif
--%}
-
-{%- if size != blank -%}
+{%- capture kind %}{% render 'product-kind', product: product %}{% endcapture -%}
+{%- if kind contains 'slip' -%}
+{%- assign size = kind | slice: 0 -%}
 <div class="container hero-grid">
   {% render 'valve-demo', which: size %}
   <div class="hero-side">
     <h2 class="display section-title">See the valve work</h2>
     {% render 'valve-switch' %}
-    <p class="lead">The switch in your cab drives a 12V actuator. Closed, exhaust runs through the muffler loop. Open, it goes straight through.</p>
-    <figure class="photo-note photo-bay">
-      {% render 'photo', name: 'valve-inside', alt: 'Looking down the main pipe at the butterfly plate the actuator turns', sizes: '(min-width: 1000px) 20rem, 60vw' %}
-      <figcaption>Inside the main pipe: the butterfly plate the actuator turns.</figcaption>
-    </figure>
   </div>
 </div>
 {%- endif -%}

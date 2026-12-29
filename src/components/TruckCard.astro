@@ -34,7 +34,7 @@ const { truck, heading: Heading = "h3", sizes = "(min-width: 1000px) 30vw, (min-
   <div class="truck-copy">
     <Heading>{truck.name}</Heading>
     <p class="truck-spec">{truck.spec}{truck.size ? `, ${truck.size}" muffler` : ""}</p>
-    <p class="muted">{truck.note}</p>
+    <p class="muted wide-only">{truck.note}</p>
     <p><a class="truck-link" href={`https://www.tiktok.com/@hmd.fabs/video/${truck.tiktok}`}>Full video on TikTok<span class="visually-hidden">: {truck.name}</span></a></p>
   </div>
 </article>

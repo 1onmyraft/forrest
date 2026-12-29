@@ -29,7 +29,7 @@ npm run launch-kit   # writes dist-launch/: hmd-theme.zip and START HERE.html
 
 `START HERE.html` has the steps in order, with a copy button for every policy and page that has to be pasted. Uploading doesn't touch the live site; publishing does, and publishing the old theme again undoes it.
 
-Confirm with HMD first: the trucks in `src/data/trucks.ts` and that their owners are fine with being shown; the four Instagram quotes; that 30" × 14" means length × height; which end of the muffler is the inlet (the drawings put it at the valve end).
+Confirm with HMD first: the trucks in `src/data/trucks.ts` and that their owners are fine with being shown; the four Instagram quotes; the height of the new mufflers (it isn't shown anywhere until they give it); which end of the muffler is the inlet (the drawings put it at the valve end).
 
 **Once the theme is published, Shopify is the source of truth.** Uploading a new zip creates a second theme and doesn't carry over anything changed in Customize.
 
@@ -43,7 +43,7 @@ How the theme is put together:
 | `theme/sections/main-page.liquid` | Picks the design for Hear it, Installation, About us, Contact and FAQ by the page's handle |
 | `theme/snippets/truck.liquid` | The trucks. A new one also needs its id in `theme/snippets/page-hear-it.liquid` |
 
-The 4" and 5" are recognized by their handle or title and get the valve drawing, specs and fitment notes. Any other product shows its photos, versions and description from Shopify.
+`theme/snippets/product-kind.liquid` recognizes HMD's products by title. The 4" and 5" slip-fit mufflers get the valve drawing, specs and fitment notes. Any other product shows its photos, versions and description from Shopify.
 
 ### Alternative: a separate site
 
@@ -69,19 +69,21 @@ Only if HMD ever wants the site off Shopify. Stock and prices then have to be ty
 - **Price change?** Change it in Shopify and in `src/data/catalog.ts`. Shopify always charges its own price.
 - **Policy change?** Change it in Shopify and in `src/data/policies/`, and update `policiesUpdated`.
 - **New truck?** Put a short `.mp4` in `public/media/trucks/`, a photo in `src/assets/trucks/`, and add an entry in `src/data/trucks.ts` with the start and end of the closed and open parts.
-- **Corner prompt.** `nudge` in `src/site.config.ts` sets how long it waits and how long it stays quiet.
+- **Email popup.** `popup.afterPages` in `src/site.config.ts`: how many pages someone scrolls through before it opens. Once per visit, never after they sign up.
+- **Coming next.** `upcoming` in `src/data/catalog.ts` lists the V-band mufflers and the intake horn kit. In the Shopify theme each one leaves that list when a product with that name is on the store.
 
 ## Where things live
 
 | File | What |
 |---|---|
-| `src/site.config.ts` | Every setting: announcement bar, default valve state, corner prompt, Shopify's address, install video, contact, social links |
+| `src/site.config.ts` | Every setting: announcement bar, default valve state, email popup, Shopify's address, install video, contact, social links |
 | `src/data/catalog.ts` | Both products: price, in stock or not, Shopify variant ID, specs, box contents, fitment, photos |
 | `src/data/trucks.ts` | Every truck people can hear, and where each clip is open or closed |
 | `src/components/Checkout.astro` | The step before Shopify, with the one required checkbox |
 | `src/data/policies/*.md` | The policy text, exactly as HMD wrote it |
 | `src/styles/colors.css` | Every color, for the valve closed and open |
-| `src/components/Notify.astro`, `Nudge.astro` | Email signup beside the product, and the corner prompt |
+| `src/components/Notify.astro`, `EmailPopup.astro` | Email signup beside the product, and the popup (timing in `src/scripts/email.ts`) |
+| `src/scripts/zoom.ts` | Full-screen product photos with zoom |
 | `src/data/content.ts` | Questions (answers come from the policies; swap in HMD's own FAQ when it arrives), install steps, tools, Instagram quotes, the electric-vs-vacuum table |
 | `src/components/ValveDemo.astro` | The product photo with the exhaust path traced over it |
 | `src/components/ValveSwitch.astro`, `src/scripts/valve.ts` | The switch and the quiet/loud state |

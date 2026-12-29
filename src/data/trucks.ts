@@ -8,8 +8,6 @@ import digRig from "../assets/trucks/dig-rig.jpg";
 import longhorn from "../assets/trucks/longhorn.jpg";
 import ram4 from "../assets/trucks/ram-4th-gen.jpg";
 import ram5 from "../assets/trucks/ram-5th-gen.jpg";
-import ram67 from "../assets/trucks/ram-6-7.jpg";
-import riverRam from "../assets/trucks/river-ram.jpg";
 import blueFord from "../assets/trucks/blue-super-duty.jpg";
 
 export type Engine = "powerstroke" | "cummins" | "duramax";
@@ -90,9 +88,9 @@ export const trucks: Truck[] = [
   },
   {
     id: "ram-4th-gen",
-    name: "Fourth-gen Ram",
+    name: "Bubba Truck",
     engine: "cummins",
-    spec: "Cummins",
+    spec: "Ram, Cummins",
     size: 4,
     note: "Customer install. He wanted the switch in the console, so that's where it went.",
     poster: ram4,
@@ -131,35 +129,6 @@ export const trucks: Truck[] = [
     cuts: [
       { label: "Closed", valve: "closed", start: 4.15, end: 6.4 },
       { label: "Open", valve: "open", start: 0.3, end: 3.8 },
-    ],
-  },
-  {
-    id: "river-ram",
-    name: "River truck",
-    engine: "cummins",
-    spec: "Ram, Cummins",
-    note: "April 2025, still testing. Backing a boat down to the water.",
-    poster: riverRam,
-    alt: "Black Ram on a sandy river bank with a boat trailer",
-    tiktok: "7496530895369800990",
-    cuts: [
-      { label: "Closed", valve: "closed", start: 4.15, end: 6.4 },
-      { label: "Open", valve: "open", start: 0.05, end: 3.8 },
-    ],
-  },
-  {
-    id: "ram-6-7",
-    name: "White Ram 6.7",
-    engine: "cummins",
-    spec: "Second-gen swapped 6.7 Cummins",
-    size: 5,
-    note: "5\" muffler, first open and then closed up.",
-    poster: ram67,
-    alt: "Rear corner and exhaust tip of a white Ram on gravel",
-    tiktok: "7654251935423384863",
-    cuts: [
-      { label: "Closed", valve: "closed", start: 6.3, end: 9.3 },
-      { label: "Open", valve: "open", start: 0.2, end: 5.8 },
     ],
   },
   {

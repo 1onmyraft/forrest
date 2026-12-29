@@ -19,6 +19,8 @@ async function newPage({ width = 1280, blockStorage = false, reducedMotion = fal
   await page.setRequestInterception(true);
   page.on("request", (r) => (r.url().startsWith(BASE) || r.url().startsWith("data:") ? r.continue() : (blocked.push(r.url()), r.abort())));
   page.on("pageerror", (e) => errors.push(e.message));
+  // The email popup has its own test below; every other visitor here has already signed up.
+  if (!blockStorage) await page.evaluateOnNewDocument(() => { try { localStorage.setItem("hmd-signed-up", "1"); } catch {} });
   if (blockStorage) {
     await page.evaluateOnNewDocument(() => {
       Object.defineProperty(window, "localStorage", { get() { throw new DOMException("blocked", "SecurityError"); } });
@@ -59,8 +61,7 @@ assert.equal(await mode(page), "open");
 assert.equal(await checked(page, "#hero-switch"), "true");
 assert.equal(await page.$(".site-header [data-valve-switch]"), null, "no switch in the header");
 await sleep(600);
-const stretch = (sel) => page.$eval(sel, (e) => parseFloat(getComputedStyle(e).fontStretch));
-assert.ok((await stretch(".hero-title .line-loud")) > (await stretch(".hero-title .line-quiet")));
+assert.equal(await page.$eval(".hero-title", (e) => parseFloat(getComputedStyle(e).fontStretch)), 125);
 assert.equal(await page.$eval(".vdemo .route-straight", (e) => getComputedStyle(e).opacity), "1");
 assert.equal(await page.$eval(".vdemo .route-loop", (e) => getComputedStyle(e).opacity), "0");
 step("hero switch opens the valve, reroutes flow and widens type");
@@ -201,31 +202,81 @@ assert.match(await page.$eval("[data-youtube] iframe", (f) => f.src), /^https:\/
 step("YouTube loads only after a click");
 await page.close();
 
-// 6. The corner prompt: never on arrival, only after time and scrolling, and it stays gone once closed.
+// 6. Product photos open full screen: zoom on the spot pressed, next and previous, Escape returns to the page.
+page = await newPage();
+await page.goto(BASE + "/products/new-4-variable-muffler", { waitUntil: "networkidle0" });
+const photos = await page.$$eval("[data-zoom]", (b) => b.length);
+await page.click(".gallery li:nth-child(2) button");
+assert.equal(await page.$eval("[data-count]", (e) => e.textContent), `2 of ${photos}`);
+const imgWidth = () => page.$eval(".zoom img", (i) => i.getBoundingClientRect().width);
+await sleep(300);
+const fit = await imgWidth();
+await page.mouse.click(900, 400);
+assert.ok((await imgWidth()) > fit * 2, "a click zooms in");
+const scrolled = () => page.$eval("[data-stage]", (e) => e.scrollLeft);
+const from = await scrolled();
+await page.mouse.move(900, 400);
+await page.mouse.down();
+await page.mouse.move(700, 400, { steps: 4 });
+await page.mouse.up();
+assert.ok((await scrolled()) > from + 150, "dragging moves a zoomed photo");
+assert.ok((await imgWidth()) > fit * 2, "dragging doesn't zoom out");
+await page.click("[data-in]");
+assert.ok(Math.abs((await imgWidth()) - fit) < 2);
+await page.keyboard.press("ArrowRight");
+assert.equal(await page.$eval("[data-count]", (e) => e.textContent), `3 of ${photos}`);
+await page.click('[data-go="-1"]');
+await page.keyboard.press("Escape");
+assert.equal(await page.$eval(".zoom", (d) => d.open), false);
+assert.equal(await page.evaluate(() => [...document.querySelectorAll("[data-zoom]")].indexOf(document.activeElement)), 1);
+await page.close();
+step(`${photos} product photos open full screen, zoom where pressed, drag, and step with arrows`);
+
+// 7. The email popup: only after scrolling through two pages, once per visit, again on the next visit, never after signing up.
 const ctx = await browser.createBrowserContext();
 page = await ctx.newPage();
 await page.setViewport({ width: 390, height: 844 });
-const nudgeHidden = () => page.$eval("[data-nudge]", (n) => n.hidden);
-await page.goto(BASE + "/", { waitUntil: "domcontentloaded" });
-await page.evaluate(() => scrollTo(0, 2400));
-await sleep(3000);
-assert.equal(await nudgeHidden(), true);
-await page.evaluate(() => scrollTo(0, 0));
-await sleep(14000);
-assert.equal(await nudgeHidden(), true, "time alone must not open it");
-await page.evaluate(() => scrollTo(0, 2400));
-await page.waitForFunction(() => !document.querySelector("[data-nudge]").hidden, { timeout: 4000 });
-assert.equal(await page.evaluate(() => !!document.activeElement.closest(".nudge")), false);
-await page.click("[data-nudge-close]");
-assert.equal(await nudgeHidden(), true);
-await page.reload({ waitUntil: "domcontentloaded" });
-await page.evaluate(() => scrollTo(0, 2400));
-await sleep(17000);
-assert.equal(await nudgeHidden(), true);
+const popupOpen = () => page.$eval("[data-popup]", (d) => d.open);
+const readPage = async (path) => {
+  await page.goto(BASE + path, { waitUntil: "load" });
+  await page.evaluate(() => scrollTo({ top: 1600, behavior: "instant" }));
+  await sleep(500);
+};
+await page.goto(BASE + "/", { waitUntil: "load" });
+await sleep(1500);
+assert.equal(await popupOpen(), false, "never on arrival");
+await readPage("/");
+await readPage("/");
+assert.equal(await popupOpen(), false, "the same page twice is one page");
+await page.goto(BASE + "/pages/hear-it", { waitUntil: "load" });
+await sleep(800);
+assert.equal(await popupOpen(), false, "not before the second page is scrolled");
+await readPage("/pages/hear-it");
+assert.equal(await popupOpen(), true);
+assert.deepEqual(await page.$$eval("[data-popup] input:not([type=hidden])", (i) => i.map((x) => x.name)), ["contact[first_name]", "contact[email]"]);
+await page.click(".popup-no");
+assert.equal(await popupOpen(), false);
+await readPage("/collections/all");
+assert.equal(await popupOpen(), false, "once per visit");
+const nextVisit = () => page.evaluate(() => { const v = JSON.parse(localStorage.getItem("hmd-visit")); localStorage.setItem("hmd-visit", JSON.stringify({ ...v, last: Date.now() - 31 * 60e3 })); });
+await nextVisit();
+await readPage("/");
+assert.equal(await popupOpen(), false);
+await readPage("/collections/all");
+assert.equal(await popupOpen(), true, "again on the next visit");
+await page.$eval("[data-popup] form", (f) => f.addEventListener("submit", (e) => e.preventDefault()));
+await page.type("[data-popup] [name='contact[first_name]']", "Test");
+await page.type("[data-popup] [name='contact[email]']", "test@example.com");
+await page.click("[data-popup] button[type=submit]");
+await nextVisit();
+await readPage("/");
+await readPage("/collections/all");
+await readPage("/pages/hear-it");
+assert.equal(await popupOpen(), false, "never after signing up");
 await ctx.close();
-step("corner prompt waits for 15 seconds and real scrolling, never takes focus, and stays closed");
+step("email popup: after two scrolled pages, once per visit, back next visit, gone for good after signing up");
 
-// 7. Phones: no horizontal overflow at 320 or 390 in either mode; menu opens and Escape closes it.
+// 8. Phones: no horizontal overflow at 320 or 390 in either mode; menu opens and Escape closes it.
 for (const width of [320, 360, 390]) {
   page = await newPage({ width });
   for (const m of ["closed", "open"]) {
@@ -254,7 +305,7 @@ page = await newPage({ width: 390 });
 await page.goto(BASE + "/products/new-4-variable-muffler", { waitUntil: "networkidle0" });
 const bar = () => page.$eval("[data-buybar]", (b) => b.checkVisibility());
 assert.equal(await bar(), false);
-await page.evaluate(() => scrollTo(0, 2600));
+await page.evaluate(() => scrollTo(0, 2000));
 await sleep(200);
 assert.equal(await bar(), true);
 assert.match(await page.$eval("[data-buybar] p", (p) => p.textContent), /\$499\.99/);
@@ -301,10 +352,17 @@ for (const path of ["/", "/collections/all", "/products/new-4-variable-muffler",
   assert.doesNotMatch(text, /pre-?order/i, path);
   assert.doesNotMatch(text, /street.legal|legal (for|on|in) |emissions|smog|CARB\b/i, path);
 }
+// The old muffler's numbers and the retired headline are gone for good.
+for (const path of ["/", "/collections/all", "/products/new-4-variable-muffler", "/products/new-5-variable-muffler", "/pages/hear-it"]) {
+  await page.goto(BASE + path, { waitUntil: "domcontentloaded" });
+  const text = await page.$eval("body", (b) => b.textContent);
+  assert.doesNotMatch(text, /14"|25"|to scale|shorter end|loud when you want it|River truck|White Ram 6\.7|Fourth-gen Ram/i, path);
+  if (path.includes("/products/")) assert.match(text, /30"/, path);
+}
 step("no pre-order, road-legality or emissions wording outside the policies");
 await page.close();
 
-// 8. Storage blocked: the switch still works, no errors.
+// 9. Storage blocked: the switch still works, no errors.
 page = await newPage({ blockStorage: true });
 await page.goto(BASE + "/", { waitUntil: "networkidle0" });
 await page.click("#hero-switch");
@@ -312,7 +370,7 @@ assert.equal(await mode(page), "open");
 step("blocked storage: switch still works");
 await page.close();
 
-// 9. Reduced motion: flow stops, state still changes.
+// 10. Reduced motion: flow stops, state still changes.
 page = await newPage({ reducedMotion: true });
 await page.goto(BASE + "/", { waitUntil: "networkidle0" });
 assert.equal(await page.$eval(".route-flow", (e) => getComputedStyle(e).animationName), "none");
@@ -320,7 +378,7 @@ await page.click("#hero-switch");
 assert.equal(await mode(page), "open");
 step("reduced motion: no flow animation, switch still changes state");
 
-// 10. Every internal link resolves; unknown URLs 404.
+// 11. Every internal link resolves; unknown URLs 404.
 // Absolute URLs, so links that already carry a base path (/forrest/...) aren't prefixed twice.
 const paths = new Set([BASE + "/"]);
 const seen = new Set();

@@ -24,10 +24,6 @@
       "type": "built",
       "settings": {}
     },
-    "versus": {
-      "type": "versus",
-      "settings": {}
-    },
     "install-short": {
       "type": "install-short",
       "settings": {}
@@ -72,10 +68,6 @@
         "q4"
       ]
     },
-    "questions": {
-      "type": "questions",
-      "settings": {}
-    },
     "closing": {
       "type": "closing",
       "settings": {}
@@ -88,10 +80,8 @@
     "parts",
     "story",
     "built",
-    "versus",
     "install-short",
     "quotes",
-    "questions",
     "closing"
   ]
 }

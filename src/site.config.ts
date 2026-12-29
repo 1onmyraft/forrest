@@ -27,8 +27,8 @@ export const site = {
   installVideoId: "hm-bLks5KKE",
   /** The orange bar at the top of every page. Set to "" to hide it. */
   announcement: "In stock. Ships in 2–5 business days.",
-  /** The corner email prompt: seconds before it may appear, and days it stays quiet after showing once. */
-  nudge: { minSeconds: 15, quietDays: 60 },
+  /** The email popup opens after someone has scrolled through this many pages, once per visit. Never after they've signed up. */
+  popup: { afterPages: 2 },
   shipsTo: "the US and Canada",
   /** Word for word from the Terms of Service, section 2. Shown in the footer and at checkout. */
   legalUse: "Our variable exhaust mufflers are sold for off-highway, closed-course and competition use only. They are not intended for use on vehicles operated on public roads.",

@@ -1,7 +1,7 @@
 <div class="container">
   <div class="section-head">
     <h2 class="display section-title">{{ section.settings.title }}</h2>
-    <p class="lead">{{ section.settings.text }}</p>
+    {%- if section.settings.text != blank %}<p class="lead">{{ section.settings.text }}</p>{% endif -%}
   </div>
   <ol class="parts">
     <li class="part">
@@ -37,8 +37,7 @@
     {
       "type": "text",
       "id": "text",
-      "label": "Text",
-      "default": "Three parts do the work, and all three come in the box."
+      "label": "Text"
     },
     {
       "type": "text",
@@ -50,7 +49,7 @@
       "type": "textarea",
       "id": "text_1",
       "label": "Part 1 text",
-      "default": "An illuminated 12V switch mounts in your cab. A braided, heat- and water-resistant harness with a 5A fuse runs it to the valve."
+      "default": "Mounts in your cab. The harness is included."
     },
     {
       "type": "text",
@@ -62,7 +61,7 @@
       "type": "textarea",
       "id": "text_2",
       "label": "Part 2 text",
-      "default": "A 12V electric actuator turns a butterfly plate inside the main pipe. There's no vacuum pump box to mount and no key fob to lose."
+      "default": "12V electric. Turns a plate inside the pipe."
     },
     {
       "type": "text",
@@ -74,7 +73,7 @@
       "type": "textarea",
       "id": "text_3",
       "label": "Part 3 text",
-      "default": "Closed, exhaust runs through the muffler loop for a quieter note. Open, it goes straight through for a deeper one."
+      "default": "Closed, exhaust goes through it. Open, it goes straight."
     }
   ],
   "presets": [

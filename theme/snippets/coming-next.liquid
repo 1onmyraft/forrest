@@ -1,0 +1,25 @@
+{%- comment -%}
+  Products HMD has made but not put on the store yet. Each one disappears from here by itself once a product with
+  "V-band" and its size, or "horn", in the title is on the store.
+{%- endcomment -%}
+{%- capture have %}{% for p in collections.all.products %}{% render 'product-kind', product: p %},{% endfor %}{% endcapture -%}
+{%- assign soon = '4-vband|vband-4|4" V-band Muffler|V-band ends and clamps instead of slip-fit.;5-vband|vband-5|5" V-band Muffler|V-band ends and clamps instead of slip-fit.;horn|horn|Intake Horn Kit|Horn, plate, gaskets and hardware.' | split: ';' -%}
+{%- capture items -%}
+  {%- for one in soon -%}
+    {%- assign b = one | split: '|' -%}
+    {%- unless have contains b[0] -%}
+      <li>
+        <div class="next-photo bay">{% render 'photo', name: b[1], alt: b[2], sizes: '(min-width: 760px) 30vw, 8rem' %}</div>
+        <h3>{{ b[2] }}</h3>
+        <p class="muted">{{ b[3] }}</p>
+      </li>
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if items != blank -%}
+  <div class="next" id="next">
+    <h2 class="display">Coming next</h2>
+    <ul class="next-list">{{ items }}</ul>
+    <p><a class="text-link" href="#signup">Email me when they're out {% render 'icon', name: 'arrow-right', px: 18 %}</a></p>
+  </div>
+{%- endif -%}

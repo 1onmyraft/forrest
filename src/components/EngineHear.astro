@@ -19,7 +19,7 @@ const first = (picks.find((p) => p.truck.cuts.length > 1 && (!size || p.truck.si
   <div class="container band-grid">
     <div class="band-copy">
       <h2 class="display section-title" id="hear-title">Wanna hear it on your engine?</h2>
-      <p>Pick what you run. Real trucks, straight from our videos. Turn it up.</p>
+      <p>Real trucks, straight from our videos.</p>
       <div class="engine-pick" role="group" aria-label="Your engine">
         {picks.map((p) => <button type="button" data-pick={p.id} aria-pressed={p.id === first ? "true" : "false"}>{p.label}</button>)}
       </div>

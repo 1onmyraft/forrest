@@ -1,0 +1,20 @@
+---
+// The email popup. src/scripts/email.ts decides when: after a couple of pages, once per visit, never on arrival.
+import EmailForm from "./EmailForm.astro";
+import Icon from "./Icon.astro";
+import { site } from "../site.config";
+---
+
+{
+  site.newsletterAction && (
+    <dialog class="popup" data-popup data-pages={site.popup.afterPages} aria-labelledby="popup-title">
+      <button class="icon-button popup-close" type="button" data-popup-close aria-label="Close">
+        <Icon name="close" size={24} />
+      </button>
+      <h2 class="display" id="popup-title" tabindex="-1" autofocus>New parts, first</h2>
+      <p>V-band mufflers and an intake horn kit are next. Want an email when they're out?</p>
+      <EmailForm id="popup" tags={["new-parts"]} button="Email me" />
+      <button class="popup-no" type="button" data-popup-close>No thanks</button>
+    </dialog>
+  )
+}

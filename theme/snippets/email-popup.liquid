@@ -1,0 +1,11 @@
+{%- comment -%}
+  The email popup. It opens after someone has scrolled through a couple of pages, once per visit, never on arrival, and
+  never again after they've signed up.
+{%- endcomment -%}
+<dialog class="popup" data-popup data-pages="{{ settings.popup_pages }}" aria-labelledby="popup-title">
+  <button class="icon-button popup-close" type="button" data-popup-close aria-label="Close">{% render 'icon', name: 'close', px: 24 %}</button>
+  <h2 class="display" id="popup-title" tabindex="-1" autofocus>{{ settings.popup_title }}</h2>
+  <p>{{ settings.popup_text }}</p>
+  {% render 'email-form', id: 'popup', tags: 'new-parts', button: 'Email me' %}
+  <button class="popup-no" type="button" data-popup-close>No thanks</button>
+</dialog>
