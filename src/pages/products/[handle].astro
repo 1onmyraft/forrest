@@ -115,7 +115,7 @@ const schema = [
       <p><a class="hear-link" href="#hear"><Icon name="sound" />Wanna hear it on your engine?</a></p>
       <dl class="keys">
         <div><dt>Pipe size</dt><dd>{product.size}" OD</dd></div>
-        <div><dt>Length</dt><dd class="num">{product.length}"</dd></div>
+        <div><dt>Length × height</dt><dd class="num">{product.length} × {product.height}"</dd></div>
         <div><dt>Valve</dt><dd>12V electric</dd></div>
         <div><dt>Steel</dt><dd>304 stainless</dd></div>
       </dl>
@@ -179,7 +179,7 @@ const schema = [
           <p><a class="text-link" href={link("/pages/contact")}>Ask us about fitment <Icon name="arrow-right" size={18} /></a></p>
           <ul class="check-list">
             <li><Icon name="check" />Your exhaust pipe is {product.size}" outside diameter. Wrap a tape measure around it: about {(product.size * Math.PI).toFixed(1)}" around means {product.size}" OD.</li>
-            <li><Icon name="check" />There's a straight run under the truck for a {product.length}" muffler.</li>
+            <li><Icon name="check" />There's room under the truck for a muffler {product.length}" long and {product.height}" tall.</li>
             <li><Icon name="check" />The actuator can face up and stay reachable, not hang down or sit against the frame.</li>
             <li><Icon name="check" />You have a switched 12V source and a spot for the switch you can reach without looking.</li>
           </ul>

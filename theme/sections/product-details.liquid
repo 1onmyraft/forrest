@@ -3,8 +3,10 @@
   {%- liquid
     assign size = kind | slice: 0
     assign around = '12.6'
+    assign height = '11'
     if size == '5'
       assign around = '15.7'
+      assign height = '12'
     endif
   -%}
   <div class="container detail-grid">
@@ -19,6 +21,7 @@
 <tr><th scope="row">Construction</th><td class="num">Fully TIG-welded, back purged</td></tr>
 <tr><th scope="row">Inlet / outlet</th><td class="num">{{ size }}" OD</td></tr>
 <tr><th scope="row">Length</th><td class="num">30"</td></tr>
+<tr><th scope="row">Height</th><td class="num">{{ height }}"</td></tr>
 <tr><th scope="row">Valve</th><td class="num">12V electronically actuated</td></tr>
 <tr><th scope="row">Control</th><td class="num">Illuminated 12V switch (included)</td></tr>
 <tr><th scope="row">Electrical</th><td class="num">5A fused harness (included)</td></tr>
@@ -48,7 +51,7 @@
 <p><a class="text-link" href="{{ pages.contact.url | default: '/pages/contact' }}">Ask us about fitment {% render 'icon', name: 'arrow-right', px: 18 %}</a></p>
 <ul class="check-list">
       <li>{% render 'icon', name: 'check' %}Your exhaust pipe is {{ size }}" outside diameter. Wrap a tape measure around it: about {{ around }}" around means {{ size }}" OD.</li>
-      <li>{% render 'icon', name: 'check' %}There's a straight run under the truck for a 30" muffler.</li>
+      <li>{% render 'icon', name: 'check' %}There's room under the truck for a muffler 30" long and {{ height }}" tall.</li>
       <li>{% render 'icon', name: 'check' %}The actuator can face up and stay reachable, not hang down or sit against the frame.</li>
       <li>{% render 'icon', name: 'check' %}You have a switched 12V source and a spot for the switch you can reach without looking.</li>
 </ul>

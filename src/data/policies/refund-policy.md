@@ -43,7 +43,7 @@ Due to the nature of automotive parts, the following cannot be returned:
 
 - installed or test-fitted products;
 - custom or special-order items;
-- modified or welded products;
+- products that have been modified, or welded by the customer or anyone other than HMD Performance (the factory welds on our products don't count);
 - sale or clearance items;
 - gift cards.
 

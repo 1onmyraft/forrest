@@ -3,7 +3,7 @@
   "V-band" and its size, or "horn", in the title is on the store.
 {%- endcomment -%}
 {%- capture have %}{% for p in collections.all.products %}{% render 'product-kind', product: p %},{% endfor %}{% endcapture -%}
-{%- assign soon = '4-vband|vband-4|4" V-band Muffler|V-band ends and clamps instead of slip-fit.;5-vband|vband-5|5" V-band Muffler|V-band ends and clamps instead of slip-fit.;horn|horn|Intake Horn Kit|Horn, plate, gaskets and hardware.' | split: ';' -%}
+{%- assign soon = '4-vband|vband-4|4" V-band Muffler|V-band ends and clamps instead of slip-fit. 11" tall.;5-vband|vband-5|5" V-band Muffler|V-band ends and clamps instead of slip-fit. 12" tall.;horn|horn|Intake Horn Kit|Horn, plate, gaskets and hardware.' | split: ';' -%}
 {%- capture items -%}
   {%- for one in soon -%}
     {%- assign b = one | split: '|' -%}

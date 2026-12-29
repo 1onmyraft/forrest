@@ -94,9 +94,14 @@
     {%- if kind contains 'slip' -%}
       <dl class="keys">
         <div><dt>Pipe size</dt><dd>{{ size }}" OD</dd></div>
-        <div><dt>Length</dt><dd class="num">30"</dd></div>
+        <div><dt>Length × height</dt><dd class="num">30 × {% if size == '4' %}11{% else %}12{% endif %}"</dd></div>
         <div><dt>Valve</dt><dd>12V electric</dd></div>
         <div><dt>Steel</dt><dd>304 stainless</dd></div>
+      </dl>
+    {%- elsif size != blank -%}
+      <dl class="keys">
+        <div><dt>Pipe size</dt><dd>{{ size }}"</dd></div>
+        <div><dt>Height</dt><dd class="num">{% if size == '4' %}11{% else %}12{% endif %}"</dd></div>
       </dl>
     {%- endif -%}
     {%- if product.available %}{% render 'notify', product: product, size: size %}{% endif -%}

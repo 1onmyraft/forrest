@@ -62,8 +62,9 @@ export interface Product {
   /** Set to false when it sells out: the buy button is replaced by "Email me when it's back". */
   available: boolean;
   shipping: string;
-  /** Inches, end to end. HMD hasn't confirmed the height of the new version, so it isn't shown anywhere. */
+  /** Inches, end to end and bottom to top. */
   length: number;
+  height: number;
   summary: string;
   features: string[];
   specs: [string, string][];
@@ -74,11 +75,12 @@ export interface Product {
   cutout: Figure;
 }
 
-const sharedSpecs = (size: number, length: number): [string, string][] => [
+const sharedSpecs = (size: number, length: number, height: number): [string, string][] => [
   ["Material", "304 stainless steel"],
   ["Construction", "Fully TIG-welded, back purged"],
   ["Inlet / outlet", `${size}" OD`],
   ["Length", `${length}"`],
+  ["Height", `${height}"`],
   ["Valve", "12V electronically actuated"],
   ["Control", "Illuminated 12V switch (included)"],
   ["Electrical", "5A fused harness (included)"],
@@ -116,9 +118,10 @@ export const products: Product[] = [
     available: true,
     shipping: SHIPPING,
     length: 30,
+    height: 11,
     summary: 'For 4" diesel exhaust. A switch in the cab opens and closes the valve.',
     features: features(4),
-    specs: sharedSpecs(4, 30),
+    specs: sharedSpecs(4, 30, 11),
     inBox: inBox(4),
     fitment:
       "Works with most 4\" diesel exhaust setups. Installation may require cutting existing exhaust and clamping or welding into place. If you're unsure about fitment for your truck, message us before ordering.",
@@ -156,9 +159,10 @@ export const products: Product[] = [
     available: true,
     shipping: SHIPPING,
     length: 30,
+    height: 12,
     summary: 'For 5" diesel exhaust, with a full 5" high-flow valve. A switch in the cab opens and closes it.',
     features: features(5),
-    specs: [["Valve size", '5" high-flow internal valve'], ...sharedSpecs(5, 30)],
+    specs: [["Valve size", '5" high-flow internal valve'], ...sharedSpecs(5, 30, 12)],
     inBox: inBox(5),
     fitment:
       "Fits most 5\" diesel exhaust setups. Installation may require cutting existing exhaust and clamping or welding into place. If you're unsure about fitment for your truck, message us before ordering.",
@@ -191,8 +195,8 @@ export const products: Product[] = [
 
 /** Made and photographed, but not on the store yet. No price or fitment here until HMD gives them. */
 export const upcoming: (Photo & { id: string; name: string; note: string })[] = [
-  { id: "vband-4", name: '4" V-band Muffler', note: "V-band ends and clamps instead of slip-fit.", src: vband4, alt: '4" Variable Muffler with V-band ends' },
-  { id: "vband-5", name: '5" V-band Muffler', note: "V-band ends and clamps instead of slip-fit.", src: vband5, alt: '5" Variable Muffler with V-band ends' },
+  { id: "vband-4", name: '4" V-band Muffler', note: 'V-band ends and clamps instead of slip-fit. 11" tall.', src: vband4, alt: '4" Variable Muffler with V-band ends' },
+  { id: "vband-5", name: '5" V-band Muffler', note: 'V-band ends and clamps instead of slip-fit. 12" tall.', src: vband5, alt: '5" Variable Muffler with V-band ends' },
   { id: "horn", name: "Intake Horn Kit", note: "Horn, plate, gaskets and hardware.", src: horn, alt: "Intake horn with the HMD logo engraved on it" },
 ];
 

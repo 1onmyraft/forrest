@@ -29,7 +29,7 @@ npm run launch-kit   # writes dist-launch/: hmd-theme.zip and START HERE.html
 
 `START HERE.html` has the steps in order, with a copy button for every policy and page that has to be pasted. Uploading doesn't touch the live site; publishing does, and publishing the old theme again undoes it.
 
-Confirm with HMD first: the trucks in `src/data/trucks.ts` and that their owners are fine with being shown; the four Instagram quotes; the height of the new mufflers (it isn't shown anywhere until they give it); which end of the muffler is the inlet (the drawings put it at the valve end).
+Confirm with HMD first: the trucks in `src/data/trucks.ts` and that their owners are fine with being shown; the four Instagram quotes; which end of the muffler is the inlet (the drawings put it at the valve end).
 
 **Once the theme is published, Shopify is the source of truth.** Uploading a new zip creates a second theme and doesn't carry over anything changed in Customize.
 

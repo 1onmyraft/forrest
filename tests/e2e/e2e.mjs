@@ -369,7 +369,7 @@ for (const path of ["/", "/collections/all", "/products/new-4-variable-muffler",
   await page.goto(BASE + path, { waitUntil: "domcontentloaded" });
   const text = await page.$eval("body", (b) => b.textContent);
   assert.doesNotMatch(text, /14"|25"|to scale|shorter end|River truck|White Ram 6\.7|Fourth-gen Ram/i, path);
-  if (path.includes("/products/")) assert.match(text, /30"/, path);
+  if (path.includes("/products/")) assert.match(text, path.includes("4-variable") ? /30 × 11"/ : /30 × 12"/, path);
 }
 step("no pre-order, road-legality or emissions wording outside the policies");
 await page.close();

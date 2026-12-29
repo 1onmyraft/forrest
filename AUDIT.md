@@ -141,12 +141,12 @@ New: orange as the only accent, in-stock wording, and the launch settings. The s
 2. **Live checkout.** The pre-order links are built and unit-tested against HMD's real variant IDs, but no cart link was opened, so nothing was added to HMD's store.
 3. **Emails.** The forms post to Shopify's customer endpoint; none was submitted, to avoid creating a real subscriber. Shopify may show its own captcha page after submitting.
 4. **How it sounds.** Clips were cut by HMD's captions and by measuring the audio; nobody has listened to them on phone speakers. YouTube playback itself wasn't tested (external requests were blocked).
-5. **Height.** Both mufflers are 30" long; HMD hasn't given the new version's height.
+5. **Size.** Settled by HMD: both mufflers are 30" long; 4" versions are 11" tall, 5" versions 12".
 6. **Legal.** The off-highway wording is HMD's own, unchanged. No one checked it for any state.
 
 ### HMD's changes, on the site and the Shopify theme (December 28, 2026)
 
-Both mufflers are 30" long and no height is shown. Old-muffler photos are gone. Five products: two for sale, three under "Coming next". Seven trucks. Headline in one font, far less text on phones, product photos that zoom, and the email popup.
+Both mufflers are 30" long; the 4" is 11" tall, the 5" is 12". Old-muffler photos are gone. Five products: two for sale, three under "Coming next". Seven trucks. Headline in one font, far less text on phones, product photos that zoom, and the email popup.
 
 The theme was tested on a local stand-in for Shopify with the store's real product data, not on the store itself.
 
