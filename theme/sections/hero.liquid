@@ -1,5 +1,5 @@
 <div class="hero container">
-  <h1 class="hero-title display"><span>{{ section.settings.line_1 }}</span> <span class="hero-accent">{{ section.settings.line_2 }}</span></h1>
+  <h1 class="hero-title display"><span class="line-loud">{{ section.settings.line_1 }}</span> <span class="line-quiet">{{ section.settings.line_2 }}</span></h1>
   <p class="hero-sub">{{ section.settings.text }}</p>
   <div class="hero-grid">
     {% render 'valve-demo', which: 'hero', priority: true %}
@@ -25,14 +25,14 @@
     {
       "type": "text",
       "id": "line_1",
-      "label": "Headline, first line",
-      "default": "Your exhaust,"
+      "label": "Headline, orange when the valve is open",
+      "default": "Loud when you want it."
     },
     {
       "type": "text",
       "id": "line_2",
-      "label": "Headline, orange line",
-      "default": "on a switch."
+      "label": "Headline, orange when the valve is closed",
+      "default": "Quiet when you need it."
     },
     {
       "type": "textarea",

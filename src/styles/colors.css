@@ -25,6 +25,9 @@
   --band: #1b1c1d;
   --band-ink: #f4f3ee;
   --band-title: #ff5b1f;
+  /* The home headline: the half that's true right now is orange. */
+  --loud: #f4f3ee;
+  --quiet: #ff6e38;
 }
 
 [data-mode="open"] {
@@ -49,4 +52,6 @@
   --band: #ff5b1f;
   --band-ink: #150c06;
   --band-title: #150c06;
+  --loud: #ff5b1f;
+  --quiet: #f6f4ea;
 }

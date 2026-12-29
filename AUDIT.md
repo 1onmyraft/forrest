@@ -146,7 +146,7 @@ New: orange as the only accent, in-stock wording, and the launch settings. The s
 
 ### HMD's changes, on the site and the Shopify theme (December 28, 2026)
 
-Both mufflers are 30" long and no height is shown. Old-muffler photos are gone. Five products: two for sale, three under "Coming next". Seven trucks. New headline, far less text on phones, product photos that zoom, and the email popup.
+Both mufflers are 30" long and no height is shown. Old-muffler photos are gone. Five products: two for sale, three under "Coming next". Seven trucks. Headline in one font, far less text on phones, product photos that zoom, and the email popup.
 
 The theme was tested on a local stand-in for Shopify with the store's real product data, not on the store itself.
 

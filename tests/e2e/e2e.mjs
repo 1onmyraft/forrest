@@ -56,15 +56,27 @@ let page = await newPage();
 await page.goto(BASE + "/", { waitUntil: "networkidle0" });
 assert.equal(await mode(page), "closed");
 assert.equal(await checked(page, "#hero-switch"), "false");
-await page.click("#hero-switch");
+const look = () => page.evaluate(() => { const c = (q) => getComputedStyle(document.querySelector(q)); return { loud: c(".line-loud").color, quiet: c(".line-quiet").color, font: [c(".hero-title").font, c(".hero-title").fontStretch, c(".section-title").fontStretch].join(), height: document.querySelector(".hero-title").offsetHeight }; });
+const shut = await look();
+// The valve, the exhaust and the colors must move together, not snap: catch them all part-way.
+const midway = await page.evaluate(async () => {
+  const read = () => { const c = (q) => getComputedStyle(document.querySelector(q)); return { plate: c(".valve-plate").transform, route: c(".route-loop").opacity, bg: c("body").backgroundColor, headline: c(".line-loud").color }; };
+  const seen = [];
+  document.querySelector("#hero-switch").click();
+  const t = performance.now();
+  while (performance.now() - t < 600) { await new Promise(requestAnimationFrame); seen.push(read()); }
+  return Object.fromEntries(["plate", "route", "bg", "headline"].map((k) => [k, new Set(seen.map((x) => x[k])).size]));
+});
+for (const [what, steps] of Object.entries(midway)) assert.ok(steps > 4, `${what} snapped: ${steps} steps`);
 assert.equal(await mode(page), "open");
 assert.equal(await checked(page, "#hero-switch"), "true");
 assert.equal(await page.$(".site-header [data-valve-switch]"), null, "no switch in the header");
 await sleep(600);
-assert.equal(await page.$eval(".hero-title", (e) => parseFloat(getComputedStyle(e).fontStretch)), 125);
+const wide = await look();
+assert.deepEqual([wide.loud, wide.quiet === shut.quiet, wide.font, wide.height], ["rgb(255, 91, 31)", false, shut.font, shut.height], "only the headline's colors change");
 assert.equal(await page.$eval(".vdemo .route-straight", (e) => getComputedStyle(e).opacity), "1");
 assert.equal(await page.$eval(".vdemo .route-loop", (e) => getComputedStyle(e).opacity), "0");
-step("hero switch opens the valve, reroutes flow and widens type");
+step("hero switch opens the valve: plate, exhaust and colors move together, and the type stays put");
 
 await page.reload({ waitUntil: "networkidle0" });
 assert.equal(await mode(page), "open");
@@ -352,11 +364,11 @@ for (const path of ["/", "/collections/all", "/products/new-4-variable-muffler",
   assert.doesNotMatch(text, /pre-?order/i, path);
   assert.doesNotMatch(text, /street.legal|legal (for|on|in) |emissions|smog|CARB\b/i, path);
 }
-// The old muffler's numbers and the retired headline are gone for good.
+// The old muffler's numbers are gone for good.
 for (const path of ["/", "/collections/all", "/products/new-4-variable-muffler", "/products/new-5-variable-muffler", "/pages/hear-it"]) {
   await page.goto(BASE + path, { waitUntil: "domcontentloaded" });
   const text = await page.$eval("body", (b) => b.textContent);
-  assert.doesNotMatch(text, /14"|25"|to scale|shorter end|loud when you want it|River truck|White Ram 6\.7|Fourth-gen Ram/i, path);
+  assert.doesNotMatch(text, /14"|25"|to scale|shorter end|River truck|White Ram 6\.7|Fourth-gen Ram/i, path);
   if (path.includes("/products/")) assert.match(text, /30"/, path);
 }
 step("no pre-order, road-legality or emissions wording outside the policies");

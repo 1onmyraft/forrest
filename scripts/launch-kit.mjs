@@ -72,7 +72,6 @@ writeFileSync(
 <h2>4. Update the products</h2>
 <ol>
   <li><b>5" muffler:</b> the photos on it now are small screenshots. Replace them with the ones in your <b>5 in slip fit</b> folder so they stay sharp when customers zoom in.</li>
-  <li><b>Both mufflers:</b> the descriptions open with "Loud when you want it, quiet when you need it." The new site doesn't show it, but Google and the Shop app can. Delete that line if you're done with it.</li>
   <li><b>The three new products:</b> the shop page lists them under "Coming next". When one is ready to sell, add it under <b>Products</b> with one of these titles and it moves into the shop by itself:
     <b>4" V-band Muffler</b>, <b>5" V-band Muffler</b>, <b>Intake Horn Kit</b>. Its page shows the photos, price and description you give it.</li>
 </ol>

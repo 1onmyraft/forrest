@@ -35,8 +35,6 @@
   --heat-3: #9a72c8;
   --heat-4: #6d92e6;
   --flow-speed: 2.4s;
-  --display-wdth: 104%;
-  --display-wght: 820;
 }
 
 [data-mode="open"] {
@@ -46,10 +44,6 @@
   --heat-3: #a070d0;
   --heat-4: #5f86e8;
   --flow-speed: 1.1s;
-  --display-wdth: 125%;
-  --display-wght: 900;
-  /* Wider letters, slightly smaller, so headings keep their line breaks when the valve opens. */
-  --display-scale: 0.88;
 }
 
 :root {
@@ -59,32 +53,113 @@
   --card-muted: #bab8b4;
   --font: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Headings look the same whether the valve is open or closed. */
+  --display-wdth: 104%;
+  --display-wght: 820;
   --gutter: clamp(1.25rem, 4vw, 2.75rem);
   --section: clamp(3.75rem, 8vw, 6.75rem);
   --max: 1240px;
   --radius: 6px;
 }
 
-/* Long single words ("TROUBLESHOOTING") must fit a phone even when loud. */
-@media (max-width: 480px) {
-  [data-mode="open"] {
-    --display-wdth: 112%;
-  }
+/* Flipping the valve fades the colors themselves, once, at the root. Everything that uses them follows in step, and each
+   element keeps its own movement. (A transition on every element would cancel those and lag behind on nested text.)
+   valve.ts adds the class only while flipping, so page loads never fade. */
+@property --bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #28292b;
 }
-
-/* Colors cross-fade only while the switch is flipping (valve.ts adds the class). */
-.mode-shifting,
-.mode-shifting *,
-.mode-shifting *::before,
-.mode-shifting *::after {
-  transition:
-    background-color 450ms var(--ease-out),
-    color 450ms var(--ease-out),
-    border-color 450ms var(--ease-out),
-    fill 450ms var(--ease-out),
-    stroke 450ms var(--ease-out),
-    font-stretch 450ms var(--ease-out),
-    font-weight 450ms var(--ease-out) !important;
+@property --bg-raised {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #313235;
+}
+@property --bg-sunk {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1b1c1d;
+}
+@property --tile {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1f2021;
+}
+@property --tile-hi {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #494b4e;
+}
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f4f3ee;
+}
+@property --ink-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c6c7c8;
+}
+@property --line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #46484b;
+}
+@property --line-strong {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8a8d90;
+}
+@property --accent-text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff6e38;
+}
+@property --loud {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f4f3ee;
+}
+@property --quiet {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff6e38;
+}
+@property --band {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1b1c1d;
+}
+@property --band-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f4f3ee;
+}
+@property --band-title {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff5b1f;
+}
+.mode-shifting {
+  transition: --bg 320ms ease,
+    --bg-raised 320ms ease,
+    --bg-sunk 320ms ease,
+    --tile 320ms ease,
+    --tile-hi 320ms ease,
+    --ink 320ms ease,
+    --ink-muted 320ms ease,
+    --line 320ms ease,
+    --line-strong 320ms ease,
+    --accent-text 320ms ease,
+    --loud 320ms ease,
+    --quiet 320ms ease,
+    --band 320ms ease,
+    --band-ink 320ms ease,
+    --band-title 320ms ease;
+}
+/* These fade their own colors on hover and press; while the page fades, they follow it instead. */
+.mode-shifting :is(.button, .offer-link, .engine-pick button, .truck-controls button, .size-pick a) {
+  transition-property: transform;
 }
 
 /* ---------------------------------------------------------------------------
@@ -199,12 +274,18 @@ ol {
   display: block;
   grid-area: 1 / 1;
 }
+/* The old words leave quickly, then the new ones come in, so the two are never readable at once. */
+.stack > :is(.when-open, .when-closed) {
+  transition: opacity 180ms ease 70ms;
+}
 [data-mode="closed"] .stack > .when-open,
 [data-mode="open"] .stack > .when-closed {
+  opacity: 0;
   visibility: hidden;
+  transition: opacity 80ms ease, visibility 0s 80ms;
 }
 
-/* Display type: its width and weight follow the valve. */
+/* Display type */
 .display {
   font-style: italic;
   font-stretch: var(--display-wdth);
@@ -215,7 +296,7 @@ ol {
   overflow-wrap: anywhere;
 }
 .section-title {
-  font-size: calc(clamp(1.75rem, 4.6vw, 3.6rem) * var(--display-scale, 1));
+  font-size: clamp(1.75rem, 4.6vw, 3.6rem);
   max-width: 18ch;
 }
 .lead {
@@ -240,8 +321,21 @@ ol {
 }
 
 /* ---------------------------------------------------------------------------
-   Buttons and links
+   Buttons and links. Everything you press answers the same way: it gives a little, and its colors fade instead of jumping.
    --------------------------------------------------------------------------- */
+:is(.button, .offer-link, .engine-pick button, .truck-controls button, .size-pick a, .qty button, .icon-button, .sound-toggle, .popup-no) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    filter 160ms ease;
+}
+:is(.button, .offer-link, .engine-pick button, .truck-controls button, .size-pick a, .qty button, .icon-button, .sound-toggle, .popup-no):active {
+  transform: scale(0.97);
+}
 .button {
   display: inline-flex;
   align-items: center;
@@ -260,10 +354,6 @@ ol {
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 140ms var(--ease-out);
-}
-.button:active {
-  transform: scale(0.97);
 }
 .button-solid {
   border-color: var(--accent);
@@ -520,6 +610,8 @@ ol {
   font: inherit;
   text-align: left;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 /* Polished bezel around a black anodized cap, like the switch in the kit. */
 .vswitch-bezel {
@@ -543,13 +635,13 @@ ol {
     inset 0 2px 2px rgb(255 255 255 / 0.08),
     inset 0 -4px 8px rgb(0 0 0 / 0.55),
     0 0 0 2px #0b0c0d;
-  transition: transform 140ms var(--ease-out), box-shadow 260ms var(--ease-out);
+  transition: transform 160ms var(--ease-out), box-shadow 320ms ease;
 }
 .vswitch-icon {
   width: 58%;
   height: auto;
   color: var(--switch-led);
-  transition: color 260ms var(--ease-out), filter 260ms var(--ease-out);
+  transition: color 320ms ease, filter 320ms ease;
 }
 .vswitch[aria-checked="true"] .vswitch-icon {
   filter: drop-shadow(0 0 4px var(--glow));
@@ -651,7 +743,7 @@ ol {
   stop-color: var(--heat-4);
 }
 .route {
-  transition: opacity 320ms var(--ease-out);
+  transition: opacity 320ms ease;
 }
 .route-bed {
   fill: none;
@@ -757,7 +849,7 @@ ol {
   transform-box: fill-box;
   transform-origin: center;
   transform: rotate(90deg);
-  transition: transform 420ms var(--ease-out);
+  transition: transform 320ms var(--ease-out);
 }
 [data-mode="open"] .valve-plate {
   transform: rotate(0deg);
@@ -786,16 +878,18 @@ ol {
   padding-block: clamp(1.75rem, 4vw, 3.25rem) clamp(3rem, 6vw, 5rem);
 }
 .hero-title {
-  /* The line height ignores the scale, so nothing below moves when the valve flips. */
-  --hero: clamp(2.4rem, 6.4vw, 5.5rem);
-  font-size: calc(var(--hero) * var(--display-scale, 1));
-  line-height: calc(var(--hero) * 0.98);
+  font-size: clamp(2.2rem, 5.2vw, 4.4rem);
+  line-height: 1;
 }
 .hero-title > span {
-  display: inline-block;
+  display: block;
+  text-wrap: balance;
 }
-.hero-accent {
-  color: var(--accent-text);
+.line-loud {
+  color: var(--loud);
+}
+.line-quiet {
+  color: var(--quiet);
 }
 .hero-sub {
   margin-top: 1rem;
@@ -815,7 +909,7 @@ ol {
   gap: 1.6rem;
 }
 .hero-side .section-title {
-  font-size: calc(clamp(1.75rem, 3.3vw, 2.9rem) * var(--display-scale, 1));
+  font-size: clamp(1.75rem, 3.3vw, 2.9rem);
   line-height: clamp(1.7rem, 3.2vw, 2.8rem);
 }
 .offer {
@@ -835,15 +929,11 @@ ol {
   font-style: italic;
   font-weight: 780;
   font-stretch: 106%;
-  transition: transform 140ms var(--ease-out);
 }
 .offer-link:first-child {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
-}
-.offer-link:active {
-  transform: scale(0.98);
 }
 .offer-link .price {
   margin-left: auto;
@@ -865,13 +955,8 @@ ol {
   .hero {
     padding-top: 1rem;
   }
-  /* Each line always fits, so the headline can't rewrap when the valve flips. */
   .hero-title {
-    --hero: min(2.75rem, 9.7vw);
-  }
-  .hero-title > span {
-    display: block;
-    white-space: nowrap;
+    font-size: min(2.35rem, 9.6vw);
   }
   .hero-sub {
     margin-top: 0.75rem;
@@ -892,7 +977,6 @@ ol {
   }
   .vswitch-state {
     font-size: 1.5rem;
-    font-stretch: 108%;
   }
   .vswitch-wrap {
     gap: 0.5rem 1rem;
@@ -1062,7 +1146,7 @@ ol {
 }
 .band-copy .section-title {
   max-width: 11ch;
-  font-size: calc(clamp(2.1rem, 6.4vw, 5.25rem) * var(--display-scale, 1));
+  font-size: clamp(2.1rem, 6.4vw, 5.25rem);
 }
 .band-trucks {
   width: min(100%, 27rem);
@@ -1085,7 +1169,6 @@ ol {
   font-weight: 800;
   font-stretch: 108%;
   cursor: pointer;
-  transition: transform 140ms var(--ease-out);
 }
 @media (max-width: 480px) {
   .engine-pick {
@@ -1108,7 +1191,7 @@ ol {
   }
   .band-copy .section-title {
     max-width: none;
-    font-size: calc(1.85rem * var(--display-scale, 1));
+    font-size: 1.85rem;
   }
   .hear-head .engine-pick {
     flex-wrap: nowrap;
@@ -1119,9 +1202,6 @@ ol {
     padding-inline: 0.45rem;
     font-size: clamp(0.75rem, 3.6vw, 0.875rem);
   }
-}
-.engine-pick button:active {
-  transform: scale(0.97);
 }
 .engine-pick button[aria-pressed="true"] {
   background: var(--band-ink);
@@ -1208,13 +1288,9 @@ ol {
   font-weight: 700;
   line-height: 1.15;
   cursor: pointer;
-  transition: transform 140ms var(--ease-out);
 }
 .truck-controls button:only-child {
   grid-column: 1 / -1;
-}
-.truck-controls button:active {
-  transform: scale(0.97);
 }
 .truck-controls .icon {
   fill: currentColor;
@@ -1899,7 +1975,7 @@ ol {
   padding-block: var(--section);
 }
 .built-copy .section-title {
-  font-size: calc(clamp(1.75rem, 3vw, 2.5rem) * var(--display-scale, 1));
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
 }
 @media (max-width: 860px) {
   .built-photo {
@@ -2922,7 +2998,7 @@ main:has(> .close:last-child .close-photo) + .site-footer {
     transition: none;
   }
   .mode-shifting,
-  .mode-shifting * {
+  .stack > * {
     transition: none !important;
   }
 }

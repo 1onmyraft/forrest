@@ -17,17 +17,24 @@ function sync(mode: Mode): void {
   for (const el of document.querySelectorAll<HTMLElement>("[data-valve-switch]")) {
     el.setAttribute("aria-checked", String(mode === "open"));
   }
-  // The phone browser's own bar follows the page color.
+}
+// The phone browser's own bar follows the page color.
+function tintBrowser(): void {
   document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = getComputedStyle(root).getPropertyValue("--bg").trim();
 }
 
+let settle = 0;
 export function setMode(mode: Mode): void {
   if (root.dataset.mode === mode) return;
   // Colors only cross-fade while switching, never on page load.
   root.classList.add("mode-shifting");
   root.dataset.mode = mode;
   sync(mode);
-  window.setTimeout(() => root.classList.remove("mode-shifting"), 500);
+  clearTimeout(settle); // A second press before the fade ends carries on from where the colors are.
+  settle = window.setTimeout(() => {
+    root.classList.remove("mode-shifting");
+    tintBrowser();
+  }, 360);
   set(KEY, mode);
 }
 
@@ -58,6 +65,7 @@ async function play(mode: Mode): Promise<void> {
 }
 
 sync(current());
+tintBrowser();
 showSound();
 
 document.addEventListener("click", (event) => {
