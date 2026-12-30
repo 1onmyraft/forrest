@@ -24,6 +24,8 @@ export const site = {
   /** Shopify's newsletter form endpoint. Set to "" to hide the signup. */
   newsletterAction: `https://${storeDomain}/contact#newsletter`,
   installVideoId: "hm-bLks5KKE",
+  /** Shown under the video. Set to "" once there's a video of the 30" muffler going in. */
+  installVideoNote: "Filmed with our earlier 25\" muffler, so they cut the pipe. Today's is 30\" and fits in most stock muffler sections.",
   /** The orange bar at the top of every page. Set to "" to hide it. */
   announcement: "In stock. Ships in 2–5 business days.",
   /** The email popup opens after someone has scrolled through this many pages, once per visit. Never after they've signed up. */
@@ -41,7 +43,7 @@ export const site = {
   },
   social: {
     instagram: "https://www.instagram.com/hmd.performance",
-    tiktok: "https://www.tiktok.com/@hmd.fabs",
+    tiktok: "https://www.tiktok.com/@hmd_performance",
     youtube: "https://www.youtube.com/@hmdfab",
   },
 };

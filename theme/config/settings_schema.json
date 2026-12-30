@@ -87,7 +87,7 @@
         "type": "text",
         "id": "tiktok",
         "label": "TikTok",
-        "default": "https://www.tiktok.com/@hmd.fabs"
+        "default": "https://www.tiktok.com/@hmd_performance"
       },
       {
         "type": "text",
@@ -106,6 +106,13 @@
         "label": "YouTube video ID",
         "default": "hm-bLks5KKE",
         "info": "The part after v= in the video's address."
+      },
+      {
+        "type": "text",
+        "id": "install_video_note",
+        "label": "Note under the video",
+        "default": "Filmed with our earlier 25\" muffler, so they cut the pipe. Today's is 30\" and fits in most stock muffler sections.",
+        "info": "Clear this once there's a video of the 30\" muffler going in."
       },
       {
         "type": "text",

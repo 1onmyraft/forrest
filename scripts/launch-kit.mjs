@@ -10,6 +10,7 @@ const out = join(root, "dist-launch");
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(join(root, "dist-theme.zip"), join(out, "hmd-theme.zip"));
+cpSync(join(root, "public/HMD-Performance-Install-Guide.pdf"), join(out, "HMD-Performance-Install-Guide.pdf"));
 
 const policy = (slug) => markdownToHtml(readFileSync(join(root, "src/data/policies", `${slug}.md`), "utf8")).html.trim();
 const faq = readFileSync(join(root, "theme/snippets/faq-default.liquid"), "utf8").replace(/\{%- comment[\s\S]*?endcomment -%\}\s*/, "").trim();
@@ -68,6 +69,7 @@ writeFileSync(
   <li>Open <b>Your Privacy Choices</b> (it already exists but is hidden). Keep what's in it, because Shopify's opt-out form is part of it. Paste this line at the very end, set to visible, save.<br>${copy("optout")}</li>
 </ol>
 <p>Installation, About us and Contact already exist. The theme shows the new design for them by itself.</p>
+<p><b>The printed guide:</b> go to <b>Content → Files</b>, upload <b>HMD-Performance-Install-Guide.pdf</b> from this folder and copy its link. Then open <b>Customize</b> on the new theme, <b>Theme settings</b>, and paste it into <b>Printed guide (PDF link)</b>. The install page shows the download by itself.</p>
 
 <h2>4. Update the products</h2>
 <ol>
@@ -115,4 +117,4 @@ ${texts.map(([id, label, html]) => `<details><summary>${label.replace("&", "&amp
 </script>
 `,
 );
-console.log("dist-launch/: START HERE.html and hmd-theme.zip");
+console.log("dist-launch/: START HERE.html, hmd-theme.zip and the install guide PDF");

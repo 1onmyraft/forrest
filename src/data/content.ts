@@ -65,11 +65,12 @@ export const finalChecks = [
   "Inspect and retighten it all again after the first heat cycle.",
 ];
 
-/** From section 3 of the Terms of Service. */
+/** From section 3 of the Terms of Service, plus the battery step from HMD's printed booklet (Rev. 1, December 2026). */
 export const safety = [
   "Park on level ground, set the parking brake, and let the exhaust cool completely.",
   "Working underneath? Support the truck securely, for example with jack stands. Never rely on a jack alone.",
   "Wear eye protection and gloves.",
+  "Disconnect the negative battery terminal before you wire anything.",
   "Don't run the engine in an enclosed space. Exhaust contains carbon monoxide, which can be deadly.",
 ];
 
@@ -77,6 +78,13 @@ export interface Step {
   title: string;
   body: string;
 }
+
+/** From the printed booklet: "If something is not right". */
+export const troubleshooting: Step[] = [
+  { title: "Valve does not move", body: "Check the 5-amp fuse, power and ground, and that the connector is seated." },
+  { title: "Fuse keeps blowing", body: "Exposed bronze terminals are touching. The heat shrink must cover them." },
+  { title: "Loose connection", body: "Push the connector home. Make sure the ground is clean and tight." },
+];
 
 export const installSteps: Step[] = [
   {
@@ -97,19 +105,19 @@ export const installSteps: Step[] = [
   },
   {
     title: "Run the wiring harness",
-    body: "Connect and route the harness from the valve actuator to your battery, fuse box or other power source, then run the switch from the battery or power source to the desired switch location inside the cab. When wiring, don't let the harness touch any exhaust pipe, moving parts or sharp edges. Zip-tie it every 12 inches. Ensure suspension travel does not interfere.",
+    body: "Connect and route the harness from the valve actuator to your battery, fuse box or other power source, then run the switch from the battery or power source to the desired switch location inside the cab. When wiring, don't let the harness touch any exhaust pipe, moving parts or sharp edges. Zip-tie it every 12 inches. Through the firewall or a body panel, use a grommet so metal does not rub the wire. Ensure suspension travel does not interfere.",
   },
   {
     title: "Mount the switch",
-    body: "Pick a spot you can reach without looking: center console, a dash blank or an aftermarket switch panel. Mount the switch and connect the harness.",
+    body: "Pick a spot you can reach without looking: center console, a dash blank or an aftermarket switch panel. Mount the switch and connect the harness. Push the switch connector in until it is fully seated; the clear heat shrink has to cover the bronze terminals.",
   },
   {
     title: "Wire to power",
-    body: "Black wire to chassis ground or the negative battery terminal. Red wire to constant or switched 12V power. Make sure the inline fuse is seated.",
+    body: "Black wire to chassis ground or the negative battery terminal. Red wire to constant or switched 12V power. Either works: the valve stays where you left it, power connected or not. Make sure the inline fuse is seated.",
   },
   {
     title: "Test it",
-    body: "Start the engine and hit the switch. You should hear the valve click. Run the truck in both modes, then button everything up.",
+    body: "Reconnect the negative battery terminal. Start the engine and hit the switch. You should hear the valve click. Run the truck in both modes, then button everything up.",
   },
 ];
 

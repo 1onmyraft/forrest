@@ -1,4 +1,4 @@
-// Trucks running an HMD muffler, cut from HMD's own videos (TikTok @hmd.fabs).
+// Trucks running an HMD muffler, cut from HMD's own videos (TikTok @hmd_performance, formerly @hmd.fabs).
 // "open"/"closed" come from HMD's on-screen captions unless a comment says otherwise. Times are seconds into the file
 // in public/media/trucks/. Don't add trucks whose video mentions an emissions delete. To add a truck: drop an .mp4 there and a poster in src/assets/trucks/, then add an entry.
 import type { ImageMetadata } from "astro";

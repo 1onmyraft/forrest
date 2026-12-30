@@ -24,6 +24,7 @@
       <li>{% render 'icon', name: 'check', px: 18 %}Park on level ground, set the parking brake, and let the exhaust cool completely.</li>
       <li>{% render 'icon', name: 'check', px: 18 %}Working underneath? Support the truck securely, for example with jack stands. Never rely on a jack alone.</li>
       <li>{% render 'icon', name: 'check', px: 18 %}Wear eye protection and gloves.</li>
+      <li>{% render 'icon', name: 'check', px: 18 %}Disconnect the negative battery terminal before you wire anything.</li>
       <li>{% render 'icon', name: 'check', px: 18 %}Don't run the engine in an enclosed space. Exhaust contains carbon monoxide, which can be deadly.</li>
     </ul>
   </div>
@@ -36,10 +37,10 @@
       <li><strong>Measure your muffler section</strong><p>Check your pipe size and the space under the truck before you remove any pipe. Our Variable Muffler fits in most 30" muffler sections on truck exhausts. If it does not fit, measure the section of pipe and cut. Note: the slip-fit ends slide about 1.5" over your existing pipe on each side, so take this into account before cutting. Use a cutoff wheel or Sawzall. Deburr the pipe ends so the clamps seat clean.</p></li>
       <li><strong>Test fit the muffler</strong><p>Slide it into place with the band clamps loose and check that the inlet and outlet line up. Do not let the actuator hang down or sit against the chassis. Ensure the Variable Muffler is oriented correctly; the valve should be closest to the engine, not the rear of the truck. Ensure nothing contacts the muffler under suspension load or travel.</p></li>
       <li><strong>Tighten the clamps</strong><p>Tighten the band clamps with a 15mm socket (an impact driver makes it quick).</p></li>
-      <li><strong>Run the wiring harness</strong><p>Connect and route the harness from the valve actuator to your battery, fuse box or other power source, then run the switch from the battery or power source to the desired switch location inside the cab. When wiring, don't let the harness touch any exhaust pipe, moving parts or sharp edges. Zip-tie it every 12 inches. Ensure suspension travel does not interfere.</p></li>
-      <li><strong>Mount the switch</strong><p>Pick a spot you can reach without looking: center console, a dash blank or an aftermarket switch panel. Mount the switch and connect the harness.</p></li>
-      <li><strong>Wire to power</strong><p>Black wire to chassis ground or the negative battery terminal. Red wire to constant or switched 12V power. Make sure the inline fuse is seated.</p></li>
-      <li><strong>Test it</strong><p>Start the engine and hit the switch. You should hear the valve click. Run the truck in both modes, then button everything up.</p></li>
+      <li><strong>Run the wiring harness</strong><p>Connect and route the harness from the valve actuator to your battery, fuse box or other power source, then run the switch from the battery or power source to the desired switch location inside the cab. When wiring, don't let the harness touch any exhaust pipe, moving parts or sharp edges. Zip-tie it every 12 inches. Through the firewall or a body panel, use a grommet so metal does not rub the wire. Ensure suspension travel does not interfere.</p></li>
+      <li><strong>Mount the switch</strong><p>Pick a spot you can reach without looking: center console, a dash blank or an aftermarket switch panel. Mount the switch and connect the harness. Push the switch connector in until it is fully seated; the clear heat shrink has to cover the bronze terminals.</p></li>
+      <li><strong>Wire to power</strong><p>Black wire to chassis ground or the negative battery terminal. Red wire to constant or switched 12V power. Either works: the valve stays where you left it, power connected or not. Make sure the inline fuse is seated.</p></li>
+      <li><strong>Test it</strong><p>Reconnect the negative battery terminal. Start the engine and hit the switch. You should hear the valve click. Run the truck in both modes, then button everything up.</p></li>
     </ol>
   </div>
 </section>
@@ -53,6 +54,12 @@
       <li>{% render 'icon', name: 'check' %}Make sure no wiring touches anything hot, moving or part of the suspension.</li>
       <li>{% render 'icon', name: 'check' %}Inspect and retighten it all again after the first heat cycle.</li>
     </ul>
+    <h3 class="fix-title">If something is not right</h3>
+    <dl class="fix-list">
+      <div><dt>Valve does not move</dt><dd>Check the 5-amp fuse, power and ground, and that the connector is seated.</dd></div>
+      <div><dt>Fuse keeps blowing</dt><dd>Exposed bronze terminals are touching. The heat shrink must cover them.</dd></div>
+      <div><dt>Loose connection</dt><dd>Push the connector home. Make sure the ground is clean and tight.</dd></div>
+    </dl>
     <p class="after">Damaged, loose or not working right? Stop using it and email <a href="mailto:{{ settings.email }}">{{ settings.email }}</a> with your order number. The founders answer {{ settings.reply_time }}.</p>
   </div>
 </section>

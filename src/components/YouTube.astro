@@ -9,8 +9,9 @@ interface Props {
   title: string;
   poster: ImageMetadata;
   posterAlt: string;
+  note?: string;
 }
-const { id, title, poster, posterAlt } = Astro.props;
+const { id, title, poster, posterAlt, note } = Astro.props;
 ---
 
 <div class="video" data-youtube={id} data-title={title}>
@@ -19,7 +20,7 @@ const { id, title, poster, posterAlt } = Astro.props;
     <span class="video-play"><Icon name="play" />Play: {title}</span>
   </button>
 </div>
-<p class="video-note">Plays from YouTube.</p>
+<p class="video-note">{note} Plays from YouTube.</p>
 
 <script>
   import "../scripts/youtube";
