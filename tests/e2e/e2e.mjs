@@ -172,7 +172,7 @@ for (const card of cards) {
     assert.equal((await page.$$("[data-playing]")).length, 1);
   }
 }
-const short = await page.$('[data-src$="denali.mp4"] [data-valve="closed"]');
+const short = await page.$('[data-src$="longhorn.mp4"] [data-valve="closed"]');
 await short.click();
 await sleep(2200);
 assert.equal((await page.$$("[data-playing]")).length, 1, "short clips repeat");

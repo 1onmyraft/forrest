@@ -111,7 +111,7 @@
         "type": "text",
         "id": "install_pdf",
         "label": "Printed guide (PDF link)",
-        "default": "https://cdn.shopify.com/s/files/1/0695/5928/7850/files/HMD_Performance_Install_Guide.pdf"
+        "info": "Leave empty to hide the link."
       }
     ]
   },

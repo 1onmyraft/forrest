@@ -1997,15 +1997,16 @@ ol {
   list-style: none;
 }
 .moves li {
+  --word: clamp(1.6rem, 3vw, 2.3rem);
   display: grid;
-  grid-template-columns: minmax(6.5rem, 0.5fr) minmax(0, 1fr);
+  grid-template-columns: calc(var(--word) * 5.5) minmax(0, 1fr); /* Fits "Remove", the longest word. */
   gap: 1rem;
   align-items: baseline;
   padding-block: 1.1rem;
   border-bottom: 1px solid var(--line);
 }
 .moves strong {
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-size: var(--word);
   font-style: italic;
   font-weight: var(--display-wght);
   font-stretch: 112%;

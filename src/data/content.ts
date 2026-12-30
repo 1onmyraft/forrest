@@ -60,7 +60,7 @@ export const faqs: Faq[] = [
 export const finalChecks = [
   "Cycle the valve with the switch while the engine runs. Open is louder, closed is quieter.",
   "Look for binding, interference and exhaust leaks.",
-  "Recheck every weld and clamp, and make sure the exhaust is securely mounted.",
+  "Recheck every clamp, and make sure the exhaust is securely mounted.",
   "Make sure no wiring touches anything hot, moving or part of the suspension.",
   "Inspect it all again after the first heat cycle.",
 ];
@@ -84,8 +84,8 @@ export const installSteps: Step[] = [
     body: "Park on level ground, set the parking brake, and let the exhaust cool completely. If your truck sits low, put it on jack stands for clearance.",
   },
   {
-    title: "Mark and cut your existing exhaust",
-    body: "Check your pipe size and the space under the truck before you cut: once the muffler has been test-fitted or installed, it can't be returned. Measure the muffler's length, mark your cut points on the existing pipe, and cut with a cutoff wheel or Sawzall. Deburr the pipe ends so the clamps seat clean.",
+    title: "Remove the old section",
+    body: "Check your pipe size and the space under the truck first: once the muffler has been test-fitted or installed, it can't be returned. Then take out the section the new muffler replaces.",
   },
   {
     title: "Test fit the muffler",
@@ -93,7 +93,7 @@ export const installSteps: Step[] = [
   },
   {
     title: "Tighten the clamps",
-    body: "Tighten the band clamps with a 15mm socket (an impact driver makes it quick). Don't over-tighten; stainless deforms. Once fitment is confirmed, tack weld the clamps.",
+    body: "Tighten the band clamps with a 15mm socket (an impact driver makes it quick). Don't over-tighten; stainless deforms.",
   },
   {
     title: "Run the wiring harness",
@@ -115,10 +115,10 @@ export const installSteps: Step[] = [
 
 /** The home page's short version. */
 export const installShort: Step[] = [
-  { title: "Cut", body: "Measure, mark and cut your existing pipe. Deburr the ends." },
+  { title: "Remove", body: "Take out the section the new muffler replaces." },
   { title: "Clamp", body: "Slide the muffler in with the actuator facing up and tighten the band clamps." },
-  { title: "Tack", body: "Tack weld the clamps once it lines up. Highly recommended." },
   { title: "Wire", body: "Red to switched 12V, black to ground, switch where you can reach it." },
+  { title: "Done", body: "Start the engine and flip the switch. You should hear the valve click." },
 ];
 
 export const inTheBox = [
@@ -129,8 +129,6 @@ export const inTheBox = [
 ];
 
 export const fromGarage = [
-  "Cutoff wheel or Sawzall",
-  "Welder for tack welding the clamps (highly recommended)",
   "15mm socket, ideally on an impact driver",
 ];
 
@@ -151,5 +149,5 @@ export const versusVacuum: [string, string, string][] = [
   ["Control", "Hardwired illuminated switch in the cab", "Wireless key fob remote"],
   ["Extra parts to mount and route", "Wiring harness with 5A fuse", "Vacuum control box, vacuum tubing to each muffler, power adapter"],
   ["Sizes", '4" and 5"', "Varies by brand"],
-  ["Mounting", "Band clamps included (tack weld recommended)", "Varies; some kits are weld-in"],
+  ["Mounting", "Band clamps included", "Varies; some kits are weld-in"],
 ];

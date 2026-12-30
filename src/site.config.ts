@@ -23,7 +23,6 @@ export const site = {
   optOutForm: "",
   /** Shopify's newsletter form endpoint. Set to "" to hide the signup. */
   newsletterAction: `https://${storeDomain}/contact#newsletter`,
-  installGuidePdf: "https://cdn.shopify.com/s/files/1/0695/5928/7850/files/HMD_Performance_Install_Guide.pdf",
   installVideoId: "hm-bLks5KKE",
   /** The orange bar at the top of every page. Set to "" to hide it. */
   announcement: "In stock. Ships in 2–5 business days.",

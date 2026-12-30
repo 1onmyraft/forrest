@@ -84,7 +84,7 @@ const sharedSpecs = (size: number, length: number, height: number): [string, str
   ["Valve", "12V electronically actuated"],
   ["Control", "Illuminated 12V switch (included)"],
   ["Electrical", "5A fused harness (included)"],
-  ["Mounting", `2 × ${size}" OD band clamps (included); tack weld recommended`],
+  ["Mounting", `2 × ${size}" OD band clamps (included)`],
   ["Finish", "Polished stainless"],
   ["Designed in", "California, USA"],
 ];
@@ -121,10 +121,10 @@ export const products: Product[] = [
     height: 11,
     summary: 'For 4" diesel exhaust. A switch in the cab opens and closes the valve.',
     features: features(4),
-    specs: sharedSpecs(4, 30, 11),
+    specs: [["Valve size", '4" internal valve'], ...sharedSpecs(4, 30, 11)],
     inBox: inBox(4),
     fitment:
-      "Works with most 4\" diesel exhaust setups. Installation may require cutting existing exhaust and clamping or welding into place. If you're unsure about fitment for your truck, message us before ordering.",
+      "Works with most 4\" diesel exhaust setups. If you're unsure about fitment for your truck, message us before ordering.",
     photos: [
       { src: fourKit, alt: '4" kit: muffler, two band clamps, wiring harness with switch' },
       { src: fourSide, alt: '4" Variable Muffler, side profile' },
@@ -165,7 +165,7 @@ export const products: Product[] = [
     specs: [["Valve size", '5" high-flow internal valve'], ...sharedSpecs(5, 30, 12)],
     inBox: inBox(5),
     fitment:
-      "Fits most 5\" diesel exhaust setups. Installation may require cutting existing exhaust and clamping or welding into place. If you're unsure about fitment for your truck, message us before ordering.",
+      "Fits most 5\" diesel exhaust setups. If you're unsure about fitment for your truck, message us before ordering.",
     photos: [
       { src: fiveKit, alt: '5" kit: muffler, two band clamps, wiring harness with switch' },
       { src: fiveSide, alt: '5" Variable Muffler, side profile' },

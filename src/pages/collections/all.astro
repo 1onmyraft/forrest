@@ -11,7 +11,7 @@ const [four, five] = bySize;
 const rows: [string, string, string][] = [
   ["Price", formatPrice(four.price), formatPrice(five.price)],
   ["Pipe size (inlet / outlet)", '4" OD', '5" OD'],
-  ["Valve", "12V electric", 'Full 5" high-flow, 12V electric'],
+  ["Valve", '4" valve, 12V electric', '5" valve, 12V electric'],
   ["Length", `${four.length}"`, `${five.length}"`],
   ["Height", `${four.height}"`, `${five.height}"`],
   ["Band clamps", '2 × 4" OD', '2 × 5" OD'],
@@ -55,7 +55,8 @@ const rows: [string, string, string][] = [
               rows.map(([k, a, b]) => (
                 <tr>
                   <th scope="row">{k}</th>
-                  {a === b ? <td class="num" colspan="2">{a}</td> : [<td class="num">{a}</td>, <td class="num">{b}</td>]}
+                  <td class="num">{a}</td>
+                  <td class="num">{b}</td>
                 </tr>
               ))
             }

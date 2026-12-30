@@ -66,9 +66,10 @@ export const trucks: Truck[] = [
     poster: denali,
     alt: "White GMC Sierra Denali on a gravel road under trees",
     tiktok: "7653531261197126943",
+    // Filmed December 26, 2026 as two separate videos, joined closed then open. Not the TikTok clip; same truck.
     cuts: [
-      { label: "Closed", valve: "closed", start: 0.05, end: 1.35 },
-      { label: "Open", valve: "open", start: 1.55, end: 3.05 },
+      { label: "Closed", valve: "closed", start: 0.05, end: 6.05 },
+      { label: "Open", valve: "open", start: 6.2, end: 17.4 },
     ],
   },
   {
