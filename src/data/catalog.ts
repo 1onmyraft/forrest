@@ -124,7 +124,7 @@ export const products: Product[] = [
     specs: [["Valve size", '4" internal valve'], ...sharedSpecs(4, 30, 11)],
     inBox: inBox(4),
     fitment:
-      "Works with most 4\" diesel exhaust setups. If you're unsure about fitment for your truck, message us before ordering.",
+      "Works with most 4\" diesel exhaust setups. It fits in most 30\" muffler sections; if yours is a different length, the pipe has to be cut to fit. If you're unsure about fitment for your truck, message us before ordering.",
     photos: [
       { src: fourKit, alt: '4" kit: muffler, two band clamps, wiring harness with switch' },
       { src: fourSide, alt: '4" Variable Muffler, side profile' },
@@ -165,7 +165,7 @@ export const products: Product[] = [
     specs: [["Valve size", '5" high-flow internal valve'], ...sharedSpecs(5, 30, 12)],
     inBox: inBox(5),
     fitment:
-      "Fits most 5\" diesel exhaust setups. If you're unsure about fitment for your truck, message us before ordering.",
+      "Fits most 5\" diesel exhaust setups. It fits in most 30\" muffler sections; if yours is a different length, the pipe has to be cut to fit. If you're unsure about fitment for your truck, message us before ordering.",
     photos: [
       { src: fiveKit, alt: '5" kit: muffler, two band clamps, wiring harness with switch' },
       { src: fiveSide, alt: '5" Variable Muffler, side profile' },

@@ -56,13 +56,13 @@ export const faqs: Faq[] = [
   },
 ];
 
-/** From HMD's printed install guide: function test and final inspection. */
+/** From HMD's updated install guide (December 2026), like the steps below. */
 export const finalChecks = [
   "Cycle the valve with the switch while the engine runs. Open is louder, closed is quieter.",
   "Look for binding, interference and exhaust leaks.",
-  "Recheck every clamp, and make sure the exhaust is securely mounted.",
+  "Recheck all clamps, and make sure the exhaust is securely mounted.",
   "Make sure no wiring touches anything hot, moving or part of the suspension.",
-  "Inspect it all again after the first heat cycle.",
+  "Inspect and retighten it all again after the first heat cycle.",
 ];
 
 /** From section 3 of the Terms of Service. */
@@ -84,20 +84,20 @@ export const installSteps: Step[] = [
     body: "Park on level ground, set the parking brake, and let the exhaust cool completely. If your truck sits low, put it on jack stands for clearance.",
   },
   {
-    title: "Remove the old section",
-    body: "Check your pipe size and the space under the truck first: once the muffler has been test-fitted or installed, it can't be returned. Then take out the section the new muffler replaces.",
+    title: "Measure your muffler section",
+    body: "Check your pipe size and the space under the truck before you remove any pipe. Our Variable Muffler fits in most 30\" muffler sections on truck exhausts. If it does not fit, measure the section of pipe and cut. Note: the slip-fit ends slide about 1.5\" over your existing pipe on each side, so take this into account before cutting. Use a cutoff wheel or Sawzall. Deburr the pipe ends so the clamps seat clean.",
   },
   {
     title: "Test fit the muffler",
-    body: "Slide it into place with the band clamps loose and check that the inlet and outlet line up. The actuator must face up and stay reachable, not hang down or sit against the chassis. On the 5\", double-check pipe diameter before tightening.",
+    body: "Slide it into place with the band clamps loose and check that the inlet and outlet line up. Do not let the actuator hang down or sit against the chassis. Ensure the Variable Muffler is oriented correctly; the valve should be closest to the engine, not the rear of the truck. Ensure nothing contacts the muffler under suspension load or travel.",
   },
   {
     title: "Tighten the clamps",
-    body: "Tighten the band clamps with a 15mm socket (an impact driver makes it quick). Don't over-tighten; stainless deforms.",
+    body: "Tighten the band clamps with a 15mm socket (an impact driver makes it quick).",
   },
   {
     title: "Run the wiring harness",
-    body: "Route the harness from the valve up to the cab, away from heat, moving parts and sharp edges. Zip-tie it every 12 inches.",
+    body: "Connect and route the harness from the valve actuator to your battery, fuse box or other power source, then run the switch from the battery or power source to the desired switch location inside the cab. When wiring, don't let the harness touch any exhaust pipe, moving parts or sharp edges. Zip-tie it every 12 inches. Ensure suspension travel does not interfere.",
   },
   {
     title: "Mount the switch",
@@ -105,20 +105,20 @@ export const installSteps: Step[] = [
   },
   {
     title: "Wire to power",
-    body: "Black wire to chassis ground or the negative battery terminal. Red wire to switched 12V ignition power. Make sure the inline fuse is seated.",
+    body: "Black wire to chassis ground or the negative battery terminal. Red wire to constant or switched 12V power. Make sure the inline fuse is seated.",
   },
   {
     title: "Test it",
-    body: "Start the engine and flip the switch. You should hear and feel the valve click. Run the truck in both modes, then button everything up.",
+    body: "Start the engine and hit the switch. You should hear the valve click. Run the truck in both modes, then button everything up.",
   },
 ];
 
 /** The home page's short version. */
 export const installShort: Step[] = [
-  { title: "Remove", body: "Take out the section the new muffler replaces." },
-  { title: "Clamp", body: "Slide the muffler in with the actuator facing up and tighten the band clamps." },
-  { title: "Wire", body: "Red to switched 12V, black to ground, switch where you can reach it." },
-  { title: "Done", body: "Start the engine and flip the switch. You should hear the valve click." },
+  { title: "Remove", body: "Take out your old muffler section. Ours fits in most 30\" sections." },
+  { title: "Clamp", body: "Slide it in with the valve closest to the engine and tighten the band clamps." },
+  { title: "Wire", body: "Red to 12V power, black to ground, switch where you can reach it." },
+  { title: "Done", body: "Start the engine and hit the switch. You should hear the valve click." },
 ];
 
 export const inTheBox = [
