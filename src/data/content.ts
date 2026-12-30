@@ -26,7 +26,7 @@ export const faqs: Faq[] = [
   {
     q: "What does the warranty cover?",
     a: [
-      "The welds, against cracking or separating because of a defect, for as long as you own the muffler. The electric valve actuator and the wiring harness are covered for 2 years from purchase.",
+      "The welds, against cracking or separating because of a defect, for as long as you own the muffler. The electric valve actuator, the wiring harness and the switch have their own 2-year warranty from purchase.",
       "It's for the original buyer, and it doesn't cover damage from improper installation. Labor and removal aren't included.",
     ],
     link: { label: "Limited Lifetime Weld Warranty", path: policyPath("warranty") },
