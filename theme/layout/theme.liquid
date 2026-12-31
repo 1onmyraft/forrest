@@ -37,12 +37,28 @@
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": {{ shop.name | json }},
-        "alternateName": "HMD Fabs",
+        "legalName": {{ settings.legal_entity | json }},
+        "alternateName": ["HMD Fabs", "HMD Fabrications"],
+        "description": "Variable exhaust mufflers for diesel trucks, from Austin, Forrest and Giuseppe in California.",
         "url": {{ shop.url | json }},
+        {%- if shop.brand.logo %}
+        "logo": {{ shop.brand.logo | image_url: width: 500 | prepend: "https:" | json }},
+        {%- endif %}
         "email": {{ settings.email | json }},
         "sameAs": [{{ settings.instagram | json }}, {{ settings.tiktok | json }}, {{ settings.youtube | json }}]
       }
     </script>
+    {%- if request.page_type == 'index' %}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": {{ shop.name | json }},
+          "alternateName": ["HMD Fabs", "HMD Fabrications"],
+          "url": {{ shop.url | append: "/" | json }}
+        }
+      </script>
+    {%- endif %}
     {{ content_for_header }}
   </head>
   <body>

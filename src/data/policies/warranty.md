@@ -10,7 +10,7 @@ HMD Performance is a brand of HMD Fabrications LLC ("HMD Performance," "we," "us
 
 **Limited Lifetime Weld Warranty – all products.** HMD Performance warrants the welds on every product it sells, including our variable mufflers (slip-fit and V-band) and intake horns, against cracking or separation caused by a defect in materials or workmanship. This coverage lasts for as long as the original purchaser owns the product.
 
-**Variable muffler actuator and harness – 2 years.** On our variable mufflers, the electric valve actuator and the wiring harness are covered against defects in materials and workmanship for 2 years from the date of purchase.
+**Variable muffler actuator, harness and switch – 2 years.** On our variable mufflers, the electric valve actuator, the wiring harness and the switch are covered against defects in materials and workmanship for 2 years from the date of purchase.
 
 ## Who's Covered
 
@@ -54,7 +54,7 @@ Nothing in this warranty limits any right you have under applicable state or fed
 
 ## Limits
 
-Some states, including California, do not allow limits on implied warranties. Where the law allows it, any implied warranties last only as long as the written coverage for the part in question: for as long as the original purchaser owns the product for welds, and 2 years from purchase for the actuator and wiring harness.
+Some states, including California, do not allow limits on implied warranties. Where the law allows it, any implied warranties last only as long as the written coverage for the part in question: for as long as the original purchaser owns the product for welds, and 2 years from purchase for the actuator, wiring harness and switch.
 
 HMD Performance is not liable for incidental or consequential damages, to the extent permitted by law.
 
